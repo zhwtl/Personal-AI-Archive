@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pai:schema:draft:replica:0.3.0",
+  "title": "Personal AI Archive physical replica (draft)",
+  "description": "Current projection of an append-only physical replica history (see replica-event.schema.json). Replica state is independent from resource retention state. Editing state without a matching state_event_id and valid event history is insufficient.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "replica_id", "resource_id", "manifest_id", "location_id", "store_instance_id", "state", "state_event_id", "storage_locator_hint", "created_at"],
+  "properties": {
+    "schema_version": { "const": "0.3.0-draft" },
+    "replica_id": {
+      "type": "string",
+      "pattern": "^pai:rep:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "resource_id": {
+      "type": "string",
+      "pattern": "^pai:r:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "manifest_id": {
+      "type": "string",
+      "pattern": "^pai:man:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "location_id": {
+      "type": "string",
+      "pattern": "^pai:loc:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "store_instance_id": {
+      "type": "string",
+      "pattern": "^pai:store:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "state": {
+      "enum": ["active", "damaged", "removal_pending", "removed_verified", "removal_unverified", "inaccessible"]
+    },
+    "state_event_id": {
+      "type": "string",
+      "pattern": "^pai:revt:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "description": "Last applied append-only replica event; projection must equal state."
+    },
+    "storage_locator_hint": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Mutable, non-secret locator such as an object-store prefix or mount path. It is a hint, not identity and never contains credentials."
+    },
+    "created_at": { "type": "string", "format": "date-time" },
+    "state_changed_at": { "type": "string", "format": "date-time" },
+    "last_verified_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Most recent integrity verification run against this replica. For damaged state it may be the failed run that detected corruption."
+    },
+    "last_restore_verified_at": { "type": "string", "format": "date-time" },
+    "verification_report_refs": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^pai:op:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$" },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "restore_report_refs": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^pai:op:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$" },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "removal_report_refs": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^pai:op:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$" },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "removed_at": { "type": "string", "format": "date-time" },
+    "state_detail": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Required explanation for damaged, inaccessible, or removal-unverified states. Never put credentials here."
+    },
+    "notes_ref": { "type": "string", "pattern": "^[A-Za-z0-9._/-]+\\.md$" }
+  },
+  "dependentRequired": {
+    "last_restore_verified_at": ["restore_report_refs"]
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "state": { "const": "active" } }, "required": ["state"] },
+      "then": { "required": ["last_verified_at", "verification_report_refs"] }
+    },
+    {
+      "if": { "properties": { "state": { "const": "damaged" } }, "required": ["state"] },
+      "then": { "required": ["last_verified_at", "verification_report_refs", "state_detail"] }
+    },
+    {
+      "if": { "properties": { "state": { "const": "removed_verified" } }, "required": ["state"] },
+      "then": { "required": ["removed_at", "removal_report_refs"] }
+    },
+    {
+      "if": { "properties": { "state": { "const": "removal_unverified" } }, "required": ["state"] },
+      "then": { "required": ["state_detail"] }
+    },
+    {
+      "if": { "properties": { "state": { "const": "inaccessible" } }, "required": ["state"] },
+      "then": { "required": ["state_detail"] }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pai:schema:draft:manifest:0.3.0",
+  "title": "Personal AI Archive file manifest (draft)",
+  "description": "An immutable logical file list for one resource. The sealed manifest excludes canonical_digest from its own RFC 8785 digest input. Shape validation does not recompute the digest; the independent archive validator does.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "manifest_id", "resource_id", "generated_at", "canonicalization", "files", "canonical_digest"],
+  "properties": {
+    "schema_version": { "const": "0.3.0-draft" },
+    "manifest_id": {
+      "type": "string",
+      "pattern": "^pai:man:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "resource_id": {
+      "type": "string",
+      "pattern": "^pai:r:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "bundle_label": { "type": "string", "minLength": 1 },
+    "canonicalization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["json_canonicalization", "encoding", "digest_algorithm", "digest_scope", "digest_field", "path_normalization", "path_comparison", "file_order", "symlinks"],
+      "properties": {
+        "json_canonicalization": { "const": "RFC8785" },
+        "encoding": { "const": "UTF-8" },
+        "digest_algorithm": { "const": "SHA-256" },
+        "digest_scope": { "const": "manifest_without_canonical_digest" },
+        "digest_field": { "const": "canonical_digest" },
+        "path_normalization": { "const": "portable-windows-safe-relative-nfc-v2" },
+        "path_comparison": { "const": "case-sensitive-unicode-scalar" },
+        "file_order": { "const": "path-utf8-bytes-ascending" },
+        "symlinks": { "const": "forbidden-and-not-followed" }
+      }
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["entry_type", "path", "size_bytes", "sha256"],
+        "properties": {
+          "entry_type": { "const": "regular_file" },
+          "path": {
+            "type": "string",
+            "pattern": "^(?!/)(?!.*//)(?!.*\\\\)(?!.*:)(?!.*[<>\\x22|?*])(?!.*(?:^|/)\\.\\.?(?:/|$))[^\\\\/:\\u0000-\\u001F\\u007F]+(?:/[^\\\\/:\\u0000-\\u001F\\u007F]+)*$"
+          },
+          "size_bytes": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "role": { "type": "string", "minLength": 1 },
+          "upstream_object_id": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "canonical_digest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "value"],
+      "properties": {
+        "algorithm": { "const": "SHA-256" },
+        "value": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pai:schema:draft:operational-evidence:0.4.0",
+  "title": "Personal AI Archive operational evidence record (draft)",
+  "description": "A typed, attributed observation used by replica history and retention closure. Referenced evidence must exist, have the required type/outcome, and belong to the exact resource or replica. This record proves attribution in the ledger, not the external truth of an untrusted reporter.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "evidence_id", "evidence_type", "subject_type", "subject_id", "outcome", "observed_at", "recorded_at", "actor", "method"],
+  "properties": {
+    "schema_version": { "const": "0.4.0-draft" },
+    "evidence_id": {
+      "type": "string",
+      "pattern": "^pai:proof:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "evidence_type": {
+      "enum": ["integrity_check", "restore_check", "access_observation", "removal_authorization", "removal_confirmation", "removal_attempt", "removal_cancelled", "residual_presence", "unique_use_assessment", "retention_reopen_justification"]
+    },
+    "subject_type": { "enum": ["resource", "replica"] },
+    "subject_id": {
+      "type": "string",
+      "pattern": "^pai:(?:r|rep):[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "outcome": {
+      "enum": ["passed", "failed", "accessible", "inaccessible", "approved", "verified_absent", "unverified", "cancelled", "present", "absent_proven", "not_found", "justified"]
+    },
+    "observed_at": { "type": "string", "format": "date-time" },
+    "recorded_at": { "type": "string", "format": "date-time" },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "identity"],
+      "properties": {
+        "type": { "enum": ["human", "automation"] },
+        "identity": { "type": "string", "minLength": 1 }
+      }
+    },
+    "method": { "type": "string", "minLength": 1 },
+    "summary": { "type": "string", "minLength": 1 },
+    "report_ref": { "type": "string", "minLength": 1 },
+    "operation_ref": {
+      "type": "string",
+      "pattern": "^pai:evt:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "description": "Event this evidence is specifically generated for. Required for retention_reopen_justification, which is not reusable across operations."
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "evidence_type": { "enum": ["unique_use_assessment", "retention_reopen_justification"] } }, "required": ["evidence_type"] },
+      "then": {
+        "properties": {
+          "subject_type": { "const": "resource" },
+          "subject_id": { "pattern": "^pai:r:" }
+        }
+      },
+      "else": {
+        "properties": {
+          "subject_type": { "const": "replica" },
+          "subject_id": { "pattern": "^pai:rep:" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "evidence_type": { "const": "unique_use_assessment" } }, "required": ["evidence_type"] },
+      "then": { "properties": { "outcome": { "enum": ["absent_proven", "present", "not_found"] } } }
+    },
+    {
+      "if": { "properties": { "evidence_type": { "const": "retention_reopen_justification" } }, "required": ["evidence_type"] },
+      "then": {
+        "required": ["operation_ref"],
+        "properties": { "outcome": { "const": "justified" } }
+      }
+    },
+    {
+      "if": { "properties": { "evidence_type": { "const": "integrity_check" } }, "required": ["evidence_type"] },
+      "then": { "properties": { "outcome": { "enum": ["passed", "failed"] } } }
+    },
+    {
+      "if": { "properties": { "evidence_type": { "const": "restore_check" } }, "required": ["evidence_type"] },
+      "then": { "properties": { "outcome": { "enum": ["passed", "failed"] } } }
+    },
+    {
+      "if": { "properties": { "evidence_type": { "const": "access_observation" } }, "required": ["evidence_type"] },
+      "then": { "properties": { "outcome": { "enum": ["accessible", "inaccessible"] } } }
+    },
+    {
+      "if": { "properties": { "evidence_type": { "const": "removal_authorization" } }, "required": ["evidence_type"] },
+      "then": { "properties": { "outcome": { "const": "approved" }, "actor": { "properties": { "type": { "const": "human" } } } } }
+    },
+    {
+      "if": { "properties": { "evidence_type": { "const": "removal_confirmation" } }, "required": ["evidence_type"] },
+      "then": { "properties": { "outcome": { "const": "verified_absent" } } }
+    },
+    {
+      "if": { "properties": { "evidence_type": { "const": "removal_attempt" } }, "required": ["evidence_type"] },
+      "then": { "properties": { "outcome": { "const": "unverified" } } }
+    },
+    {
+      "if": { "properties": { "evidence_type": { "const": "removal_cancelled" } }, "required": ["evidence_type"] },
+      "then": { "properties": { "outcome": { "const": "cancelled" } } }
+    },
+    {
+      "if": { "properties": { "evidence_type": { "const": "residual_presence" } }, "required": ["evidence_type"] },
+      "then": { "properties": { "outcome": { "const": "present" } } }
+    }
+  ]
+}

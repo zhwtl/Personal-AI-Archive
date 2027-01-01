@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pai:schema:draft:storage-location:0.1.0",
+  "title": "Personal AI Archive storage location (draft)",
+  "description": "A logical storage boundary and its observed store instances. Locators are hints, not identities. Secrets are forbidden.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "location_id", "name", "kind", "lifecycle", "access", "protection", "instances", "created_at", "updated_at"],
+  "properties": {
+    "schema_version": { "const": "0.1.0-draft" },
+    "location_id": {
+      "type": "string",
+      "pattern": "^pai:loc:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "kind": {
+      "enum": ["local_fixed", "local_removable", "network_attached", "offline_media", "cloud_object_storage", "cloud_drive", "other"]
+    },
+    "provider": { "type": "string", "minLength": 1 },
+    "owner": { "type": "string", "minLength": 1 },
+    "lifecycle": { "enum": ["candidate", "approved", "suspended", "retired"] },
+    "access": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "interfaces"],
+      "properties": {
+        "mode": { "enum": ["automated", "manual", "unknown"] },
+        "interfaces": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "status"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "status": { "enum": ["unknown", "claimed", "verified", "unavailable"] },
+              "evidence_ref": { "type": "string", "minLength": 1 },
+              "verified_at": { "type": "string", "format": "date-time" }
+            }
+          }
+        },
+        "credential_ref": {
+          "type": "string",
+          "pattern": "^secret://[A-Za-z0-9._/-]+$",
+          "description": "External secret-store reference only; never the credential value."
+        }
+      }
+    },
+    "protection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["encryption_at_rest", "sharing"],
+      "properties": {
+        "encryption_at_rest": { "enum": ["none", "os_full_disk", "provider_managed", "application_managed", "unknown"] },
+        "sharing": { "enum": ["private", "shared_account", "shared_space", "public", "unknown"] }
+      }
+    },
+    "assigned_content_classes": {
+      "type": "array",
+      "items": { "enum": ["weights", "selected_derivatives", "source_code", "official_reports", "small_datasets_exception", "metadata"] },
+      "uniqueItems": true
+    },
+    "locator_hints": {
+      "type": "array",
+      "description": "Mutable hints such as a mount path, volume label, or remote prefix. Never used as identity or secrets.",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "instances": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["store_instance_id", "format_version", "state"],
+        "properties": {
+          "store_instance_id": {
+            "type": "string",
+            "pattern": "^pai:store:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "format_version": { "const": "1" },
+          "state": { "enum": ["active", "read_only", "suspected_lost", "retired"] },
+          "created_at": { "type": "string", "format": "date-time" },
+          "root_hint": { "type": "string", "minLength": 1 },
+          "filesystem": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": { "type": "string", "minLength": 1 },
+              "case_sensitive": { "enum": [true, false, "unknown"] }
+            }
+          }
+        }
+      }
+    },
+    "capacity_snapshots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["observed_at", "total_bytes", "available_bytes", "source"],
+        "properties": {
+          "store_instance_id": { "type": "string", "pattern": "^pai:store:[0-9a-f-]+$" },
+          "observed_at": { "type": "string", "format": "date-time" },
+          "total_bytes": { "type": "integer", "minimum": 0 },
+          "available_bytes": { "type": "integer", "minimum": 0 },
+          "source": { "type": "string", "minLength": 1 },
+          "claimed": { "type": "boolean", "description": "True means a user/provider claim rather than local measurement." }
+        }
+      }
+    },
+    "notes_ref": { "type": "string", "pattern": "^[A-Za-z0-9._/-]+\\.md$" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" }
+  }
+}

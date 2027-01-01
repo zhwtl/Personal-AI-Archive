@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pai:schema:draft:resource-relation:0.2.0",
+  "title": "Personal AI Archive resource relation (draft)",
+  "description": "Separate provenance facts from use-scoped substitution judgments. No family, recency, or supersedes_release fact by itself implies substitutability.",
+  "oneOf": [
+    { "$ref": "#/$defs/provenance_relation" },
+    { "$ref": "#/$defs/substitution_relation" }
+  ],
+  "$defs": {
+    "resource_id": {
+      "type": "string",
+      "pattern": "^pai:r:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "relation_id": {
+      "type": "string",
+      "pattern": "^pai:rel:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "evaluation_ref": {
+      "type": "string",
+      "pattern": "^pai:e:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "provenance_relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "relation_id", "relation_class", "relation_type", "subject_resource_id", "object_resource_id", "asserted_at", "evidence_refs"],
+      "properties": {
+        "schema_version": { "const": "0.2.0-draft" },
+        "relation_id": { "$ref": "#/$defs/relation_id" },
+        "relation_class": { "const": "provenance" },
+        "relation_type": {
+          "enum": ["same_family", "derived_from", "quantized_from", "fine_tuned_from", "converted_from", "supersedes_release"],
+          "description": "same_family is symmetric. derived_from, quantized_from, fine_tuned_from and converted_from point from the derivative subject to its upstream object. supersedes_release points from the later release subject to the earlier release object; it is lineage evidence only."
+        },
+        "subject_resource_id": { "$ref": "#/$defs/resource_id" },
+        "object_resource_id": { "$ref": "#/$defs/resource_id" },
+        "asserted_at": { "type": "string", "format": "date-time" },
+        "evidence_refs": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "notes_ref": { "type": "string", "pattern": "^[A-Za-z0-9._/-]+\\.md$" }
+      }
+    },
+    "substitution_relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "relation_id", "relation_class", "replacement_resource_id", "incumbent_resource_id", "assessment", "assessed_at", "applicable_uses", "uncovered_uses", "evidence_refs", "rationale"],
+      "properties": {
+        "schema_version": { "const": "0.2.0-draft" },
+        "relation_id": { "$ref": "#/$defs/relation_id" },
+        "relation_class": { "const": "substitution" },
+        "replacement_resource_id": {
+          "allOf": [{ "$ref": "#/$defs/resource_id" }],
+          "description": "Candidate used instead of the incumbent for some explicitly assessed purpose."
+        },
+        "incumbent_resource_id": {
+          "allOf": [{ "$ref": "#/$defs/resource_id" }],
+          "description": "Existing resource whose uses are being assessed."
+        },
+        "assessment": {
+          "enum": ["full", "partial", "none", "unknown"],
+          "description": "Use-scoped judgment only. It never changes collection grade or retention state directly."
+        },
+        "assessed_at": { "type": "string", "format": "date-time" },
+        "applicable_uses": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true,
+          "description": "Concrete incumbent uses the replacement can validly cover under the assessed conditions."
+        },
+        "uncovered_uses": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true,
+          "description": "Relevant incumbent uses the replacement does not cover. Unknown is not evidence that this list is empty."
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evaluation_ref" },
+          "uniqueItems": true,
+          "description": "Raw evaluation records for the actual replacement and incumbent resources. The independent validator checks subjects and comparability."
+        },
+        "rationale": { "type": "string", "minLength": 1 },
+        "limitations": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "review_at": { "type": "string", "format": "date-time" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "assessment": { "const": "full" } }, "required": ["assessment"] },
+          "then": {
+            "properties": {
+              "applicable_uses": { "minItems": 1 },
+              "uncovered_uses": { "maxItems": 0 },
+              "evidence_refs": { "minItems": 2 }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "assessment": { "const": "partial" } }, "required": ["assessment"] },
+          "then": {
+            "properties": {
+              "applicable_uses": { "minItems": 1 },
+              "uncovered_uses": { "minItems": 1 },
+              "evidence_refs": { "minItems": 2 }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "assessment": { "const": "none" } }, "required": ["assessment"] },
+          "then": {
+            "properties": {
+              "applicable_uses": { "maxItems": 0 },
+              "uncovered_uses": { "minItems": 1 },
+              "evidence_refs": { "minItems": 2 }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

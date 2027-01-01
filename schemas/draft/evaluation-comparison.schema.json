@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pai:schema:draft:evaluation-comparison:0.4.0",
+  "title": "Personal AI Archive evaluated comparison (draft)",
+  "description": "A dated conclusion derived from all selected raw observations under a versioned metric-condition policy. Raw evidence is immutable. Matching policy semantics, arithmetic, conflicts and duplicate accounting require the independent validator.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "comparison_id", "baseline_resource_id", "candidate_resource_id",
+    "dimension", "metric_name", "condition_policy_id", "comparison_strength",
+    "declared_differences", "aggregation", "outcome", "reason_codes",
+    "compared_at", "evidence_refs", "rationale"
+  ],
+  "properties": {
+    "schema_version": { "const": "0.4.0-draft" },
+    "comparison_id": {
+      "type": "string",
+      "pattern": "^pai:cmp:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "baseline_resource_id": {
+      "type": "string",
+      "pattern": "^pai:r:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "candidate_resource_id": {
+      "type": "string",
+      "pattern": "^pai:r:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "dimension": {
+      "enum": ["comprehensive", "reasoning", "coding", "chinese", "english", "mathematics", "vision", "audio", "image_generation", "video_generation", "tool_use", "uncensorship", "cost_effectiveness", "collection_value", "other"]
+    },
+    "metric_name": { "type": "string", "minLength": 1 },
+    "condition_policy_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Versioned policy classifying subject variables and nuisance conditions. The policy registry is supplied to the independent validator."
+    },
+    "comparison_strength": {
+      "enum": ["strict", "declared_differences"],
+      "description": "strict means all policy-controlled nuisance conditions matched; declared_differences means at least one policy-permitted difference was explicitly disclosed. Subject variables such as model revision and quantization may differ in either case."
+    },
+    "declared_differences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["field", "baseline_value", "candidate_value", "expected_effect", "rationale"],
+        "properties": {
+          "field": { "type": "string", "minLength": 1 },
+          "baseline_value": { "type": ["string", "integer", "number", "boolean", "object", "array", "null"] },
+          "candidate_value": { "type": ["string", "integer", "number", "boolean", "object", "array", "null"] },
+          "expected_effect": { "enum": ["unknown", "candidate_favored", "baseline_favored", "expected_negligible"] },
+          "rationale": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "aggregation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "baseline_sample_count", "candidate_sample_count", "duplicate_observations_excluded"],
+      "properties": {
+        "method": { "enum": ["all_consistent", "mean", "median"] },
+        "baseline_sample_count": { "type": "integer", "minimum": 0 },
+        "candidate_sample_count": { "type": "integer", "minimum": 0 },
+        "duplicate_observations_excluded": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "outcome": { "enum": ["improved", "regressed", "unchanged", "unknown"] },
+    "reason_codes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "missing_baseline_evidence", "missing_candidate_evidence", "invalid_subject",
+          "invalid_comparison_policy", "missing_condition", "unlisted_condition",
+          "condition_mismatch", "undeclared_condition_difference", "invalid_declaration",
+          "retracted_evidence", "metric_mismatch", "missing_direction",
+          "mixed_subject_variables", "invalid_numeric_value", "invalid_aggregation_method",
+          "heterogeneous_aggregation_conditions", "conflicting_evidence",
+          "condition_type_not_allowed", "invalid_condition_value"
+        ]
+      }
+    },
+    "compared_at": { "type": "string", "format": "date-time" },
+    "evidence_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^pai:e:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$" }
+    },
+    "rationale": { "type": "string", "minLength": 1 },
+    "limitations": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "review_at": { "type": "string", "format": "date-time" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "comparison_strength": { "const": "declared_differences" } }, "required": ["comparison_strength"] },
+      "then": { "properties": { "declared_differences": { "minItems": 1 } } },
+      "else": { "properties": { "declared_differences": { "maxItems": 0 } } }
+    },
+    {
+      "if": { "properties": { "outcome": { "const": "unknown" } }, "required": ["outcome"] },
+      "then": { "properties": { "reason_codes": { "minItems": 1 } } }
+    },
+    {
+      "if": { "properties": { "outcome": { "enum": ["improved", "regressed", "unchanged"] } }, "required": ["outcome"] },
+      "then": { "properties": { "evidence_refs": { "minItems": 2 }, "reason_codes": { "maxItems": 0 } } }
+    }
+  ]
+}

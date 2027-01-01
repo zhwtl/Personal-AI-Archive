@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pai:schema:draft:evaluation:0.3.0",
+  "title": "Personal AI Archive evaluation evidence (draft)",
+  "description": "One dated raw observation for the exact resource actually tested. Base and quantized models have distinct resource IDs; a score is never transferred between them. Derived comparison status and ranks live in separate records.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "evaluation_id", "observation_id", "subject_resource_id", "dimension", "source_class", "metric", "value_type", "value", "source", "status", "limitations", "recorded_at"],
+  "properties": {
+    "schema_version": { "const": "0.3.0-draft" },
+    "evaluation_id": {
+      "type": "string",
+      "pattern": "^pai:e:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "observation_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable upstream run/observation identity within source.publisher. Republished copies keep this ID and are deduplicated; genuinely repeated runs get distinct IDs."
+    },
+    "subject_resource_id": {
+      "type": "string",
+      "pattern": "^pai:r:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "description": "The exact resource whose bytes/configuration were tested. A quantized derivative uses its own resource_id, never its base model's."
+    },
+    "dimension": {
+      "enum": ["comprehensive", "reasoning", "coding", "chinese", "english", "mathematics", "vision", "audio", "image_generation", "video_generation", "tool_use", "uncensorship", "cost_effectiveness", "collection_value", "other"]
+    },
+    "source_class": {
+      "enum": ["official_benchmark", "independent_third_party", "local_measurement", "community_feedback", "archive_assessment"]
+    },
+    "metric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "definition": { "type": "string", "minLength": 1 },
+        "unit": { "type": "string", "minLength": 1 },
+        "higher_is_better": { "enum": [true, false, "not_applicable", "unknown"] },
+        "scale": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "minimum": { "type": "number" },
+            "maximum": { "type": "number" }
+          }
+        }
+      }
+    },
+    "value_type": {
+      "enum": ["integer", "decimal", "text"],
+      "description": "Integer quantities use arbitrary-precision JSON integers. Decimal quantities are canonical base-10 strings to avoid binary floating-point rounding. Text is qualitative and never ranked numerically."
+    },
+    "value": {
+      "oneOf": [{ "type": "integer" }, { "type": "string" }],
+      "description": "Raw reported value; shape is constrained by value_type."
+    },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lower": { "type": "number" },
+        "upper": { "type": "number" },
+        "level": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+        "sample_size": { "type": "integer", "minimum": 1 },
+        "kind": { "enum": ["confidence_interval", "credible_interval", "range", "standard_error", "other", "unknown"] }
+      }
+    },
+    "conditions": {
+      "type": "object",
+      "description": "Comparability context. Specialized metrics may add keys; a missing key means unreported, not a default.",
+      "properties": {
+        "benchmark_version": { "type": "string", "minLength": 1 },
+        "subset": { "type": "string", "minLength": 1 },
+        "shot_count": { "type": ["integer", "string"], "minimum": 0 },
+        "prompt_template": { "type": "string", "minLength": 1 },
+        "harness_revision": { "type": "string", "minLength": 1 },
+        "model_revision": { "type": "string", "minLength": 1 },
+        "quantization": { "type": "string", "minLength": 1 },
+        "runtime": { "type": "string", "minLength": 1 },
+        "hardware": { "type": "string", "minLength": 1 },
+        "sampling": { "type": "object" },
+        "tool_budget": { "type": ["integer", "string"], "minimum": 0 },
+        "cost_scenario": {
+          "type": "object",
+          "description": "For cost_effectiveness: currency, date, region, service tier, unit basis, hardware/energy/API assumptions as applicable.",
+          "additionalProperties": true
+        },
+        "other_conditions": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      },
+      "additionalProperties": true
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["publisher", "url", "relationship_to_subject", "reproducibility"],
+      "properties": {
+        "publisher": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "relationship_to_subject": { "enum": ["author_self", "commissioned_by_subject", "independent", "unknown"] },
+        "funding_disclosed": { "enum": [true, false, "not_applicable", "unknown"] },
+        "reproducibility": { "enum": ["reproducible", "partially_reproducible", "not_reproducible", "unknown"] },
+        "reported_on": { "type": "string", "format": "date" },
+        "artifact_ref": { "type": "string", "minLength": 1 }
+      }
+    },
+    "status": { "enum": ["recorded", "verified", "disputed", "retracted"] },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "recorded_at": { "type": "string", "format": "date-time" },
+    "status_note": { "type": "string", "minLength": 1 }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "value_type": { "const": "integer" } }, "required": ["value_type"] },
+      "then": { "properties": { "value": { "type": "integer" } } }
+    },
+    {
+      "if": { "properties": { "value_type": { "const": "decimal" } }, "required": ["value_type"] },
+      "then": { "properties": { "value": { "type": "string", "pattern": "^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?$" } } }
+    },
+    {
+      "if": { "properties": { "value_type": { "const": "text" } }, "required": ["value_type"] },
+      "then": { "properties": { "value": { "type": "string", "minLength": 1 } } }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pai:schema:draft:replica-event:0.3.0",
+  "title": "Personal AI Archive append-only replica state event (draft)",
+  "description": "One physical replica transition. State changes require an event plus typed evidence; legality, freshness and required evidence are enforced by validate_replica_history. Events are never overwritten.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "event_id", "replica_id", "resource_id", "manifest_id", "occurred_at", "recorded_at", "actor", "action", "from_state", "to_state", "reason", "evidence_refs"],
+  "properties": {
+    "schema_version": { "const": "0.3.0-draft" },
+    "event_id": {
+      "type": "string",
+      "pattern": "^pai:revt:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "replica_id": {
+      "type": "string",
+      "pattern": "^pai:rep:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "resource_id": {
+      "type": "string",
+      "pattern": "^pai:r:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "manifest_id": {
+      "type": "string",
+      "pattern": "^pai:man:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "occurred_at": { "type": "string", "format": "date-time" },
+    "recorded_at": { "type": "string", "format": "date-time" },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "identity"],
+      "properties": {
+        "type": { "enum": ["human", "automation"] },
+        "identity": { "type": "string", "minLength": 1 }
+      }
+    },
+    "action": {
+      "enum": [
+        "activate_verified", "mark_damaged", "lose_access", "restore_as_active",
+        "reaccess_verified", "reaccess_damaged", "begin_removal",
+        "cancel_removal_reverified", "confirm_removal", "mark_removal_unverified",
+        "verify_prior_removal", "reopen_residual_copy", "reopen_reachable_residual"
+      ]
+    },
+    "from_state": {
+      "enum": ["not_recorded", "active", "damaged", "removal_pending", "removed_verified", "removal_unverified", "inaccessible"]
+    },
+    "to_state": {
+      "enum": ["active", "damaged", "removal_pending", "removed_verified", "removal_unverified", "inaccessible"]
+    },
+    "reason": { "type": "string", "minLength": 1 },
+    "evidence_refs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^pai:proof:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+      }
+    }
+  }
+}
