@@ -29,8 +29,8 @@ JSON Schema 只检查字段、枚举、类型、基本条件与引用形式。�
 - 第三轮：存在 `end_retention` 时必须显式传 `replicas` 与 `replica_events`；空馆藏要传空列表，不能用默认 `None` 省略。所有 Replica/事件须属于当前 Resource，完整校验历史与关闭时点投影。
 - 第三轮：Comparison 的 `dimension` 与 `metric_name` 必须逐条等于所有引用 Evaluation；指标定义/单位/方向/尺度须彼此一致。条件策略规则可声明 `allowed_types`；对象/数组按确定 JSON 语义比较，非法条件值给原因码而非抛 `TypeError`。
 - 第三轮：生命周期政策必须显式提供。`buffer_days` 为 1..3650 的严格整数，`authorization_valid_days` 为 1..366 的严格整数，bool、0、负数、越界都拒绝；`approvers` 为非空、无重复的 `list`/`set`，成员是合法完整身份字符串。不提供默认授权人。
-- 阶段 2.1.1：`evaluation.conditions.sampling` 明确为采样参数对象；顶层有序调度等使用其他具名字段，业务策略以 `allowed_types` 声明。新增 `tools/validate_record.py` 统一入口：Schema 失败不执行业务规则；业务上下文先做容器/成员结构预检，缺失或畸形不伪造注册表、不调用业务规则并返回结构化无效结果。没有升级任何 Schema 版本。
+- 阶段 2.1.1：`evaluation.conditions.sampling` 明确为采样参数对象；顶层有序调度等使用其他具名字段，业务策略以 `allowed_types` 声明。新增 `tools/validate_record.py` 统一入口：Schema 失败不执行业务规则；业务上下文先做全量快照成员结构预检，缺失或畸形不伪造注册表、不调用业务规则并返回结构化无效结果。replicas、replica_events、evidence_records、lifecycle_events 各自在 list 内强制主键唯一，重复项定位到第二次索引。没有升级任何 Schema 版本。
 
 ## 复现测试
 
-在工作区根目录运行 `python tests/run_all.py`。阶段 2.1.1 含上下文边界补充的最终实际结果：Draft 2020-12 元 Schema **10/10**，有效/无效样本 **155/155**，业务规则及集成 unittest **140/140**，合计 **305/305**，失败 0、错误 0、跳过 0。详见 [验证器 Fail-Closed 报告](../docs/15-validator-failclosed-report.md) 与 [上下文边界补充报告](../docs/16-validator-context-boundary-report.md)。
+在工作区根目录运行 `python tests/run_all.py`。阶段 2.1.1 含上下文集合身份修复的最终实际结果：Draft 2020-12 元 Schema **10/10**，有效/无效样本 **155/155**，业务规则及集成 unittest **151/151**，合计 **316/316**，失败 0、错误 0、跳过 0。详见 [验证器 Fail-Closed 报告](../docs/15-validator-failclosed-report.md)、[上下文边界补充报告](../docs/16-validator-context-boundary-report.md) 与 [上下文集合身份报告](../docs/17-context-identity-report.md)。

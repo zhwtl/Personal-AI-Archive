@@ -114,7 +114,7 @@ Comparison 不能改写原始证据语义：`dimension` 和 `metric_name` 必须
 
 - JSON Schema 2020-12：字段、枚举、ID、profile、量化来源、条件性最低证据数、Windows 禁止字符形态、状态事件/操作证据/复开证据格式、结构化差异声明与原因码。
 - `tools/archive_rules.py`：RFC 8785、实际文件 SHA-256、精确有理数、条件类型与确定性 JSON 比较、原始 Evaluation 元数据一致性、Replica 转换/历史、复开证据归属/时间/操作绑定、强制关闭参数、严格生命周期政策、证据类型/新鲜度、部分替代。
-- `tools/validate_record.py`：统一调度 Draft 2020-12 Schema 与现有业务函数；Schema 通过后先对实际使用的 context 容器和记录做 Schema/Policy 结构预检，失败返回结构化 `context_type_invalid/context_record_invalid/context_missing` 且不调用业务函数。畸形 Comparison Policy 在输入边界返回 `unknown/invalid_comparison_policy`，不再进入依赖内部结构的计算。它不替代业务函数，也不把 Schema 通过当成物理事实。
+- `tools/validate_record.py`：统一调度 Draft 2020-12 Schema 与现有业务函数；Schema 通过后先对实际使用的 context 容器和记录做 Schema/Policy 结构预检，失败返回结构化 `context_type_invalid/context_record_invalid/context_missing` 且不调用业务函数。全量上下文快照的每个成员都须结构合法；四类 list 的 event_id/evidence_id/replica_id 在同一集合内唯一，重复项返回第二次索引和首次索引。外层只读 Mapping 可接受，嵌套记录须是当前 JSON 序列化边界支持的合法记录。它不替代业务函数，也不把 Schema 通过当成物理事实。
 - 后续操作工具负责读取真实介质并生成证据；JSON 或 Python 规则通过都不能替代对实际字节的完整读取。
 
 阶段 2.1.1 的修复范围、调用流程与实测结果见 [验证器 Fail-Closed 报告](15-validator-failclosed-report.md)。

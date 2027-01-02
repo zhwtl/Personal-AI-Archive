@@ -60,4 +60,6 @@ flowchart LR
 
 验证结果消费规则：`valid=true` 表示实际执行的检查没有发现错误，不代表所有适用检查已完成；`complete=true` 才表示当前入口要求的验证范围已完成。需要完整验证的下游必须检查 `valid and complete`；流程要求必须执行业务规则时还应检查 `business_status == "passed"`。Operational Evidence 的结构/账本规则通过不等于真实物理操作已获证明。
 
+上下文快照契约：调用方传入的每个 resources/manifests/evaluations/policies Mapping 或 replica_events/evidence_records/lifecycle_events/replicas list，代表本次验证使用的整个上下文快照。快照中所有成员都必须通过对应结构检查；即使某成员与当前目标记录无直接引用关系，只要属于该快照，它畸形就会使整个上下文预检失败。该要求只保证快照成员结构完整，不代表成员之间的所有跨对象业务关系或全局注册表已经验证。外层 context 可为普通 dict 或受支持的只读 Mapping；Mapping/list 中的记录值必须是能通过现有 JSON 序列化边界并满足当前 Schema 的 JSON 对象，不承诺嵌套 MappingProxyType 或任意自定义 Mapping 作为记录内容。
+
 该设计允许以后增加 Hugging Face、官方发布源、模型社区、论文索引、对象云、NAS、离线盘或人工云盘清单等适配器，而不改变资源、清单、副本、事件四类核心身份。

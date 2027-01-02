@@ -247,8 +247,10 @@ def _check_list_records(
     name: str,
     value: list[Any],
     schema_name: str,
+    id_field: str,
     issues: list[ValidationIssue],
 ) -> None:
+    first_index_by_id: dict[str, int] = {}
     for index, record in enumerate(value):
         location = f"context.{name}[{index}]"
         if not isinstance(record, MappingABC):
@@ -263,6 +265,15 @@ def _check_list_records(
                 "context", "context_record_invalid", location,
                 f"context record failed {schema_name}: {_schema_issue_summary(schema_issues)}",
             ))
+            continue
+        record_id = record.get(id_field)
+        if record_id in first_index_by_id:
+            issues.append(ValidationIssue(
+                "context", "context_record_invalid", location,
+                f"duplicate {id_field} {record_id!r}; first occurrence at index {first_index_by_id[record_id]}",
+            ))
+        else:
+            first_index_by_id[record_id] = index
 
 
 def _check_policy_mapping(value: MappingABC, issues: list[ValidationIssue]) -> None:
@@ -345,14 +356,14 @@ def _preflight_context(
             _check_mapping_records(key, values[key], schema_name, id_field, issues)
     if "policies" in values:
         _check_policy_mapping(values["policies"], issues)
-    for key, schema_name in (
-        ("replica_events", "replica-event.schema.json"),
-        ("evidence_records", "operational-evidence.schema.json"),
-        ("lifecycle_events", "lifecycle-event.schema.json"),
-        ("replicas", "replica.schema.json"),
+    for key, schema_name, id_field in (
+        ("replica_events", "replica-event.schema.json", "event_id"),
+        ("evidence_records", "operational-evidence.schema.json", "evidence_id"),
+        ("lifecycle_events", "lifecycle-event.schema.json", "event_id"),
+        ("replicas", "replica.schema.json", "replica_id"),
     ):
         if key in values:
-            _check_list_records(key, values[key], schema_name, issues)
+            _check_list_records(key, values[key], schema_name, id_field, issues)
     if "replica" in values:
         valid, schema_issues = _schema_check(values["replica"], "replica.schema.json")
         if not valid:

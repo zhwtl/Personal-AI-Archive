@@ -25,7 +25,7 @@ Personal AI Archive 是长期维护的个人 AI 生态资源档案项目。它�
 | [实施计划](docs/09-implementation-plan.md) | 政策完成与未来实际存储/工具/试点阶段边界 |
 | [决策历史与正式状态](docs/10-open-decisions.md) | D1–D12 已关闭；历史建议与开放参数 |
 | [治理政策正式基线](docs/14-governance-policy-proposal.md) | 当前批准政策唯一正式入口 |
-| [阶段 2.1.1 验证器 Fail-Closed 报告](docs/15-validator-failclosed-report.md)、[上下文边界补充报告](docs/16-validator-context-boundary-report.md) | 畸形 Policy 修复、统一入口上下文预检、sampling 语义与 305 项测试 |
+| [阶段 2.1.1 验证器 Fail-Closed 报告](docs/15-validator-failclosed-report.md)、[上下文边界补充报告](docs/16-validator-context-boundary-report.md)、[上下文集合身份报告](docs/17-context-identity-report.md) | 畸形 Policy 修复、统一入口上下文预检与 list 身份唯一性、sampling 语义与 316 项测试 |
 | [第一轮报告](docs/11-schema-revision-test-report.md)、[第二轮报告](docs/12-round2-revision-report.md)、[第三轮报告](docs/13-round3-revision-report.md) | 历史技术修订记录；其中未决/验收状态已被正式治理基线更新 |
 
 技术合约仍为 [schemas/draft 草稿](schemas/README.md)（10 份），参考验证器与测试属于技术资产；治理政策批准没有修改它们。
