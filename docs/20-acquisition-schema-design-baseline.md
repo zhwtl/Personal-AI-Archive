@@ -56,6 +56,18 @@
 
 这些取值和文件名是设计建议，未写入 `schemas/`，也未通过正式 Schema 校验。`schema_version` 候选为精确常量 `1.0.0-draft`；是否沿用 `-draft` 后缀、正式版本号如何升级，属于评审选择。
 
+**Schema 资源号与实例版本映射（候选）：** `$id` 中的 `1.0.0` 是 Schema 发布资源号，实例 `schema_version: 1.0.0-draft` 是带生命周期标记的实例格式版本；二者不是两个已批准版本。建议未来注册表显式保存如下映射，而不是靠字符串裁剪猜测：
+
+| 记录类型 | 实例 `schema_version` | Schema `$id`（候选） | 注册关系 |
+| --- | --- | --- | --- |
+| Draft Revision | `1.0.0-draft` | `urn:pai:schema:draft:acquisition-plan-draft:1.0.0` | 实例版本唯一映射到该 Schema 资源 |
+| Submitted Revision | `1.0.0-draft` | `urn:pai:schema:draft:acquisition-plan-submitted:1.0.0` | 同上 |
+| Approval Request | `1.0.0-draft` | `urn:pai:schema:draft:acquisition-approval-request:1.0.0` | 同上 |
+| Approval Decision | `1.0.0-draft` | `urn:pai:schema:draft:acquisition-approval-decision:1.0.0` | 同上 |
+| Revocation Event | `1.0.0-draft` | `urn:pai:schema:draft:acquisition-revocation-event:1.0.0` | 同上 |
+
+现有 10 类也采用“实例 `0.x.0-draft` 对应资源 `$id ...:0.x.0`”的文件内模式；本设计沿用该模式并显式登记映射，不把候选版本升级为已批准版本，也不因统一命名修改现有十类 Schema。
+
 ### 2.2 Envelope 的共同组成部分
 
 推荐把“envelope”理解为所有新记录必须共同具备的**分派与记录来源字段**，不强迫不同对象采用同名主键：
@@ -92,7 +104,7 @@
 | 时间 | `string` + RFC 3339 `date-time`，必须带时区；系统写入建议规范化为 UTC `Z`，保留可证来源时间 | 提案要求提交/决定/记录时间；没有规定数据库/时钟或精度 | format=date-time，静态先后只能在同记录内做 if/then 不能比较时间 | 时间是否真实、时钟可信、 occurred/decided/recorded 关系由受控入口/B；不得用来排序并发事实 |
 | 摘要对象 | 建议 `{algorithm: const SHA-256, value: 64 lower hex}`；规范化 profile 与域分离另列为字段 | RFC 8785/SHA-256/域分离为提案推荐，OD-09 未关闭 | object、const、pattern | B 必须按确切算法排除自身并重算；摘要不是签名，不能证明作者 |
 | 数量/字节 | 建议严格非负整数，0..9007199254740991；用于文件数、字节、请求次数、版本等 | 沿用现有 Schema 的安全整数模式；具体每字段上限需设计 | integer、minimum、maximum | 实际计数、计量口径和并发余额由 B/C |
-| 费用 | 建议已知金额使用整数最小货币单位或规范十进制字符串，并伴随 ISO 4217/自定义单位与精度定义；不得用二进制浮点 | 提案禁止把未知费用当零；免费/未知/预估/实际如何表达属 OD-13/17 | integer 或 pattern string，拒绝 number 浮点 | 精确解析、单位一致、费用上限和账单对账由 B/C；Schema 不证明实际费用 |
+| 费用 | 建议已知金额使用整数最小货币单位或规范十进制字符串，并伴随 ISO 4217/自定义单位与精度定义；不得用二进制浮点 | Request 可如实记录 `cost.kind=unknown`；该值不是零、无限额度或可执行费用上限。approved 的硬限额必须可比较、可执行；OD-13/17 尚未决定未知费用最终如何处理 | integer 或 pattern string，拒绝 number 浮点；Schema 只判形状，不能独自证明硬限额可执行 | 精确解析、单位一致、费用上限和账单对账由 B/C；approved 的未知费用不可充当硬限额；Schema 不证明实际费用 |
 | 协调顺序 | 建议 `coordination_position: {ordering_domain:string, position:string, profile_version:string}`；`position` 为同一域内由协调器解释的不透明单调位置 | 提案明确不以本地时钟排序、不能由普通调用方任意填写；具体 token 编码无需在业务 Schema 固定 | 非空字符串/对象结构；不能凭正则证明单调 | 只有 C 能分配和保证先后；B 只能检查同域记录及已提供顺序证据；不能比较不同 ordering_domain |
 | 摘要/顺序是否入摘要 | Plan snapshot digest 只覆盖冻结计划语义，排除 digest 自身、投影、展示摘要、Envelope 审计时间和协调顺序 | 提案要求摘要不自引用；精确排除集须由 OD-09/内容 profile 决定 | Schema 可标字段结构，不能计算 | B 重算；C 保护原记录。协调顺序若放入 canonical plan content 会造成无意义循环/每写变化，设计建议排除 |
 
@@ -163,7 +175,7 @@
 | `plan_binding` | object：plan_id/version/snapshot_digest | R | 与 Request 同冻结；引用精确 Summary | 系统从 Submitted 复制 | 结构与摘要格式 | B 查 Revision 存在且 digest 一致；C 在提交时防 TOCTOU |
 | `presented_scope` | object | R | 人实际审阅的动作/路径/端点/能力/费用边界快照 | 请求方提供，入口冻结 | 只能验范围对象结构 | B 规范化并比较；不能证明 UI 真实展示 |
 | `normalized_scope` | object | R 或 C | 版本化规范化坐标，记录创建时冻结 | 受控规范化器 | 仅坐标结构 | unknown/算法版本存在仍不能批准；B |
-| `requested_limits` | object | R | 提议的执行/请求/字节/文件/费用/窗口上限 | 请求方 | 非负整数/精确金额/结构 | B 检查上限不自相矛盾；政策值 OD-05/13/17 |
+| `requested_limits` | object | R | 申请材料中的执行/请求/字节/文件/费用/窗口提议；费用可明确为未知事实 | 请求方 | 非负整数/精确金额/结构 | 未知费用只是申请事实，不是批准额度或零；B 检查结构，政策值 OD-05/13/17 |
 | `requester` | actor object | R | 提交申请人身份声明 | 已认证请求方/入口 | 结构 | 身份认证机制不由 Schema 证明 |
 | `requester_idempotency_key` | object：scope/key 或 string | R | 创建请求幂等键；不授权 | 调用方生成，入口命名空间隔离 | 格式/长度 | C 同键同意图返回原请求，同键异内容冲突 |
 | `request_reason`、`related_request_ids`、`related_approval_ids` | enum/string + ID arrays | R/O | 拒绝后重审、新范围、旧批准不可用的呈示 | 请求方/受控查询器 | enum/uniqueItems | B 查引用真实、关系比较和已耗用量 |
@@ -173,6 +185,8 @@
 | `request_status_projection` | — | D，禁止持久字段 | 由是否存在 Decision 派生 | 查询器 | 不进入 Schema | 不得写回 Request |
 
 **设计建议：** `presented_scope` 与 `normalized_scope` 分离可以保留“人看到什么”和“机器怎样比较”；是否把二者合为一个对象留给正式评审。若规范化结果为 `unknown`，Request 可以保留为待决/不可批准材料，不能生成有效 approved Decision 或 Permit。
+
+**未知费用边界：** Request 的 `cost: {"kind":"unknown"}` 可以保留为真实申请事实，但既不是零费用、也不是无限额度、更不能充当 `granted_limits` 中的有效硬限额。approved 必须提供可执行、可比较的费用边界；OD-13/17 尚未决定未知费用应按何种方式转为硬限额、是否要求免费证据、是否允许限额审批或直接阻断，不能由实现者补默认策略。
 
 ### 4.4 Approval Decision
 
@@ -187,19 +201,21 @@
 | `decision` | enum `approved`/`rejected` | R | 人工最终决定 | 受控认证入口记录 | 是 | 不能是程序推断；身份真实性见 OD-18 |
 | `decided_by` | actor/principal declaration | R | 声称的决定主体；不自动可信 | 认证渠道提供 | 结构/身份格式 | B 核对批准人资格；认证真实性需外部证据/C |
 | `decided_at` | date-time | R | 决定被作出时间；不由系统用当前时间补造 | 认证渠道/人 | 格式 | B 与证据时间规则；不可当协调顺序 |
-| `authentication_evidence_refs` | array strings | C/R 建议 | 认证会话/签名/批准记录引用，不是秘密 | 可信渠道/入口 | 字符串数组 | 证据是否来自获准渠道、未被重放由 B/外部机制；结构未定 |
+| `authentication_evidence_refs` | array strings | R（approved 与 rejected 均应具备，设计建议） | 认证会话/签名/批准记录引用，不是秘密；只证明“有证据引用” | 可信渠道/入口 | 字符串数组、至少一项 | 证据是否来自获准渠道、主体是否有权、未被重放由 B/外部机制；OD-11/18 的渠道和证据结构仍 OPEN |
 | `decision_reason`、`evidence_refs` | string/array | rejected 必填；approved 可选/条件 | 理由与支持证据 | 决定人提供 | minLength/数组 | 内容真实性与审批政策仍 OPEN |
 | `approved_scope` | object | approved 必填；rejected 禁止 | 实际授予范围，可小于请求 | 人/受控入口 | 结构 | B 检查不超请求和规范关系；schema 不比较集合 |
-| `granted_limits` | object | approved 必填；rejected 禁止 | 实际授予的执行/字节/费用等上限 | 人/入口 | 精确数值 | B/C 检查额度约束；OD-04/13/17 |
+| `granted_limits` | object | approved 必填；rejected 禁止 | 实际授予的执行/请求/字节/文件/费用等可执行硬限额；费用未知不能充当限额 | 人/入口 | 精确数值/明确边界结构；不能以 unknown 代替费用上限 | B/C 检查额度约束和累计账；OD-04/13/17 的最终规则 OPEN |
 | `not_after` | date-time | approved 必填；rejected 禁止 | 批准硬到期时间；无默认天数 | 人/入口 | 格式 | OD-05 值 OPEN；B 时间、C 新 Permit 阻断 |
 | `expiration`、`revoked`、`effective_status` | — | 禁止作为 Decision 字段 | 过期/撤销/阻断由其他事实派生 | 查询器 | 不进入 Schema | 防止伪装人工决定 |
 | `recorded_at`、`recorded_by` | date-time / system actor | R | 接收记录元数据，与 `decided_by` 分离 | 系统 | 格式 | C 不可改；不是认证证据 |
 
-**条件关系建议：** `approved` 必须有实际范围、硬限额、到期和认证证据；`rejected` 不得携带授予范围/限额，但必须有拒绝原因。若 OD-18 决定认证证据为外部引用，Schema 只验证引用非空；若渠道完整性要求签名/服务回执，新增字段需在冻结前决定，不能用 `decided_by` 字符串代替。
+**条件关系建议：** `approved` 必须有实际范围、可执行硬限额、到期和认证证据；`rejected` 不得携带授予范围/限额，但必须有拒绝原因和认证证据。**approved 与 rejected 都是最终人工决定**：一方面 approved 会形成授权来源，另一方面 rejected 会影响重新申请、历史审计和后续决定路径；只要求 approved 带认证证据会让程序注入的“拒绝”看起来与真实拒绝具有相同权威性。因此设计建议两者均至少持有一项认证证据引用；这统一了字段表和伪 Schema。它只是引用要求，不等于已认证身份，也不决定认证渠道/强度—OD-11、OD-18 仍 OPEN，OD-21 的账户/凭据身份不因本建议关闭。
+
+**approved 费用硬限额：** 如果批准覆盖费用适用的操作，`granted_limits` 必须给出可执行、可比较的金额/单位/上限或其他经治理规定的硬边界；`cost: unknown` 不能满足该条件。对于费用未知的 Request，是要求先查清费用、提供可比较的保守上限、证明免费，还是暂不允许该项执行，仍由 OD-13/17 与 D8 的既有独立付费审批规则决定，本文不选择。
 
 ### 4.5 Revocation Event
 
-职责：对已 approved 的 `approval_id` 追加不可逆撤销事实，不修改原 Decision；只影响未来 Permit，不抹去旧事实。
+职责：对已 approved 的 `approval_id` 追加不可逆撤销事实，不修改原 Decision，也不追溯抹去既有批准、已签发事实、执行或历史审计。Revocation 与 Permit 的先后由协调器确定；撤销对特定 Permit、操作阶段和未来授权的法律/执行效果仍由 OD-06 决定，不能仅从 Revocation Event 字段提前推导最终处置。
 
 | 字段 | 类型 | 必填/可选 | 不可变/摘要 | 生成主体 | Schema 验证 | 跨对象/协调 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -208,13 +224,13 @@
 | `approval_id` | string | R | 指向原批准 | 撤销上下文 | 格式 | B 查原 Decision approved；rejected 不可撤销；Schema 不查 |
 | `revoked_by` | actor/principal declaration | R | 声称的撤销主体 | 认证渠道 | 结构 | 权限/身份真实性外部；OD-18 |
 | `revoked_at` | date-time | R | 撤销请求被作出时间（可证） | 人/渠道 | 格式 | 不能替代协调顺序 |
-| `effective_at` | date-time | O，仅可证实 | 声称生效时间；不得自动由系统补造 | 人/证据 | 格式 | 与提交顺序、未来执行的关系 B/C；OD-06 |
+| `effective_at` | date-time | O，仅可证实 | 声称的生效时间；不得自动由系统补造，也不能替代协调位置或决定各操作最终处置 | 人/证据 | 格式 | 与提交顺序及既有/未来 Permit 的关系由 B/C 和 OD-06；本字段不自行取消 Permit |
 | `revocation_reason`、`evidence_refs` | string/array | R/C | 撤销理由和证据 | 人/入口 | 长度/结构 | 内容/正当权限 B/治理 |
 | `authentication_evidence_refs` | array strings | R 建议 | 撤销输入的认证证据引用 | 可信渠道 | 结构 | 真实性不由 Schema 证明 |
-| `coordination_position` | object：domain/position/profile_version | R 对协调记录 | 与未来 Start Permit 同域的持久协调位置；不透明 | 协调器 | 非空结构 | 仅 C 分配/比较先后；B 查同域；不进入业务摘要 |
+| `coordination_position` | object：domain/position/profile_version | R 对协调记录 | 与 Start Permit 可比较的持久协调位置；不代表对所有已签发 Permit 的处置结论 | 协调器 | 非空结构 | 仅 C 分配/比较先后；B 查同域；不进入业务摘要或据此推断操作已取消 |
 | `recorded_at`、`recorded_by` | date-time / system actor | R | 系统记录时间/主体 | 协调入口 | 格式 | 与 `revoked_at/effective_at` 分开；不可由时钟推断顺序 |
 
-**设计建议：** 第一版权限只支持整批准撤销；不提供直接覆盖 Original Decision 的字段。未来部分撤销/定向取消需新事件版本及范围字段。Revocation 与 Permit 的顺序必须由协调器确定；Schema 仅保存/验证位置形态，不能证明其单调或线性化。
+**设计建议与边界：** 第一版权限只支持整批准撤销；不提供直接覆盖 Original Decision 的字段。未来部分撤销/定向取消需新事件版本及范围字段。Revocation 是独立追加的撤销事实，不修改原 Approval Decision；历史事实不得被撤销追溯抹除。撤销与 Permit 的先后关系由协调器确定，Schema 仅保存/验证位置形态，不能证明其单调或线性化。撤销对以下四类情形的影响仍由 OD-06 决定：①撤销发生前已经签发的 Permit；②已取得 Permit 但尚未开始的操作；③已经开始的在途操作；④撤销后的新 Permit。不得从 Revocation Event 本身推导这些操作的最终处置，不得提前宣称撤销只影响未来 Permit、自动取消全部已签发 Permit 或在途操作必然完成/中止。
 
 ## 5. JSON 示例与 Schema 结构草案
 
@@ -348,9 +364,11 @@ Draft 示例故意没有 `snapshot_digest`；它可以被继续编辑，不能�
 }
 ~~~
 
-该示例只表达字段关系。`normalized_scope.coordinates` 的最终形状、费用标签和最低上限均未冻结；`normalized_scope.status=unknown` 的请求只能保留为不可批准材料。
+该示例只表达字段关系。Request 中的 `cost: {"kind":"unknown"}` 是申请时如实记录的未知费用事实，不表示零费用、无限额度或已经批准任何费用；它不能直接成为 approved 的 `granted_limits` 费用硬限额。`normalized_scope.coordinates` 的最终形状、费用标签和最低上限均未冻结；`normalized_scope.status=unknown` 的请求只能保留为不可批准材料。
 
 #### 5.1.4 Approval Decision：approved
+
+以下示例使用一个**仅用于说明硬限额形状的示意金额**（USD 最小货币单位 10000），不是实际授权、不是默认费用、也不是 OD-13/17 已选择单位。它刻意不使用 `cost: {"kind":"unknown"}`，因为 unknown 不能满足 approved 的可执行硬限额要求。
 
 ~~~json
 {
@@ -380,7 +398,11 @@ Draft 示例故意没有 `snapshot_digest`；它可以被继续编辑，不能�
   "granted_limits": {
     "execution_count": 1,
     "request_count": 1,
-    "cost": {"kind": "unknown"}
+    "cost": {
+      "kind": "bounded_hard_cap_illustrative",
+      "currency": "USD",
+      "amount_minor_units": 10000
+    }
   },
   "not_after": "2027-01-04T00:20:00Z",
   "recorded_at": "2027-01-03T00:20:01Z",
@@ -391,7 +413,7 @@ Draft 示例故意没有 `snapshot_digest`；它可以被继续编辑，不能�
 }
 ~~~
 
-rejected 分支不携带 `approved_scope`、`granted_limits`、`not_after`，且应包含 `decision_reason` 与认证证据引用。例子中的一日有效期只是占位，绝不构成 D8 默认期限或 OD-05 决定。
+rejected 分支不携带 `approved_scope`、`granted_limits`、`not_after`，且应包含 `decision_reason` 与认证证据引用。例子中的一日有效期只是占位，绝不构成 D8 默认期限或 OD-05 决定。示意费用标签和金额同样不是已批准的费用政策；OD-13/17 对未知费用如何转成硬限额、免费如何证明及具体单位仍未决定，不能用本示例绕过。
 
 #### 5.1.5 Revocation Event
 
@@ -421,7 +443,7 @@ rejected 分支不携带 `approved_scope`、`granted_limits`、`not_after`，且
 }
 ~~~
 
-`opaque-token-0001` 只演示不透明位置；它不应被跨域比较，也不能从 `revoked_at` 推导。
+`opaque-token-0001` 只演示不透明位置；它不应被跨域比较，也不能从 `revoked_at` 推导。Revocation 的记录不代表其自动取消任何已经签发的 Permit，也不代表所有尚未开始或已经开始的操作为何/是否继续；这些最终效果是 OD-06 的待决范围。示例中的 `effective_at` 未给出，避免把未批准效果写成事实。
 
 ### 5.2 JSON Schema 结构草案
 
@@ -431,6 +453,8 @@ rejected 分支不携带 `approved_scope`、`granted_limits`、`not_after`，且
 - 对严格整数拒绝 bool（JSON Schema integer 不含 bool，Python 端仍需保持现有严格校验习惯）；
 - 给所有 ID、digest、decimal string、nonce/key 提供版本化 pattern；
 - 将复杂对象拆为 `$defs`/共享 profile，而不是复制不可维护的长正则。
+
+五个伪 Schema 的 `$id` 写为 `urn:pai:schema:draft:<type>:1.0.0`，而实例 `schema_version` const 写为 `1.0.0-draft`；这是第 2.1 节明确的“Schema 资源数字发布号 ↔ 实例生命周期版本”候选映射，沿用现有十类文件内模式，不是有意宣称已从候选升级为正式版本。
 
 #### 5.2.1 建议共享定义
 
@@ -596,7 +620,7 @@ Schema 只能固定字段形状；B 必须计算 canonical bytes 并排除 diges
     "decision_reason": { "type": "string", "minLength": 1 },
     "evidence_refs": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
     "approved_scope": { "type": "object" },
-    "granted_limits": { "type": "object" },
+    "granted_limits": { "$ref": "#/$defs/approved_granted_limits" },
     "not_after": { "$ref": "#/$defs/timestamp" }
   },
   "allOf": [
@@ -619,7 +643,7 @@ Schema 只能固定字段形状；B 必须计算 canonical bytes 并排除 diges
 }
 ~~~
 
-认证证据引用只证明“记录声称有证据”，不证明渠道可信。正式 Schema 至少应让 rejected 无法携带授予范围，并让 approved 缺任一硬边界即失败。
+`authentication_evidence_refs` 对 approved 与 rejected 都是顶层必填，这与字段表一致：两种都是最终人工决定，都需要保留认证证据引用用于核验。但引用只证明“记录指向某项证据”，不证明渠道可信、证据真实或主体有权；其结构和强度由 OD-11/18/21 决定。正式 approved 分支还必须引用可执行的 `approved_granted_limits`，其中费用硬限额不得是 `kind=unknown`；具体精确金额/单位/免费证据分支仍待 OD-13/17，伪 `$defs` 名称不表示已冻结结构。正式 Schema 至少应让 rejected 无法携带授予范围，并让 approved 缺任一硬边界即失败。
 
 #### 5.2.6 Revocation Event 伪 Schema
 
@@ -653,7 +677,7 @@ Schema 只能固定字段形状；B 必须计算 canonical bytes 并排除 diges
 }
 ~~~
 
-Revocation 伪 Schema 不提供 `decision`、`approved_scope` 或覆盖更新语义。B 必须核对引用的是 approved Decision；C 必须把 Revocation 与该批准下 Permit 放入同一协调域。
+Revocation 伪 Schema 不提供 `decision`、`approved_scope` 或覆盖更新语义。B 必须核对引用的是 approved Decision；C 必须把 Revocation 与该批准下 Permit 放入同一协调域以确定先后。撤销发生后，已签发 Permit、尚未开始操作、在途操作和未来 Permit 各自如何处置仍由 OD-06 决定；Schema 字段和协调先后本身都不提前决定取消、继续、回滚或失效范围。
 
 ## 6. OPEN DECISIONS 依赖表
 
@@ -667,17 +691,17 @@ Revocation 伪 Schema 不提供 `decision`、`approved_scope` 或覆盖更新语
 | OD-16 provisional candidate | `target.kind`、`candidate_ref` 与 `resource_id` 条件 | 未登记候选字段/是否预建 Resource | 可定义 union 草案，具体值待定 | 阻止 target 条件冻结 |
 | OD-05 D8 有效期 | Decision `not_after`、Request 记录窗口 | 必填是否显式、是否存在无到期形式、恢复窗口 | 可要求人工填明确值而不默认天数 | 阻止 approved 分支生产冻结 |
 | OD-10 再申请/累计 | Request 关联字段、Decision 累计上限、Ledger 引用 | 哪些关联必需、累计增量如何表达 | 可设可选关联数组，语义无法完成 | 阻止 Request/累计额度正式冻结 |
-| OD-11 人工确认形式 | `authentication_evidence_refs`、`decided_by`/reason | 逐字确认、UI 证据、签名/回执形态 | 可留引用字段，具体结构未定 | 阻止认证证据正式冻结 |
-| OD-13 免费/未知费用 | Request `requested_limits.cost`、Decision granted cost | tagged union、允许多少未知、费用单位 | 可明确 unknown 标签，不可当零批准 | 阻止费用对象冻结 |
+| OD-11 人工确认形式 | `authentication_evidence_refs`、`decided_by`/reason | 逐字确认、UI 证据、签名/回执形态；本文件“approved/rejected 都要求证据引用”是待审设计建议 | 可留引用字段，具体结构和确认强度未定 | 阻止认证证据正式冻结 |
+| OD-13 免费/未知费用 | Request `requested_limits.cost`、Decision `granted_limits.cost` | Request 未知可保留；approved 必须可执行硬限额，unknown 本身不足。所有者仍须决定未知费用如何查清、证明免费、给保守上限、允许限额审批或阻断 | 可保留 Request `kind=unknown`；不能把 unknown 放入有效 approved 费用限额；不决定所有未知费用操作一律允许/禁止 | 阻止费用对象与 approved 费用上限正式冻结 |
 | OD-14 登录/凭据范围 | Request/Decision scope、actor/auth 引用 | 何种 secret/交互登录字段、权限范围 | 可只存引用/声明，正式结构待定 | 阻止身份/认证子结构冻结 |
-| OD-18 可信批准渠道 | `decided_by`、auth evidence、Decision 生成入口 | 如何验证决定确为所有者、渠道/强度/撤销权 | 可保留声明和 opaque ref；不能生产 | **阻止任何生产批准边界冻结** |
+| OD-18 可信批准渠道 | `decided_by`、auth evidence、Decision 生成入口 | 如何验证 approved 与 rejected 的决定确为所有者、证据格式/强度/撤销权；引用不等于认证 | 可保留声明和 opaque ref；两种决定均要求证据引用是设计建议，不能生产 | **阻止任何生产批准边界冻结** |
 | OD-21 Secret/账户身份 | scope/plan body 的 account/principal/permission | 哪级身份稳定、轮换规则 | 可要求稳定标识字段，编码未定 | 阻止涉及认证账户的字段冻结 |
 | OD-04 单次/多次执行 | Request/Decision 限额、后续 Permit | max executions 结构/累计政策 | 可候选整数，不默认 1 为政策 | 阻止 granted limits 正式冻结 |
-| OD-06 撤销效果 | Revocation `effective_at`/position、后续 Permit | 在途处理、是否只读对账 | 可明确追加撤销事实，范围待定 | 阻止撤销→执行联动冻结 |
+| OD-06 撤销效果 | Revocation `effective_at`/position、既有和后续 Permit、Attempt 阶段 | 明确保留待决：撤销前已签发 Permit、已签发但尚未开始、已开始/在途操作、撤销后新 Permit 的处置；是否允许只读对账 | 可明确 Revocation 独立追加、不覆盖 Decision、先后由协调器决定；不得从事件推导自动取消/继续或只影响未来 | 阻止撤销→执行联动及生效规则冻结 |
 | OD-08 持久化 | `recorded_at/by`、`coordination_position`、唯一性 | 采用何协调域/幂等/顺序表示 | Schema 可保留不透明位置，不能宣称单调 | 阻止 C 保证及 Revocation 顺序正式冻结 |
-| OD-17 计量/费用/0-RTT | requested/granted limits、protocol evidence、花费字段 | 精确单位、释放、证据格式 | 可保留 tagged fields，安全默认未批准不能作为政策 | 阻止 limits/费用/协议执行字段冻结 |
+| OD-17 计量/费用/0-RTT | requested/granted limits、protocol evidence、花费字段 | 精确单位、预留/释放、未知费用如何满足硬限额、0-RTT 证据格式；approved 不得用 unknown 当费用上限 | 可保留 Request unknown 与 tagged fields；不擅自决定未知费用操作的全部允许/禁止规则 | 阻止 limits/费用/协议执行字段冻结 |
 
-**设计判断：** OD-01/02/03/09/12/16 影响共享 Plan Content 与 Submitted digest；OD-05/10/11/13/14/18/21 影响 Approval 记录/证据；OD-04/06/08/17 影响限额与 Revocation 协调接口。可以保留明确 `unknown`/opaque ref 作为事实字段，但“未决”不能被 Schema 默认转换成 approved、zero、false、now 或不相交。
+**设计判断：** OD-01/02/03/09/12/16 影响共享 Plan Content 与 Submitted digest；OD-05/10/11/13/14/18/21 影响 Approval 记录/证据；OD-04/06/08/17 影响限额与 Revocation 协调接口。Request 可以保留明确 `unknown` 事实，approved 的费用/额度硬限额却不能用 unknown 代替；撤销可以保留独立事件和协调位置，但其对各类 Permit/操作阶段的最终处置仍由 OD-06 决定。“未决”不能被 Schema 默认转换成 approved、zero、false、now、自动取消或不相交。
 
 ## 7. 反例压力测试
 
@@ -689,12 +713,14 @@ Revocation 伪 Schema 不提供 `decision`、`approved_scope` 或覆盖更新语
 | 2 | Submitted 内容改变但摘要未变 | 只能验类型/hex | 重算 canonical digest 并拒绝；查版本/前驱 | 禁止原地覆盖不可变记录；审计保留原快照 |
 | 3 | Request 绑定错误 Revision/version/digest | 验 binding 结构 | 查 Revision 存在、自洽、摘要匹配；不能自行修正 | 请求登记与引用查询同一稳定快照；冲突拒绝 |
 | 4 | 同 Request 同时有 approved/rejected | Schema 分别允许单一决定 | 在完整 decisions 快照发现 >1 条并拒绝 | 持久原子唯一最终决定；重放同意图返回原记录 |
-| 5 | Revocation 试图覆盖 Decision | Schema 无覆盖字段，类型分开 | 查原 Decision 未变、approved 且事件独立追加 | 存储仅追加，禁止 UPDATE/DELETE 原决定；撤销权限受控 |
+| 5 | Revocation 试图覆盖 Decision | Schema 无覆盖字段，类型分开 | 查原 Decision 未变、approved 且事件独立追加；不能由新事件推断已签发 Permit 自动取消 | 存储仅追加，禁止 UPDATE/DELETE 原决定；撤销权限受控；对有 Permit/在途操作的处理按 OD-06 尚未决定 |
 | 6 | `decided_by` 伪造所有者 | 只能验 actor 字符串/结构 | 若批准人名单/认证证据可查，可检查引用与资格 | 可信认证渠道签发/接收决定；Schema 和普通验证器无法证明字符串来源 |
 | 7 | 同 ID、不同 `schema_version` 混淆记录 | 各 Schema 只接受自己的 const 版本 | 输出不兼容/版本冲突；不能把两格式当两业务事实 | 注册表以 record_type/ID 防冲突；未知版本 Fail-Closed；迁移显式 |
-| 8 | 费用用 JSON 浮点数导致十进制误差 | 字段只能 integer 或 canonical decimal string，number 分支不接受 | 校验十进制 grammar、币种/单位、上限；不能补精度 | 精确存储/计算；金额与账单对账采用同一单位 |
-| 9 | 用 `recorded_at` 推断撤销早于 Permit | 只能验日期格式 | 检查原因/证据字段，不用时间文本决定线性顺序 | 协调器分配/比较 `coordination_position`；无法确定先后则拒绝 Permit |
+| 8 | 费用用 JSON 浮点数或 approved 用 unknown 冒充硬限额 | 拒绝浮点；approved 的 granted_limits 结构必须引用可执行费用边界，`kind=unknown` 不满足 | 校验十进制 grammar、币种/单位、上限和非未知硬限额；不能补精度或把 unknown 变零 | 精确存储/计算；按人工批准的已知硬限额预留/对账。未知费用如何获准仍由 OD-13/17 决定，不能自动允许或禁止所有相关操作 |
+| 9 | 用 `recorded_at` 推断撤销早于 Permit | 只能验日期格式 | 检查原因/证据字段，不用时间文本决定线性顺序；先后不自动等于取消/继续 | 协调器分配/比较 `coordination_position`；无法确定先后不能假定安全顺序。先后确定后，对既有已签发 Permit、未开始、在途和未来 Permit 的处置仍按 OD-06 |
 | 10 | 旧版本验证器忽略新增安全字段 | 严格封闭版本并拒绝未知字段；未知 record_type/version 不进入旧 Schema | 对新 schema_version 走新注册器；旧验证器不得 silently accept | 发布/部署版本清单，未知版本 Fail-Closed，不能把字段留在未校验扩展袋 |
+
+**撤销压力测试补充：** Revocation 追加成功、记录变更或协调位置可比较，仅能证明撤销事实及先后；本文件不把“已签发 Permit 自动取消”“未开始操作一定不能继续”“在途操作必然完成/中止”“未来 Permit 一律失效”写成既定结果。这四种情况及撤销前已签发 Permit 的处置均保留给 OD-06，历史审批、证据、成功调用与失败/未知事实不得被撤销追溯抹除。
 
 ## 8. 与现有架构的兼容性
 
@@ -707,7 +733,7 @@ Revocation 伪 Schema 不提供 `decision`、`approved_scope` 或覆盖更新语
 - `SCHEMA_BY_TYPE`：`record_type` -> 已知 Schema/profile；
 - `SUPPORTED_VERSIONS`：`(record_type, schema_version)` -> 受支持的 Schema 文件/校验器。
 
-每个 Schema 仍用 `$id: urn:pai:schema:draft:<type>:<version>` 和 `schema_version const` 固化版本。遇到未知 `record_type` 或未知 `(record_type, schema_version)` 必须 Fail-Closed；不能退回旧启发式，也不能尝试“最新 Schema”猜测兼容。
+每个 Schema 仍用 `$id: urn:pai:schema:draft:<type>:<version>` 和 `schema_version const` 固化版本。候选映射明确为：实例 `schema_version` 的 `1.0.0-draft`（生命周期标记）对应 Schema 资源 `$id` 的数字发布号 `1.0.0`；注册表保存完整对照，不通过正则删除后缀自动推导，也不把该候选号视为已批准正式版本。现有十类 Schema 的版本文件与实例行为保持不变。遇到未知 `record_type` 或未知 `(record_type, schema_version)` 必须 Fail-Closed；不能退回旧启发式，也不能尝试“最新 Schema”猜测兼容。
 
 ### 8.2 类型识别接入顺序
 
@@ -742,7 +768,7 @@ Revocation 伪 Schema 不提供 `decision`、`approved_scope` 或覆盖更新语
 | Submitted Revision | 源 Draft 或 plan 版本历史、摘要 profile | 重算摘要/谱系；Schema 只验摘要对象形状 |
 | Approval Request | Submitted Revision、既有 Requests/Approvals、Scope Ledger快照 | binding、范围关系、关联额度/用量；缺快照不可伪造 |
 | Approval Decision | Request、绑定 Revision、认证证据/渠道、已有 Decisions | 唯一最终决定、批准人资格、范围/限额约束；真实性需外部渠道 |
-| Revocation Event | 原 Approval Decision、认证证据、协调域位置 | 只可撤销 approved；与 Permit 的顺序由协调器而非预检决定 |
+| Revocation Event | 原 Approval Decision、认证证据、协调域位置 | 只可撤销 approved；与 Permit 的顺序由协调器而非预检决定；对既有/未开始/在途/未来 Permit 的效果由 OD-06，不由 Context 预检决定 |
 
 新列表建议在 Context 预检中强制主键唯一：Requests 的 `request_id`、Decisions 的 `approval_id`、Revocations 的 `revocation_id`；同一 Request 最终决定数至多 1 还需专用业务规则，不能只靠全局 ID 唯一。Submitted Revision 可用复合键 `(plan_id, plan_version)`，Future 协调器不能靠普通列表去重代替唯一约束。
 
@@ -758,9 +784,9 @@ Revocation 伪 Schema 不提供 `decision`、`approved_scope` 或覆盖更新语
 1. **OPEN：** `record_type` 字面值、Schema 文件名、`1.0.0-draft` 正式版本号、ID 是否统一 UUIDv7、actor/recorded_by 类型枚举需设计评审确认。
 2. **OPEN：** OD-09 的摘要 canonical profile、域分离字符串、排除字段和版本号尚未批准；当前只能给出形状与重算分工，不能宣称摘要算法已冻结。
 3. **OPEN：** `plan_body` 的共享内容 Schema 未设计，受 OD-01/02/03/12/16 等目标/来源/多目标/候选政策影响。
-4. **OPEN：** Approval 认证证据的结构/强度与可信渠道 OD-18，认证账户/凭据身份 OD-21，人工确认方式 OD-11，不能由 `decided_by` 字符串代替。
-5. **OPEN：** OD-05 的实际到期/恢复窗口、OD-10 的累计再申请、OD-13 的免费/未知费用、OD-17 的计量/预留/释放仍影响字段值和条件。
-6. **OPEN：** OD-06/08 的撤销效果、协调域、顺序不透明 token 外形和持久化实现未定；本基线只建议 `coordination_position` 的语义和分层。
+4. **OPEN：** Approval 认证证据的结构/强度与可信渠道 OD-18，认证账户/凭据身份 OD-21，人工确认方式 OD-11，不能由 `decided_by` 字符串代替。本文件建议 approved/rejected 都具备证据引用，只统一设计条件，不等于渠道/主体已认证或这些 OD 已关闭。
+5. **OPEN：** OD-05 的实际到期/恢复窗口、OD-10 的累计再申请、OD-13 的免费/未知费用、OD-17 的计量/预留/释放仍影响字段值和条件。Request 可以记录未知费用；approved 必须有可比较硬限额，未知费用如何转为上限/证明免费/阻断或有限批准仍未决定。
+6. **OPEN：** OD-06/08 对撤销前已签发 Permit、已签发但未开始、在途及撤销后新 Permit 的最终效果、协调域、顺序不透明 token 外形和持久化实现未定；本基线只规定 Revocation 独立追加、不覆盖 Decision、先后由协调器确定，不从 Revocation 推导各操作的最终处置。
 7. **IMPLEMENTATION-DEPENDENT：** 正式 Schema 需要确认 JSON Schema 版本器是否支持所用 `if/then`、`not`、`uniqueItems`、`format` 组合；本机 JsonSchema.Net 当前可用，但新增 Schema 仍需独立正反样本。
 8. **DERIVED：** Schema 无法验证人类身份、摘要重算、同一 Request 的并发唯一、Revocation/Permit 线性顺序、存储不可改或真实副作用。这些限制不是本轮设计缺陷，必须在正式编写说明和测试门中标明。
 
