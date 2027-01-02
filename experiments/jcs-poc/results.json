@@ -1,0 +1,2018 @@
+{
+  "status": "POC REPORT \u2014 NO PRODUCTION ADOPTION APPROVED",
+  "baseline_commit": "d1badcc50d6a488c96b0bf3e6a8eff5997b69c0a",
+  "metadata": {
+    "candidate": {
+      "distribution": "rfc8785",
+      "version": "0.1.4",
+      "tag": "v0.1.4",
+      "official_repository": "https://github.com/trailofbits/rfc8785.py",
+      "source_commit": "4d9b161f6054301d98d0566e813d020fb019ee10",
+      "license": "Apache-2.0",
+      "wheel_sha256": "520d690b448ecf0703691c76e1a34a24ddcd4fc5bc41d589cb7c58ec651bcd48",
+      "runtime_requirements": [],
+      "optional_requirements_not_installed": [
+        "rfc8785[doc,test,lint] ; extra == \"dev\"",
+        "build ; extra == \"dev\"",
+        "pdoc ; extra == \"doc\"",
+        "ruff ~= 0.3 ; extra == \"lint\"",
+        "mypy >= 1.0 ; extra == \"lint\"",
+        "interrogate ; extra == \"lint\"",
+        "pytest ; extra == \"test\"",
+        "pytest-cov ; extra == \"test\"",
+        "coverage ; extra == \"test\""
+      ],
+      "public_interface": [
+        "dumps(obj) -> bytes",
+        "dump(obj, binary_sink) -> None"
+      ]
+    },
+    "experiment": {
+      "date_utc": "2027-01-02",
+      "python": "3.15.2",
+      "python_implementation": "CPython",
+      "operating_system": "Windows",
+      "platform_release": "10",
+      "machine": "AMD64",
+      "isolated_distributions": [
+        "pip==26.2.2",
+        "rfc8785==0.1.4"
+      ]
+    }
+  },
+  "preserved_pai_policy": {
+    "accepted_types": [
+      "object",
+      "array",
+      "string",
+      "boolean",
+      "null",
+      "safe integer"
+    ],
+    "maximum_abs_integer": 9007199254740991,
+    "floats_rejected": true,
+    "manifest_digest_algorithm": "SHA-256",
+    "manifest_digest_exclusion": "top-level canonical_digest"
+  },
+  "designed_pai_allowed": {
+    "total": 62,
+    "passed": 62,
+    "failed": 0,
+    "failures": [],
+    "cases": [
+      {
+        "id": "basic/empty-object",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "{}",
+          "canonical_utf8_hex": "7b7d",
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "{}",
+          "canonical_utf8_hex": "7b7d",
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "basic/empty-array",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "[]",
+          "canonical_utf8_hex": "5b5d",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "[]",
+          "canonical_utf8_hex": "5b5d",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "basic/simple-object",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "{\"a\":1,\"b\":2}",
+          "canonical_utf8_hex": "7b2261223a312c2262223a327d",
+          "sha256": "43258cff783fe7036d8a43033f830adfc60ec037382473548ac742b888292777"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "{\"a\":1,\"b\":2}",
+          "canonical_utf8_hex": "7b2261223a312c2262223a327d",
+          "sha256": "43258cff783fe7036d8a43033f830adfc60ec037382473548ac742b888292777"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "basic/nested-object-array",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "{\"outer\":[{\"x\":true},[null,7]]}",
+          "canonical_utf8_hex": "7b226f75746572223a5b7b2278223a747275657d2c5b6e756c6c2c375d5d7d",
+          "sha256": "68783379340829414181afe41d9bf21539e4a9104f31b0ba4b07341a71276df5"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "{\"outer\":[{\"x\":true},[null,7]]}",
+          "canonical_utf8_hex": "7b226f75746572223a5b7b2278223a747275657d2c5b6e756c6c2c375d5d7d",
+          "sha256": "68783379340829414181afe41d9bf21539e4a9104f31b0ba4b07341a71276df5"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "basic/string-scalar",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"plain\"",
+          "canonical_utf8_hex": "22706c61696e22",
+          "sha256": "945603a8f587786b463c3f94fce115c0fae88fac2728cc96ddf5981cf7f61741"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"plain\"",
+          "canonical_utf8_hex": "22706c61696e22",
+          "sha256": "945603a8f587786b463c3f94fce115c0fae88fac2728cc96ddf5981cf7f61741"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "basic/boolean-true",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "true",
+          "canonical_utf8_hex": "74727565",
+          "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "true",
+          "canonical_utf8_hex": "74727565",
+          "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "basic/boolean-false",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "false",
+          "canonical_utf8_hex": "66616c7365",
+          "sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "false",
+          "canonical_utf8_hex": "66616c7365",
+          "sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "basic/null",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "null",
+          "canonical_utf8_hex": "6e756c6c",
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "null",
+          "canonical_utf8_hex": "6e756c6c",
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "basic/mixed-types",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "{\"a\":[1],\"b\":false,\"i\":0,\"n\":null,\"s\":\"x\"}",
+          "canonical_utf8_hex": "7b2261223a5b315d2c2262223a66616c73652c2269223a302c226e223a6e756c6c2c2273223a2278227d",
+          "sha256": "151d84280495432de8ea03b5a73ebd68e3de375dd76a6f7ad02982aa27845666"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "{\"a\":[1],\"b\":false,\"i\":0,\"n\":null,\"s\":\"x\"}",
+          "canonical_utf8_hex": "7b2261223a5b315d2c2262223a66616c73652c2269223a302c226e223a6e756c6c2c2273223a2278227d",
+          "sha256": "151d84280495432de8ea03b5a73ebd68e3de375dd76a6f7ad02982aa27845666"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "basic/reordered-keys",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "{\"a\":2,\"m\":3,\"z\":1}",
+          "canonical_utf8_hex": "7b2261223a322c226d223a332c227a223a317d",
+          "sha256": "ebba85cfdc0a724b6cc327ecc545faeb38b9fe02eca603b430eb872f5cf75370"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "{\"a\":2,\"m\":3,\"z\":1}",
+          "canonical_utf8_hex": "7b2261223a322c226d223a332c227a223a317d",
+          "sha256": "ebba85cfdc0a724b6cc327ecc545faeb38b9fe02eca603b430eb872f5cf75370"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "unicode/ascii",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"abcXYZ019 ~!@#$%^&*()-_=+|[]{};:' ,.<>/?\"",
+          "canonical_utf8_hex": "2261626358595a303139207e21402324255e262a28292d5f3d2b7c5b5d7b7d3b3a27202c2e3c3e2f3f22",
+          "sha256": "1130e91dc86eeb87d16306aa4a53defb0faab1d77129b2d75829ecf1dc19c040"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"abcXYZ019 ~!@#$%^&*()-_=+|[]{};:' ,.<>/?\"",
+          "canonical_utf8_hex": "2261626358595a303139207e21402324255e262a28292d5f3d2b7c5b5d7b7d3b3a27202c2e3c3e2f3f22",
+          "sha256": "1130e91dc86eeb87d16306aa4a53defb0faab1d77129b2d75829ecf1dc19c040"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "unicode/chinese",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\u8bcd\u8868/\u4e2d\u6587\u6863\u6848\"",
+          "canonical_utf8_hex": "22e8af8de8a1a82fe4b8ade69687e6a1a3e6a18822",
+          "sha256": "7ae530659fdc60d80f8700a9f6c8a895c8a25b1bf62f8ac7f52bb4ffa97f0ccd"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\u8bcd\u8868/\u4e2d\u6587\u6863\u6848\"",
+          "canonical_utf8_hex": "22e8af8de8a1a82fe4b8ade69687e6a1a3e6a18822",
+          "sha256": "7ae530659fdc60d80f8700a9f6c8a895c8a25b1bf62f8ac7f52bb4ffa97f0ccd"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "unicode/multilingual",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac \u0627\u0644\u0639\u0631\u0628\u064a\u0629 \u65e5\u672c\u8a9e \ud55c\uad6d\uc5b4\"",
+          "canonical_utf8_hex": "22ce95cebbcebbceb7cebdceb9cebaceac20d8a7d984d8b9d8b1d8a8d98ad8a920e697a5e69cace8aa9e20ed959ceab5adec96b422",
+          "sha256": "fa0459b2892574e5a9b704d0ad71ae7ebd0f056b5bf976bd1d1d0df29154c954"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac \u0627\u0644\u0639\u0631\u0628\u064a\u0629 \u65e5\u672c\u8a9e \ud55c\uad6d\uc5b4\"",
+          "canonical_utf8_hex": "22ce95cebbcebbceb7cebdceb9cebaceac20d8a7d984d8b9d8b1d8a8d98ad8a920e697a5e69cace8aa9e20ed959ceab5adec96b422",
+          "sha256": "fa0459b2892574e5a9b704d0ad71ae7ebd0f056b5bf976bd1d1d0df29154c954"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "unicode/supplementary",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\ud83d\ude00\ud801\udc37\"",
+          "canonical_utf8_hex": "22f09f9880f09090b722",
+          "sha256": "c78f70caeecef49fbe41901fc1dfbc8e01b14329b329f8644a88a81bdb4ac5f5"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\ud83d\ude00\ud801\udc37\"",
+          "canonical_utf8_hex": "22f09f9880f09090b722",
+          "sha256": "c78f70caeecef49fbe41901fc1dfbc8e01b14329b329f8644a88a81bdb4ac5f5"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "unicode/combining-sequence",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"A\u030a e\u0301\"",
+          "canonical_utf8_hex": "2241cc8a2065cc8122",
+          "sha256": "4c5fa9c209f2c13472e76c2adb9dfd393a465c925748fe6ec6f36557c4be58b9"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"A\u030a e\u0301\"",
+          "canonical_utf8_hex": "2241cc8a2065cc8122",
+          "sha256": "4c5fa9c209f2c13472e76c2adb9dfd393a465c925748fe6ec6f36557c4be58b9"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "unicode/precomposed",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\u00c5 \u00e9\"",
+          "canonical_utf8_hex": "22c38520c3a922",
+          "sha256": "188c00bc401126e733fc37ae7dd97f5ae27af0ee74100b419ff8cf686a19b82b"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\u00c5 \u00e9\"",
+          "canonical_utf8_hex": "22c38520c3a922",
+          "sha256": "188c00bc401126e733fc37ae7dd97f5ae27af0ee74100b419ff8cf686a19b82b"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "unicode/quote-backslash-slash",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\\\"\\\\/\"",
+          "canonical_utf8_hex": "225c225c5c2f22",
+          "sha256": "106814b96b4576ad5efb709458f6a5e1d0b0653cf234738e0ccc6c435bdef084"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\\\"\\\\/\"",
+          "canonical_utf8_hex": "225c225c5c2f22",
+          "sha256": "106814b96b4576ad5efb709458f6a5e1d0b0653cf234738e0ccc6c435bdef084"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "unicode/line-paragraph-separators",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\u2028\u2029\"",
+          "canonical_utf8_hex": "22e280a8e280a922",
+          "sha256": "e3a0e2262ac7790f4df36b522a8fbdd4ee3370d568eb15dc25c5f1775f14ed6c"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\u2028\u2029\"",
+          "canonical_utf8_hex": "22e280a8e280a922",
+          "sha256": "e3a0e2262ac7790f4df36b522a8fbdd4ee3370d568eb15dc25c5f1775f14ed6c"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "unicode/del-not-escaped",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\u007f\"",
+          "canonical_utf8_hex": "227f22",
+          "sha256": "6fe76740e12a93d5598fe685cb6ad3d3c94e44609065a56866b69647772026ec"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\u007f\"",
+          "canonical_utf8_hex": "227f22",
+          "sha256": "6fe76740e12a93d5598fe685cb6ad3d3c94e44609065a56866b69647772026ec"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "keys/ascii",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "{\"0\":4,\"A\":2,\"a\":3,\"z\":1}",
+          "canonical_utf8_hex": "7b2230223a342c2241223a322c2261223a332c227a223a317d",
+          "sha256": "36e8801efa6401d5a972fa739995e056b7bc3d0441abc5c0d2dadec411eb802a"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "{\"0\":4,\"A\":2,\"a\":3,\"z\":1}",
+          "canonical_utf8_hex": "7b2230223a342c2241223a322c2261223a332c227a223a317d",
+          "sha256": "36e8801efa6401d5a972fa739995e056b7bc3d0441abc5c0d2dadec411eb802a"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "keys/bmp",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "{\"\u00e9\":1,\"\u00f6\":2,\"\u20ac\":3,\"\ufb33\":4}",
+          "canonical_utf8_hex": "7b22c3a9223a312c22c3b6223a322c22e282ac223a332c22efacb3223a347d",
+          "sha256": "0626eabf0ac1f6f23b7ceedcb82a107d90cc745eb233dea3a193b56bcb1ba502"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "{\"\u00e9\":1,\"\u00f6\":2,\"\u20ac\":3,\"\ufb33\":4}",
+          "canonical_utf8_hex": "7b22c3a9223a312c22c3b6223a322c22e282ac223a332c22efacb3223a347d",
+          "sha256": "0626eabf0ac1f6f23b7ceedcb82a107d90cc745eb233dea3a193b56bcb1ba502"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "keys/supplementary-vs-bmp",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "{\"\ud800\udc00\":2,\"\ud83d\ude00\":3,\"\ue000\":1}",
+          "canonical_utf8_hex": "7b22f0908080223a322c22f09f9880223a332c22ee8080223a317d",
+          "sha256": "a61af3f5de08445d01cc6bca81a3530f888c49e022c9f32c54c0b9a5f43530fe"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "{\"\ud800\udc00\":2,\"\ud83d\ude00\":3,\"\ue000\":1}",
+          "canonical_utf8_hex": "7b22f0908080223a322c22f09f9880223a332c22ee8080223a317d",
+          "sha256": "a61af3f5de08445d01cc6bca81a3530f888c49e022c9f32c54c0b9a5f43530fe"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "keys/insertion-order-a",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "{\"a\":1,\"\u00e9\":2,\"\u20ac\":3,\"\ud800\udc00\":4,\"\ud83d\ude00\":5}",
+          "canonical_utf8_hex": "7b2261223a312c22c3a9223a322c22e282ac223a332c22f0908080223a342c22f09f9880223a357d",
+          "sha256": "9b5bd325eb3e60155d518c81b8aee37ba36a58a37701325063f73007dd45cf42"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "{\"a\":1,\"\u00e9\":2,\"\u20ac\":3,\"\ud800\udc00\":4,\"\ud83d\ude00\":5}",
+          "canonical_utf8_hex": "7b2261223a312c22c3a9223a322c22e282ac223a332c22f0908080223a342c22f09f9880223a357d",
+          "sha256": "9b5bd325eb3e60155d518c81b8aee37ba36a58a37701325063f73007dd45cf42"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "keys/insertion-order-b",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "{\"a\":1,\"\u00e9\":2,\"\u20ac\":3,\"\ud800\udc00\":4,\"\ud83d\ude00\":5}",
+          "canonical_utf8_hex": "7b2261223a312c22c3a9223a322c22e282ac223a332c22f0908080223a342c22f09f9880223a357d",
+          "sha256": "9b5bd325eb3e60155d518c81b8aee37ba36a58a37701325063f73007dd45cf42"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "{\"a\":1,\"\u00e9\":2,\"\u20ac\":3,\"\ud800\udc00\":4,\"\ud83d\ude00\":5}",
+          "canonical_utf8_hex": "7b2261223a312c22c3a9223a322c22e282ac223a332c22f0908080223a342c22f09f9880223a357d",
+          "sha256": "9b5bd325eb3e60155d518c81b8aee37ba36a58a37701325063f73007dd45cf42"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "numbers/zero",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "0",
+          "canonical_utf8_hex": "30",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "0",
+          "canonical_utf8_hex": "30",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "numbers/positive-one",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "1",
+          "canonical_utf8_hex": "31",
+          "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "1",
+          "canonical_utf8_hex": "31",
+          "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "numbers/negative-one",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "-1",
+          "canonical_utf8_hex": "2d31",
+          "sha256": "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "-1",
+          "canonical_utf8_hex": "2d31",
+          "sha256": "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "numbers/max-safe",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "9007199254740991",
+          "canonical_utf8_hex": "39303037313939323534373430393931",
+          "sha256": "f40b423c2dd95ff2b2f027e22208f438cf7242862e5e746860e697308c9add26"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "9007199254740991",
+          "canonical_utf8_hex": "39303037313939323534373430393931",
+          "sha256": "f40b423c2dd95ff2b2f027e22208f438cf7242862e5e746860e697308c9add26"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "numbers/min-safe",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "-9007199254740991",
+          "canonical_utf8_hex": "2d39303037313939323534373430393931",
+          "sha256": "4c933a456bb8f2e9894b2d0b26480439cd72d52fb8a27cbf8fd7f323f22c7815"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "-9007199254740991",
+          "canonical_utf8_hex": "2d39303037313939323534373430393931",
+          "sha256": "4c933a456bb8f2e9894b2d0b26480439cd72d52fb8a27cbf8fd7f323f22c7815"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "numbers/extremes-in-structure",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "{\"hi\":9007199254740991,\"lo\":-9007199254740991,\"z\":0}",
+          "canonical_utf8_hex": "7b226869223a393030373139393235343734303939312c226c6f223a2d393030373139393235343734303939312c227a223a307d",
+          "sha256": "46172226183eff5a3586750c0eb4230ead8493bc053e2dd5db3f108417d5c173"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "{\"hi\":9007199254740991,\"lo\":-9007199254740991,\"z\":0}",
+          "canonical_utf8_hex": "7b226869223a393030373139393235343734303939312c226c6f223a2d393030373139393235343734303939312c227a223a307d",
+          "sha256": "46172226183eff5a3586750c0eb4230ead8493bc053e2dd5db3f108417d5c173"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "controls/u0000",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\\u0000\"",
+          "canonical_utf8_hex": "225c753030303022",
+          "sha256": "700174b26850d224c7a156cb6a45cea08031eab640fcfc1eaf7f770ab9aeaa66"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\\u0000\"",
+          "canonical_utf8_hex": "225c753030303022",
+          "sha256": "700174b26850d224c7a156cb6a45cea08031eab640fcfc1eaf7f770ab9aeaa66"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "controls/u0001",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\\u0001\"",
+          "canonical_utf8_hex": "225c753030303122",
+          "sha256": "b81cfb0a6715e53b373345b49e8ad94eb55fd777519dc539373d0634973c186e"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\\u0001\"",
+          "canonical_utf8_hex": "225c753030303122",
+          "sha256": "b81cfb0a6715e53b373345b49e8ad94eb55fd777519dc539373d0634973c186e"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "controls/u0002",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\\u0002\"",
+          "canonical_utf8_hex": "225c753030303222",
+          "sha256": "6f2b5a0f4963b9641a11009c1c25a75805f7e49ac85a513d7999e966d7da3705"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\\u0002\"",
+          "canonical_utf8_hex": "225c753030303222",
+          "sha256": "6f2b5a0f4963b9641a11009c1c25a75805f7e49ac85a513d7999e966d7da3705"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "controls/u0003",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\\u0003\"",
+          "canonical_utf8_hex": "225c753030303322",
+          "sha256": "39b7c3e9fcc7d258f48a42d6183921b18840c1f132a7d881fb3b0f2c51492012"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\\u0003\"",
+          "canonical_utf8_hex": "225c753030303322",
+          "sha256": "39b7c3e9fcc7d258f48a42d6183921b18840c1f132a7d881fb3b0f2c51492012"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "controls/u0004",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\\u0004\"",
+          "canonical_utf8_hex": "225c753030303422",
+          "sha256": "236ef1e44d9f08a1f6453e7006d14d6c2ef64d2fc0e30bc5b26857158c1e7b1e"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\\u0004\"",
+          "canonical_utf8_hex": "225c753030303422",
+          "sha256": "236ef1e44d9f08a1f6453e7006d14d6c2ef64d2fc0e30bc5b26857158c1e7b1e"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "controls/u0005",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\\u0005\"",
+          "canonical_utf8_hex": "225c753030303522",
+          "sha256": "a5ad36793934433a0bfa8e78b9157beede8433779bb8d48fe8338e941e6f555d"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\\u0005\"",
+          "canonical_utf8_hex": "225c753030303522",
+          "sha256": "a5ad36793934433a0bfa8e78b9157beede8433779bb8d48fe8338e941e6f555d"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "controls/u0006",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\\u0006\"",
+          "canonical_utf8_hex": "225c753030303622",
+          "sha256": "47637acdb13d9058f109ba3132025e211fb33b012422d85673668c32481d6580"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\\u0006\"",
+          "canonical_utf8_hex": "225c753030303622",
+          "sha256": "47637acdb13d9058f109ba3132025e211fb33b012422d85673668c32481d6580"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "controls/u0007",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\\u0007\"",
+          "canonical_utf8_hex": "225c753030303722",
+          "sha256": "bc4748cf817763f51dc0d0d7034c52d1d6af3974b1fdc86999bb6d339f3366b4"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\\u0007\"",
+          "canonical_utf8_hex": "225c753030303722",
+          "sha256": "bc4748cf817763f51dc0d0d7034c52d1d6af3974b1fdc86999bb6d339f3366b4"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "controls/u0008",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\\b\"",
+          "canonical_utf8_hex": "225c6222",
+          "sha256": "764b71f1436ed52909511f169b4a41282426dc60382846132cd6c2a02f4df149"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\\b\"",
+          "canonical_utf8_hex": "225c6222",
+          "sha256": "764b71f1436ed52909511f169b4a41282426dc60382846132cd6c2a02f4df149"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "controls/u0009",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\\t\"",
+          "canonical_utf8_hex": "225c7422",
+          "sha256": "729e2865c247816a9f99d1f7fe87f8b8fe1e74815fdb5547de30a0e570b275ea"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\\t\"",
+          "canonical_utf8_hex": "225c7422",
+          "sha256": "729e2865c247816a9f99d1f7fe87f8b8fe1e74815fdb5547de30a0e570b275ea"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "controls/u000a",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\\n\"",
+          "canonical_utf8_hex": "225c6e22",
+          "sha256": "d7a5e915306d21dc1937ad5616f1dc9682e759e75ef51dd05fd9ddc98a078ea1"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\\n\"",
+          "canonical_utf8_hex": "225c6e22",
+          "sha256": "d7a5e915306d21dc1937ad5616f1dc9682e759e75ef51dd05fd9ddc98a078ea1"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "controls/u000b",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\\u000b\"",
+          "canonical_utf8_hex": "225c753030306222",
+          "sha256": "0b3c45b45a3ea9ac8dec30a87e230862c3e7e6e2e6f83f4dca0009aee5bc71f8"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\\u000b\"",
+          "canonical_utf8_hex": "225c753030306222",
+          "sha256": "0b3c45b45a3ea9ac8dec30a87e230862c3e7e6e2e6f83f4dca0009aee5bc71f8"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "controls/u000c",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\\f\"",
+          "canonical_utf8_hex": "225c6622",
+          "sha256": "28712b453e305cb36748f9f0aed7bf52bdc87fc8666627c3cd647d3fba5f61c1"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\\f\"",
+          "canonical_utf8_hex": "225c6622",
+          "sha256": "28712b453e305cb36748f9f0aed7bf52bdc87fc8666627c3cd647d3fba5f61c1"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "controls/u000d",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\\r\"",
+          "canonical_utf8_hex": "225c7222",
+          "sha256": "8eb852fe331310caa37e80df8a4d52ee8deb3ddc0a5143b52c662d984d9e8018"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\\r\"",
+          "canonical_utf8_hex": "225c7222",
+          "sha256": "8eb852fe331310caa37e80df8a4d52ee8deb3ddc0a5143b52c662d984d9e8018"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "controls/u000e",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\\u000e\"",
+          "canonical_utf8_hex": "225c753030306522",
+          "sha256": "c7d3023ebd33d6980a473a2fb1c93f2281425757c9d6fac2cff0b7da3e067e77"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\\u000e\"",
+          "canonical_utf8_hex": "225c753030306522",
+          "sha256": "c7d3023ebd33d6980a473a2fb1c93f2281425757c9d6fac2cff0b7da3e067e77"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "controls/u000f",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\\u000f\"",
+          "canonical_utf8_hex": "225c753030306622",
+          "sha256": "058d0704cd6183ffcb0fa41e9e733fb754f64b7c784e009937cbda01d068ed57"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\\u000f\"",
+          "canonical_utf8_hex": "225c753030306622",
+          "sha256": "058d0704cd6183ffcb0fa41e9e733fb754f64b7c784e009937cbda01d068ed57"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "controls/u0010",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\\u0010\"",
+          "canonical_utf8_hex": "225c753030313022",
+          "sha256": "a21c199195f063745039afeff24c706f8239e79027531e2be1660fc5a9fbb643"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\\u0010\"",
+          "canonical_utf8_hex": "225c753030313022",
+          "sha256": "a21c199195f063745039afeff24c706f8239e79027531e2be1660fc5a9fbb643"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "controls/u0011",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\\u0011\"",
+          "canonical_utf8_hex": "225c753030313122",
+          "sha256": "f72f54215552142a87cac5404fcdd035393f814b3f8924be765330965e02e0c0"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\\u0011\"",
+          "canonical_utf8_hex": "225c753030313122",
+          "sha256": "f72f54215552142a87cac5404fcdd035393f814b3f8924be765330965e02e0c0"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "controls/u0012",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\\u0012\"",
+          "canonical_utf8_hex": "225c753030313222",
+          "sha256": "5d26db5abc2de6cd4390195339073be074163ef5a288b1ccbdfb88cb67f7fa5b"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\\u0012\"",
+          "canonical_utf8_hex": "225c753030313222",
+          "sha256": "5d26db5abc2de6cd4390195339073be074163ef5a288b1ccbdfb88cb67f7fa5b"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "controls/u0013",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\\u0013\"",
+          "canonical_utf8_hex": "225c753030313322",
+          "sha256": "7ae98bb6aa3ce0d5fee356015c45469346f1bb64f04a37a4edbd9c572a79eee9"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\\u0013\"",
+          "canonical_utf8_hex": "225c753030313322",
+          "sha256": "7ae98bb6aa3ce0d5fee356015c45469346f1bb64f04a37a4edbd9c572a79eee9"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "controls/u0014",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\\u0014\"",
+          "canonical_utf8_hex": "225c753030313422",
+          "sha256": "6a7e1c7af7157bd688c6517f2e9014243058b8451694b34adcf4f14be5143d61"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\\u0014\"",
+          "canonical_utf8_hex": "225c753030313422",
+          "sha256": "6a7e1c7af7157bd688c6517f2e9014243058b8451694b34adcf4f14be5143d61"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "controls/u0015",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\\u0015\"",
+          "canonical_utf8_hex": "225c753030313522",
+          "sha256": "6089bfa90718b2b485ddc4314097ba2ac897a2ccb9156d2143794e5236f9d075"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\\u0015\"",
+          "canonical_utf8_hex": "225c753030313522",
+          "sha256": "6089bfa90718b2b485ddc4314097ba2ac897a2ccb9156d2143794e5236f9d075"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "controls/u0016",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\\u0016\"",
+          "canonical_utf8_hex": "225c753030313622",
+          "sha256": "3bb716d5b7c96a7a0250c208677bf885ab8bda28def6688b51edfc6f72da806f"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\\u0016\"",
+          "canonical_utf8_hex": "225c753030313622",
+          "sha256": "3bb716d5b7c96a7a0250c208677bf885ab8bda28def6688b51edfc6f72da806f"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "controls/u0017",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\\u0017\"",
+          "canonical_utf8_hex": "225c753030313722",
+          "sha256": "9186b55d39726bf2ae0a20330dcc83cdd9a1ac21388e79b326c27f09e2a4d105"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\\u0017\"",
+          "canonical_utf8_hex": "225c753030313722",
+          "sha256": "9186b55d39726bf2ae0a20330dcc83cdd9a1ac21388e79b326c27f09e2a4d105"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "controls/u0018",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\\u0018\"",
+          "canonical_utf8_hex": "225c753030313822",
+          "sha256": "1f776d272d2056d79fe080e79a50332ec3a7414b9b488de0aefa9309c454f775"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\\u0018\"",
+          "canonical_utf8_hex": "225c753030313822",
+          "sha256": "1f776d272d2056d79fe080e79a50332ec3a7414b9b488de0aefa9309c454f775"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "controls/u0019",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\\u0019\"",
+          "canonical_utf8_hex": "225c753030313922",
+          "sha256": "925be399e6a474e5c71ce351f674e0571366b97aad7c0f51c15bf82a6c4c4499"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\\u0019\"",
+          "canonical_utf8_hex": "225c753030313922",
+          "sha256": "925be399e6a474e5c71ce351f674e0571366b97aad7c0f51c15bf82a6c4c4499"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "controls/u001a",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\\u001a\"",
+          "canonical_utf8_hex": "225c753030316122",
+          "sha256": "e03ab01444d2832c583a3a50415c2ab811cce5935746e501bc34c6677418caa4"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\\u001a\"",
+          "canonical_utf8_hex": "225c753030316122",
+          "sha256": "e03ab01444d2832c583a3a50415c2ab811cce5935746e501bc34c6677418caa4"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "controls/u001b",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\\u001b\"",
+          "canonical_utf8_hex": "225c753030316222",
+          "sha256": "9981bd8cc60e5cd9c790c3aea1a189ea518a45423f2ab3cf07ea5930104b16c2"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\\u001b\"",
+          "canonical_utf8_hex": "225c753030316222",
+          "sha256": "9981bd8cc60e5cd9c790c3aea1a189ea518a45423f2ab3cf07ea5930104b16c2"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "controls/u001c",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\\u001c\"",
+          "canonical_utf8_hex": "225c753030316322",
+          "sha256": "1ab3273b0619d122831439f7c82e4c998b3720827cb41772c4c8b63dc75e9094"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\\u001c\"",
+          "canonical_utf8_hex": "225c753030316322",
+          "sha256": "1ab3273b0619d122831439f7c82e4c998b3720827cb41772c4c8b63dc75e9094"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "controls/u001d",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\\u001d\"",
+          "canonical_utf8_hex": "225c753030316422",
+          "sha256": "7338927e1e35d753214ce2835d6dde931aef64763d66ce2034ad1c5d5f372f04"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\\u001d\"",
+          "canonical_utf8_hex": "225c753030316422",
+          "sha256": "7338927e1e35d753214ce2835d6dde931aef64763d66ce2034ad1c5d5f372f04"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "controls/u001e",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\\u001e\"",
+          "canonical_utf8_hex": "225c753030316522",
+          "sha256": "2ea65264eb349ad1b685cfaf03f336b5cee389dc50f22ac9bb92db1ce7d36912"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\\u001e\"",
+          "canonical_utf8_hex": "225c753030316522",
+          "sha256": "2ea65264eb349ad1b685cfaf03f336b5cee389dc50f22ac9bb92db1ce7d36912"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      },
+      {
+        "id": "controls/u001f",
+        "pai": {
+          "accepted": true,
+          "canonical_text": "\"\\u001f\"",
+          "canonical_utf8_hex": "225c753030316622",
+          "sha256": "6e1f297fd3657440862f051f44e4bc0ee6b26348011e5891e91aa1aa7e9c0759"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "\"\\u001f\"",
+          "canonical_utf8_hex": "225c753030316622",
+          "sha256": "6e1f297fd3657440862f051f44e4bc0ee6b26348011e5891e91aa1aa7e9c0759"
+        },
+        "checks": {
+          "canonical_string_equal": true,
+          "canonical_utf8_equal": true,
+          "sha256_equal": true
+        }
+      }
+    ]
+  },
+  "designed_pai_rejected": {
+    "total": 18,
+    "pai_rejected": 18,
+    "pai_unexpectedly_accepted": [],
+    "external_accepted": [
+      "float/one-point-zero",
+      "float/negative-zero",
+      "float/one-point-five",
+      "float/large-scientific",
+      "float/small-scientific",
+      "float/tiny-rfc-example"
+    ],
+    "external_rejected": [
+      "numbers/positive-2^53",
+      "numbers/negative-2^53",
+      "numbers/large-positive",
+      "numbers/large-negative",
+      "float/nan",
+      "float/positive-infinity",
+      "float/negative-infinity",
+      "unicode/lone-high-surrogate-value",
+      "unicode/lone-low-surrogate-key",
+      "types/non-string-key",
+      "types/set",
+      "types/decimal"
+    ],
+    "cases": [
+      {
+        "id": "numbers/positive-2^53",
+        "pai": {
+          "accepted": false,
+          "error_type": "ArchiveRuleError",
+          "error": "JCS integer outside IEEE-754 safe integer range"
+        },
+        "rfc8785": {
+          "accepted": false,
+          "error_type": "IntegerDomainError",
+          "error": "9007199254740992 exceeds safe integer domain for JSON floats"
+        },
+        "checks": {
+          "canonical_string_equal": null,
+          "canonical_utf8_equal": null,
+          "sha256_equal": null
+        }
+      },
+      {
+        "id": "numbers/negative-2^53",
+        "pai": {
+          "accepted": false,
+          "error_type": "ArchiveRuleError",
+          "error": "JCS integer outside IEEE-754 safe integer range"
+        },
+        "rfc8785": {
+          "accepted": false,
+          "error_type": "IntegerDomainError",
+          "error": "-9007199254740992 exceeds safe integer domain for JSON floats"
+        },
+        "checks": {
+          "canonical_string_equal": null,
+          "canonical_utf8_equal": null,
+          "sha256_equal": null
+        }
+      },
+      {
+        "id": "numbers/large-positive",
+        "pai": {
+          "accepted": false,
+          "error_type": "ArchiveRuleError",
+          "error": "JCS integer outside IEEE-754 safe integer range"
+        },
+        "rfc8785": {
+          "accepted": false,
+          "error_type": "IntegerDomainError",
+          "error": "18014398509481984 exceeds safe integer domain for JSON floats"
+        },
+        "checks": {
+          "canonical_string_equal": null,
+          "canonical_utf8_equal": null,
+          "sha256_equal": null
+        }
+      },
+      {
+        "id": "numbers/large-negative",
+        "pai": {
+          "accepted": false,
+          "error_type": "ArchiveRuleError",
+          "error": "JCS integer outside IEEE-754 safe integer range"
+        },
+        "rfc8785": {
+          "accepted": false,
+          "error_type": "IntegerDomainError",
+          "error": "-18014398509481984 exceeds safe integer domain for JSON floats"
+        },
+        "checks": {
+          "canonical_string_equal": null,
+          "canonical_utf8_equal": null,
+          "sha256_equal": null
+        }
+      },
+      {
+        "id": "float/one-point-zero",
+        "pai": {
+          "accepted": false,
+          "error_type": "ArchiveRuleError",
+          "error": "JCS floats are not part of the PAI manifest profile"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "1",
+          "canonical_utf8_hex": "31",
+          "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+        },
+        "checks": {
+          "canonical_string_equal": null,
+          "canonical_utf8_equal": null,
+          "sha256_equal": null
+        }
+      },
+      {
+        "id": "float/negative-zero",
+        "pai": {
+          "accepted": false,
+          "error_type": "ArchiveRuleError",
+          "error": "JCS floats are not part of the PAI manifest profile"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "0",
+          "canonical_utf8_hex": "30",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        "checks": {
+          "canonical_string_equal": null,
+          "canonical_utf8_equal": null,
+          "sha256_equal": null
+        }
+      },
+      {
+        "id": "float/one-point-five",
+        "pai": {
+          "accepted": false,
+          "error_type": "ArchiveRuleError",
+          "error": "JCS floats are not part of the PAI manifest profile"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "1.5",
+          "canonical_utf8_hex": "312e35",
+          "sha256": "9f29a130438b81170b92a42650f9a94291ecad60bd47af2a3886e75f7f728725"
+        },
+        "checks": {
+          "canonical_string_equal": null,
+          "canonical_utf8_equal": null,
+          "sha256_equal": null
+        }
+      },
+      {
+        "id": "float/large-scientific",
+        "pai": {
+          "accepted": false,
+          "error_type": "ArchiveRuleError",
+          "error": "JCS floats are not part of the PAI manifest profile"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "1e+30",
+          "canonical_utf8_hex": "31652b3330",
+          "sha256": "7412d94bdf30adfa71080e057185e1a8de86e2e99a8350b011df8ac41ed5a6e3"
+        },
+        "checks": {
+          "canonical_string_equal": null,
+          "canonical_utf8_equal": null,
+          "sha256_equal": null
+        }
+      },
+      {
+        "id": "float/small-scientific",
+        "pai": {
+          "accepted": false,
+          "error_type": "ArchiveRuleError",
+          "error": "JCS floats are not part of the PAI manifest profile"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "0.002",
+          "canonical_utf8_hex": "302e303032",
+          "sha256": "8d938122d3904436fd32a463678148c7b7595bf667f263a65ab79059e5833a21"
+        },
+        "checks": {
+          "canonical_string_equal": null,
+          "canonical_utf8_equal": null,
+          "sha256_equal": null
+        }
+      },
+      {
+        "id": "float/tiny-rfc-example",
+        "pai": {
+          "accepted": false,
+          "error_type": "ArchiveRuleError",
+          "error": "JCS floats are not part of the PAI manifest profile"
+        },
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "1e-27",
+          "canonical_utf8_hex": "31652d3237",
+          "sha256": "26baf4828d488c0744642cf36f23d01ce4b66afd61a9a689d96e1c3f9015a3d9"
+        },
+        "checks": {
+          "canonical_string_equal": null,
+          "canonical_utf8_equal": null,
+          "sha256_equal": null
+        }
+      },
+      {
+        "id": "float/nan",
+        "pai": {
+          "accepted": false,
+          "error_type": "ArchiveRuleError",
+          "error": "JCS floats are not part of the PAI manifest profile"
+        },
+        "rfc8785": {
+          "accepted": false,
+          "error_type": "FloatDomainError",
+          "error": "nan is not representable in JCS"
+        },
+        "checks": {
+          "canonical_string_equal": null,
+          "canonical_utf8_equal": null,
+          "sha256_equal": null
+        }
+      },
+      {
+        "id": "float/positive-infinity",
+        "pai": {
+          "accepted": false,
+          "error_type": "ArchiveRuleError",
+          "error": "JCS floats are not part of the PAI manifest profile"
+        },
+        "rfc8785": {
+          "accepted": false,
+          "error_type": "FloatDomainError",
+          "error": "inf is not representable in JCS"
+        },
+        "checks": {
+          "canonical_string_equal": null,
+          "canonical_utf8_equal": null,
+          "sha256_equal": null
+        }
+      },
+      {
+        "id": "float/negative-infinity",
+        "pai": {
+          "accepted": false,
+          "error_type": "ArchiveRuleError",
+          "error": "JCS floats are not part of the PAI manifest profile"
+        },
+        "rfc8785": {
+          "accepted": false,
+          "error_type": "FloatDomainError",
+          "error": "-inf is not representable in JCS"
+        },
+        "checks": {
+          "canonical_string_equal": null,
+          "canonical_utf8_equal": null,
+          "sha256_equal": null
+        }
+      },
+      {
+        "id": "unicode/lone-high-surrogate-value",
+        "pai": {
+          "accepted": false,
+          "error_type": "UnicodeEncodeError",
+          "error": "'utf-8' codec can't encode character '\\ud800' in position 0: surrogates not allowed"
+        },
+        "rfc8785": {
+          "accepted": false,
+          "error_type": "CanonicalizationError",
+          "error": "input contains non-UTF-8 codepoints"
+        },
+        "checks": {
+          "canonical_string_equal": null,
+          "canonical_utf8_equal": null,
+          "sha256_equal": null
+        }
+      },
+      {
+        "id": "unicode/lone-low-surrogate-key",
+        "pai": {
+          "accepted": false,
+          "error_type": "UnicodeEncodeError",
+          "error": "'utf-16-be' codec can't encode character '\\udc00' in position 0: surrogates not allowed"
+        },
+        "rfc8785": {
+          "accepted": false,
+          "error_type": "UnicodeEncodeError",
+          "error": "'utf-16-be' codec can't encode character '\\udc00' in position 0: surrogates not allowed"
+        },
+        "checks": {
+          "canonical_string_equal": null,
+          "canonical_utf8_equal": null,
+          "sha256_equal": null
+        }
+      },
+      {
+        "id": "types/non-string-key",
+        "pai": {
+          "accepted": false,
+          "error_type": "ArchiveRuleError",
+          "error": "JCS object keys must be strings"
+        },
+        "rfc8785": {
+          "accepted": false,
+          "error_type": "CanonicalizationError",
+          "error": "object keys must be strings"
+        },
+        "checks": {
+          "canonical_string_equal": null,
+          "canonical_utf8_equal": null,
+          "sha256_equal": null
+        }
+      },
+      {
+        "id": "types/set",
+        "pai": {
+          "accepted": false,
+          "error_type": "ArchiveRuleError",
+          "error": "unsupported JCS value type: set"
+        },
+        "rfc8785": {
+          "accepted": false,
+          "error_type": "CanonicalizationError",
+          "error": "unsupported type: <class 'set'>"
+        },
+        "checks": {
+          "canonical_string_equal": null,
+          "canonical_utf8_equal": null,
+          "sha256_equal": null
+        }
+      },
+      {
+        "id": "types/decimal",
+        "pai": {
+          "accepted": false,
+          "error_type": "ArchiveRuleError",
+          "error": "unsupported JCS value type: Decimal"
+        },
+        "rfc8785": {
+          "accepted": false,
+          "error_type": "CanonicalizationError",
+          "error": "unsupported type: <class 'decimal.Decimal'>"
+        },
+        "checks": {
+          "canonical_string_equal": null,
+          "canonical_utf8_equal": null,
+          "sha256_equal": null
+        }
+      }
+    ],
+    "external_outcome_counts": {
+      "IntegerDomainError": 4,
+      "accepted": 6,
+      "FloatDomainError": 3,
+      "CanonicalizationError": 4,
+      "UnicodeEncodeError": 1
+    }
+  },
+  "deterministic_generated": {
+    "seed": 310001,
+    "max_depth": 4,
+    "total": 2000,
+    "passed": 2000,
+    "failed": 0,
+    "failures": [],
+    "ordered_canonical_bytes_sha256": "168d5557602489228bbf6b0127b9a91c7bec485b7cfbab15fde3088f90a82031"
+  },
+  "public_reference_vectors": {
+    "source": "trailofbits/rfc8785.py v0.1.4 test/assets, commit 4d9b161f6054301d98d0566e813d020fb019ee10",
+    "total": 6,
+    "rfc8785_passed": 6,
+    "rfc8785_failed": 0,
+    "rfc8785_uncovered": 0,
+    "pai_in_scope": 4,
+    "pai_equal_when_in_scope": 4,
+    "pai_rejected_by_existing_float_policy": 2,
+    "pai_mismatches_when_in_scope": 0,
+    "cases": [
+      {
+        "name": "arrays",
+        "expected_forms_equal": true,
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "[56,{\"1\":[],\"10\":null,\"d\":true}]",
+          "canonical_utf8_hex": "5b35362c7b2231223a5b5d2c223130223a6e756c6c2c2264223a747275657d5d",
+          "sha256": "099601b171cafed97c333f8878d68e7f8c8f795412adb34b2fdcf0e7c7beac42",
+          "matches_expected": true
+        },
+        "pai": {
+          "accepted": true,
+          "canonical_text": "[56,{\"1\":[],\"10\":null,\"d\":true}]",
+          "canonical_utf8_hex": "5b35362c7b2231223a5b5d2c223130223a6e756c6c2c2264223a747275657d5d",
+          "sha256": "099601b171cafed97c333f8878d68e7f8c8f795412adb34b2fdcf0e7c7beac42"
+        },
+        "pai_matches_expected_when_in_scope": true
+      },
+      {
+        "name": "french",
+        "expected_forms_equal": true,
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "{\"peach\":\"This sorting order\",\"p\u00e9ch\u00e9\":\"is wrong according to French\",\"p\u00eache\":\"but canonicalization MUST\",\"sin\":\"ignore locale\"}",
+          "canonical_utf8_hex": "7b227065616368223a225468697320736f7274696e67206f72646572222c2270c3a96368c3a9223a2269732077726f6e67206163636f7264696e6720746f204672656e6368222c2270c3aa636865223a226275742063616e6f6e6963616c697a6174696f6e204d555354222c2273696e223a2269676e6f7265206c6f63616c65227d",
+          "sha256": "d99d0ebdcb0033cb858cfa830ae46bc0fb3309413b271f1da828c89901a27ed5",
+          "matches_expected": true
+        },
+        "pai": {
+          "accepted": true,
+          "canonical_text": "{\"peach\":\"This sorting order\",\"p\u00e9ch\u00e9\":\"is wrong according to French\",\"p\u00eache\":\"but canonicalization MUST\",\"sin\":\"ignore locale\"}",
+          "canonical_utf8_hex": "7b227065616368223a225468697320736f7274696e67206f72646572222c2270c3a96368c3a9223a2269732077726f6e67206163636f7264696e6720746f204672656e6368222c2270c3aa636865223a226275742063616e6f6e6963616c697a6174696f6e204d555354222c2273696e223a2269676e6f7265206c6f63616c65227d",
+          "sha256": "d99d0ebdcb0033cb858cfa830ae46bc0fb3309413b271f1da828c89901a27ed5"
+        },
+        "pai_matches_expected_when_in_scope": true
+      },
+      {
+        "name": "structures",
+        "expected_forms_equal": true,
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "{\"\":\"empty\",\"1\":{\"\\n\":56,\"f\":{\"F\":5,\"f\":\"hi\"}},\"10\":{},\"111\":[{\"E\":\"no\",\"e\":\"yes\"}],\"A\":{},\"a\":{}}",
+          "canonical_utf8_hex": "7b22223a22656d707479222c2231223a7b225c6e223a35362c2266223a7b2246223a352c2266223a226869227d7d2c223130223a7b7d2c22313131223a5b7b2245223a226e6f222c2265223a22796573227d5d2c2241223a7b7d2c2261223a7b7d7d",
+          "sha256": "605f65004ec2db7692522a0852c22f1c989e036d547e88963d1a3143cf3195d5",
+          "matches_expected": true
+        },
+        "pai": {
+          "accepted": false,
+          "error_type": "ArchiveRuleError",
+          "error": "JCS floats are not part of the PAI manifest profile"
+        },
+        "pai_matches_expected_when_in_scope": null
+      },
+      {
+        "name": "unicode",
+        "expected_forms_equal": true,
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "{\"Unnormalized Unicode\":\"A\u030a\"}",
+          "canonical_utf8_hex": "7b22556e6e6f726d616c697a656420556e69636f6465223a2241cc8a227d",
+          "sha256": "0d99aad92a125196ff887876643fd3206786a84ddce2cee52ba4ad256d2381d3",
+          "matches_expected": true
+        },
+        "pai": {
+          "accepted": true,
+          "canonical_text": "{\"Unnormalized Unicode\":\"A\u030a\"}",
+          "canonical_utf8_hex": "7b22556e6e6f726d616c697a656420556e69636f6465223a2241cc8a227d",
+          "sha256": "0d99aad92a125196ff887876643fd3206786a84ddce2cee52ba4ad256d2381d3"
+        },
+        "pai_matches_expected_when_in_scope": true
+      },
+      {
+        "name": "values",
+        "expected_forms_equal": true,
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "{\"literals\":[null,true,false],\"numbers\":[333333333.3333333,1e+30,4.5,0.002,1e-27],\"string\":\"\u20ac$\\u000f\\nA'B\\\"\\\\\\\\\\\"/\"}",
+          "canonical_utf8_hex": "7b226c69746572616c73223a5b6e756c6c2c747275652c66616c73655d2c226e756d62657273223a5b3333333333333333332e333333333333332c31652b33302c342e352c302e3030322c31652d32375d2c22737472696e67223a22e282ac245c75303030665c6e4127425c225c5c5c5c5c222f227d",
+          "sha256": "2d5e01a318d0f0879ab568c4be289c8b1f64ef8921a53c6277d5e069978baacb",
+          "matches_expected": true
+        },
+        "pai": {
+          "accepted": false,
+          "error_type": "ArchiveRuleError",
+          "error": "JCS floats are not part of the PAI manifest profile"
+        },
+        "pai_matches_expected_when_in_scope": null
+      },
+      {
+        "name": "weird",
+        "expected_forms_equal": true,
+        "rfc8785": {
+          "accepted": true,
+          "canonical_text": "{\"\\n\":\"Newline\",\"\\r\":\"Carriage Return\",\"1\":\"One\",\"</script>\":\"Browser Challenge\",\"\u0080\":\"Control\u007f\",\"\u00f6\":\"Latin Small Letter O With Diaeresis\",\"\u20ac\":\"Euro Sign\",\"\ud83d\ude02\":\"Smiley\",\"\ufb33\":\"Hebrew Letter Dalet With Dagesh\"}",
+          "canonical_utf8_hex": "7b225c6e223a224e65776c696e65222c225c72223a2243617272696167652052657475726e222c2231223a224f6e65222c223c2f7363726970743e223a2242726f77736572204368616c6c656e6765222c22c280223a22436f6e74726f6c7f222c22c3b6223a224c6174696e20536d616c6c204c6574746572204f205769746820446961657265736973222c22e282ac223a224575726f205369676e222c22f09f9882223a22536d696c6579222c22efacb3223a22486562726577204c65747465722044616c6574205769746820446167657368227d",
+          "sha256": "6af595a9aa80110b964b4de3f82a05fa6ae7423005019bacfa2620dddc4e94d1",
+          "matches_expected": true
+        },
+        "pai": {
+          "accepted": true,
+          "canonical_text": "{\"\\n\":\"Newline\",\"\\r\":\"Carriage Return\",\"1\":\"One\",\"</script>\":\"Browser Challenge\",\"\u0080\":\"Control\u007f\",\"\u00f6\":\"Latin Small Letter O With Diaeresis\",\"\u20ac\":\"Euro Sign\",\"\ud83d\ude02\":\"Smiley\",\"\ufb33\":\"Hebrew Letter Dalet With Dagesh\"}",
+          "canonical_utf8_hex": "7b225c6e223a224e65776c696e65222c225c72223a2243617272696167652052657475726e222c2231223a224f6e65222c223c2f7363726970743e223a2242726f77736572204368616c6c656e6765222c22c280223a22436f6e74726f6c7f222c22c3b6223a224c6174696e20536d616c6c204c6574746572204f205769746820446961657265736973222c22e282ac223a224575726f205369676e222c22f09f9882223a22536d696c6579222c22efacb3223a22486562726577204c65747465722044616c6574205769746820446167657368227d",
+          "sha256": "6af595a9aa80110b964b4de3f82a05fa6ae7423005019bacfa2620dddc4e94d1"
+        },
+        "pai_matches_expected_when_in_scope": true
+      }
+    ]
+  },
+  "rfc_float_vectors": {
+    "total": 26,
+    "passed": 26,
+    "failed": 0,
+    "cases": [
+      {
+        "hex_ieee": "0000000000000000",
+        "expected": "0",
+        "expected_error": false,
+        "actual": "0",
+        "passed": true
+      },
+      {
+        "hex_ieee": "8000000000000000",
+        "expected": "0",
+        "expected_error": false,
+        "actual": "0",
+        "passed": true
+      },
+      {
+        "hex_ieee": "0000000000000001",
+        "expected": "5e-324",
+        "expected_error": false,
+        "actual": "5e-324",
+        "passed": true
+      },
+      {
+        "hex_ieee": "8000000000000001",
+        "expected": "-5e-324",
+        "expected_error": false,
+        "actual": "-5e-324",
+        "passed": true
+      },
+      {
+        "hex_ieee": "7fefffffffffffff",
+        "expected": "1.7976931348623157e+308",
+        "expected_error": false,
+        "actual": "1.7976931348623157e+308",
+        "passed": true
+      },
+      {
+        "hex_ieee": "ffefffffffffffff",
+        "expected": "-1.7976931348623157e+308",
+        "expected_error": false,
+        "actual": "-1.7976931348623157e+308",
+        "passed": true
+      },
+      {
+        "hex_ieee": "4340000000000000",
+        "expected": "9007199254740992",
+        "expected_error": false,
+        "actual": "9007199254740992",
+        "passed": true
+      },
+      {
+        "hex_ieee": "c340000000000000",
+        "expected": "-9007199254740992",
+        "expected_error": false,
+        "actual": "-9007199254740992",
+        "passed": true
+      },
+      {
+        "hex_ieee": "4430000000000000",
+        "expected": "295147905179352830000",
+        "expected_error": false,
+        "actual": "295147905179352830000",
+        "passed": true
+      },
+      {
+        "hex_ieee": "7fffffffffffffff",
+        "expected": null,
+        "expected_error": true,
+        "actual": {
+          "error_type": "FloatDomainError",
+          "error": "nan is not representable in JCS"
+        },
+        "passed": true
+      },
+      {
+        "hex_ieee": "7ff0000000000000",
+        "expected": null,
+        "expected_error": true,
+        "actual": {
+          "error_type": "FloatDomainError",
+          "error": "inf is not representable in JCS"
+        },
+        "passed": true
+      },
+      {
+        "hex_ieee": "44b52d02c7e14af5",
+        "expected": "9.999999999999997e+22",
+        "expected_error": false,
+        "actual": "9.999999999999997e+22",
+        "passed": true
+      },
+      {
+        "hex_ieee": "44b52d02c7e14af6",
+        "expected": "1e+23",
+        "expected_error": false,
+        "actual": "1e+23",
+        "passed": true
+      },
+      {
+        "hex_ieee": "44b52d02c7e14af7",
+        "expected": "1.0000000000000001e+23",
+        "expected_error": false,
+        "actual": "1.0000000000000001e+23",
+        "passed": true
+      },
+      {
+        "hex_ieee": "444b1ae4d6e2ef4e",
+        "expected": "999999999999999700000",
+        "expected_error": false,
+        "actual": "999999999999999700000",
+        "passed": true
+      },
+      {
+        "hex_ieee": "444b1ae4d6e2ef4f",
+        "expected": "999999999999999900000",
+        "expected_error": false,
+        "actual": "999999999999999900000",
+        "passed": true
+      },
+      {
+        "hex_ieee": "444b1ae4d6e2ef50",
+        "expected": "1e+21",
+        "expected_error": false,
+        "actual": "1e+21",
+        "passed": true
+      },
+      {
+        "hex_ieee": "3eb0c6f7a0b5ed8c",
+        "expected": "9.999999999999997e-7",
+        "expected_error": false,
+        "actual": "9.999999999999997e-7",
+        "passed": true
+      },
+      {
+        "hex_ieee": "3eb0c6f7a0b5ed8d",
+        "expected": "0.000001",
+        "expected_error": false,
+        "actual": "0.000001",
+        "passed": true
+      },
+      {
+        "hex_ieee": "41b3de4355555553",
+        "expected": "333333333.3333332",
+        "expected_error": false,
+        "actual": "333333333.3333332",
+        "passed": true
+      },
+      {
+        "hex_ieee": "41b3de4355555554",
+        "expected": "333333333.33333325",
+        "expected_error": false,
+        "actual": "333333333.33333325",
+        "passed": true
+      },
+      {
+        "hex_ieee": "41b3de4355555555",
+        "expected": "333333333.3333333",
+        "expected_error": false,
+        "actual": "333333333.3333333",
+        "passed": true
+      },
+      {
+        "hex_ieee": "41b3de4355555556",
+        "expected": "333333333.3333334",
+        "expected_error": false,
+        "actual": "333333333.3333334",
+        "passed": true
+      },
+      {
+        "hex_ieee": "41b3de4355555557",
+        "expected": "333333333.33333343",
+        "expected_error": false,
+        "actual": "333333333.33333343",
+        "passed": true
+      },
+      {
+        "hex_ieee": "becbf647612f3696",
+        "expected": "-0.0000033333333333333333",
+        "expected_error": false,
+        "actual": "-0.0000033333333333333333",
+        "passed": true
+      },
+      {
+        "hex_ieee": "43143ff3c1cb0959",
+        "expected": "1424953923781206.2",
+        "expected_error": false,
+        "actual": "1424953923781206.2",
+        "passed": true
+      }
+    ]
+  },
+  "manifest_digest_preservation": {
+    "passed": true,
+    "checks": {
+      "sealed_manifest_valid": true,
+      "digest_field_excluded": true,
+      "canonical_utf8_equal": true,
+      "external_sha256_equals_pai_digest": true,
+      "pai_direct_digest_equals_sealed": true
+    },
+    "canonical_utf8_sha256": "32fbe36e0ff9b55e49c3b6be2dbc846fd82ee0967f4b8dd06b0fe119727fb1a0",
+    "sealed_digest": "32fbe36e0ff9b55e49c3b6be2dbc846fd82ee0967f4b8dd06b0fe119727fb1a0"
+  },
+  "performance_microbenchmark": {
+    "method": "timeit.repeat; same process; median of 7 repeats of 2000 calls",
+    "pai_nanoseconds_per_call": 33540,
+    "rfc8785_nanoseconds_per_call": 19539,
+    "pai_over_rfc8785_ratio": 1.717,
+    "interpretation_limit": "Microbenchmark on one Windows/Python environment; not a throughput or production guarantee."
+  },
+  "recommendation": {
+    "code": "B",
+    "text": "Suitable for reuse only behind an independent PAI input-validation layer.",
+    "production_adoption_approved": false
+  }
+}
