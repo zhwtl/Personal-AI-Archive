@@ -128,7 +128,7 @@
 | GitHub Release | 官方 Releases 共 8 个、与标签对应；`v0.1.4` 正常发布 | 发布记录存在 |
 | 代码维护状态 | 仓库未归档；主分支最近推送观察为 2026-12-27；2026 年活动主要是依赖/CI、类型、文档和 Python 版本支持 | 仓库有持续维护活动，但不等于有安全响应 SLA |
 | 维护责任治理状态（审计日） | Sigstore TSC Issue #64 “Donating `rfc8785.py`” 自 2026-04-27 起为 `open`，只有 `question` 标签、0 条评论；时间线只有创建者打标签事件。审计日仓库仍为 `trailofbits/rfc8785.py`，查询 `sigstore/rfc8785.py` 返回 404 | 这是**尚未正式接受的捐赠提议**。Trail of Bits 原文称 `Trail of Bits is committed to continuing maintenance of this library, under Sigstore's stewardship.`；该意向以 Sigstore stewardship 为前提，不能写成已完成的治理转移、已接受的 TSC 决定或新的安全 SLA |
-| PyPI 发布 provenance | 0.1.4 wheel 与 sdist 的 PyPI `/integrity/.../provenance` 端点均返回 HTTP 404，PyPI JSON 标记 `has_sig=false`。文件可溯源到 Trail of Bits 项目元数据、上传时间和 SHA-256，但没有可供 `pip`/审计方直接验证的 PyPI PEP 740 构建 provenance | 哈希锁定可核对下载字节，不能自行证明这些字节由哪个工作流/提交构建；不能把哈希一致表述为“已有 PyPI provenance” |
+| PyPI 发布 provenance 与上传标记 | PyPI 0.1.4 官方页面显示 wheel 与 sdist 均为 `Uploaded using Trusted Publishing: Yes`，同时两者均显示 `Without provenance`。PyPI Simple JSON 的 `provenance` 字段为空，`/integrity/.../provenance` 端点返回 HTTP 404，PyPI JSON 标记 `has_sig=false` | **Trusted Publishing 标记说明文件经配置的可信发布通道上传，是上传认证证据；它不等于 PEP 740 provenance。** 当前没有可供 `pip`/审计方直接验证的 PyPI 构建 provenance，不能把上传标记写成已验证的源码提交绑定或具体 OIDC 身份 |
 | GitHub Release 资产签名 | 官方 `v0.1.4` Release 额外提供 wheel、sdist 和源码包的 `.sigstore.json` bundle；实测 wheel bundle 存在且含 `messageSignature` 与 `verificationMaterial` | 这是 GitHub Release 资产侧的另一条签名材料，不等同于 PyPI provenance，也没有被本轮密码学验证；若未来依赖它，必须单独定义信任身份、验证步骤和失败策略 |
 | 许可证 | GitHub SPDX `Apache-2.0`；PyPI classifier Apache；0.1.4 wheel 包含 LICENSE | Apache-2.0 可采用/归档，仍需履行 NOTICE/归属等合规流程 |
 | 运行时依赖 | PyPI 非 extra `requires_dist` 为空；已安装 wheel metadata 只有可选 doc/lint/test extras | 0.1.4 运行时无传递 Python 依赖；构建/测试 extras 不进入生产 wheel |
@@ -147,12 +147,14 @@
 
 | 文件 | 上传时间（2024-09-27，UTC） | SHA-256 | 大小 | 状态 |
 | --- | --- | --- | ---: | --- |
-| `rfc8785-0.1.4-py3-none-any.whl` | 16:33:29 | `520d690b448ecf0703691c76e1a34a24ddcd4fc5bc41d589cb7c58ec651bcd48` | 9240 | 未 yanked；`has_sig=false`；无 PyPI provenance |
-| `rfc8785-0.1.4.tar.gz` | 16:33:31 | `e545841329fe0eee4f6a3b44e7034343100c12b4ec566dc06ca9735681deb4da` | 14321 | 未 yanked；`has_sig=false`；无 PyPI provenance |
+| `rfc8785-0.1.4-py3-none-any.whl` | 16:33:29 | `520d690b448ecf0703691c76e1a34a24ddcd4fc5bc41d589cb7c58ec651bcd48` | 9240 | 未 yanked；Trusted Publishing: Yes；`has_sig=false`；Without provenance |
+| `rfc8785-0.1.4.tar.gz` | 16:33:31 | `e545841329fe0eee4f6a3b44e7034343100c12b4ec566dc06ca9735681deb4da` | 14321 | 未 yanked；Trusted Publishing: Yes；`has_sig=false`；Without provenance |
 
-PyPI 元数据的 Author-email 是 `Trail of Bits <opensource@trailofbits.com>`，但公开 0.1.4 JSON 没有 uploader 字段，项目页也未显示可核实的上传账户。上游 `v0.1.4` 发布工作流配置为在 GitHub Release published 时通过 `pypa/gh-action-pypi-publish` 发布，随后用 Sigstore 签名并把签名材料附到 GitHub Release；这支持“官方自动化发布路径”的判断，但在缺少 PyPI provenance/上传者字段时，不能仅凭本轮材料把具体上传账户或 OIDC 工作流身份说成已由 PyPI 正式证明。
+PyPI 0.1.4 官方页面还分别标明：wheel 与 sdist 的 `Uploaded using Trusted Publishing: Yes`，以及两者的 `Without provenance`。PyPI 的 Author-email 为 `Trail of Bits <opensource@trailofbits.com>`，公开 JSON 没有 uploader 字段；上游 `v0.1.4` 发布工作流配置在 GitHub Release published 时使用 `pypa/gh-action-pypi-publish`。这些资料共同支持“经配置的 Trusted Publishing 自动化通道上传”的判断，但页面上的布尔标记不等于 PyPI 已向审计方给出具体 OIDC subject、具体工作流运行或源码提交的密码学绑定。
 
-Provenance 缺失是一项**来源验证缺口，不是恶意软件证据**。GitHub Release 中存在 Sigstore bundle 只说明提供了另一组签名材料；本轮没有验证其证书身份、透明度日志、工作流引用或产物绑定。
+PyPI 官方定义为：Trusted Publishing 使用 OpenID Connect 在受信任第三方服务与 PyPI 之间交换短时身份令牌，用于自动化上传认证并替代长期 API token。因此 `Trusted Publishing: Yes` 是**上传认证/发布通道层次的证据**：它表明 PyPI 记录了经配置可信发布者的上传，降低了匿名或静态令牌上传的歧义；但仅有该标记不能独立证明产物由哪个源码提交构建。PEP 740 provenance 则是随文件提供、可检索和验证的数字 attestation：它按产物 SHA-256 摘要、文件名等建立密码学来源声明，可在信任发布者与验证策略后绑定构建身份、来源主机或工作流。Trusted Publishing 可以参与产生 provenance，但两个标记在 PyPI 上是独立事实；未提供 attestation 时仍可显示前者为 Yes、后者为 Without provenance。
+
+当前 `Without provenance`、Simple JSON `provenance` 为空及 integrity 端点 404 说明：没有可由 `pip` 标准 attestation 链验证的 PyPI 来源声明，GitHub Release 的 `.sigstore.json` bundle 是另一组材料且本轮未验证。这是**来源验证缺口，不是恶意软件证据**；不得把 Trusted Publishing 标记夸大为源码提交绑定、完整构建来源或具体 OIDC 身份已由 PyPI 证明。
 
 ### 固定版本和哈希的作用与限制
 
@@ -160,7 +162,7 @@ Provenance 缺失是一项**来源验证缺口，不是恶意软件证据**。Gi
 
 它不能证明库规范正确，不能发现首次信任前的恶意 release，不能自动修复漏洞，不能约束 Python 解释器、pip、构建工具、操作系统或未来手选的新版本；也不能替代回归测试、许可证归属、security 监控和升级审批。哈希值本身必须来自可信的 PyPI/发布证据并在锁文件中维护。
 
-哈希锁定与 provenance 解决不同问题：前者把已下载内容绑定到锁文件记录的预期摘要，保护传输/镜像替换检测和可复现安装；后者是由构建平台签发的可验证声明，在信任所验证身份及策略时把产物摘要与发布工作流、仓库/提交或 OIDC 身份关联。哈希不会自动验证发布者身份，provenance 也不会证明代码无漏洞或适合 PAI。当前既没有 PyPI provenance，就不能用 `pip` 的标准 attestation 验证链；只能接受明确的锁文件信任根，或另行为 GitHub Release Sigstore bundle 建立并测试一套独立验证与审批策略。即使采用后者，也不能改写为“PyPI 已提供 provenance”。
+哈希锁定与 provenance 解决不同问题：前者把已下载内容绑定到锁文件记录的预期摘要，保护传输/镜像替换检测和可复现安装；后者是由构建平台签发的可验证声明，在信任所验证身份及策略时把产物摘要与发布工作流、仓库/提交或 OIDC 身份关联。哈希不会自动验证发布者身份，provenance 也不会证明代码无漏洞或适合 PAI。当前既没有 PyPI provenance，就不能用 `pip` 的标准 attestation 验证链；只能接受明确的锁文件信任根，或另行为 GitHub Release Sigstore bundle 建立并测试一套独立验证与审批策略。即使采用后者，也不能改写为“PyPI 已提供 provenance”。同样，`Trusted Publishing: Yes` 只证明上传经过可信发布通道，不能替代哈希锁定或 PEP 740 provenance，也不能把两者合并成“PyPI 已验证构建来源”。
 
 维护责任方面，Issue #64 的捐赠意向与持续维护声明尚在 `question` 提案阶段。若未来 TSC 正式接受并转移仓库，发布主体、安全响应责任、工作流与支持承诺可能改变；2027-01-02 审计点上只能记录为待决治理事项，不能提前记入外部维护方的承诺。
 
@@ -171,13 +173,13 @@ Provenance 缺失是一项**来源验证缺口，不是恶意软件证据**。Gi
 | 编号/事项 | 可选方案 | 已有证据 | 主要风险/缺口 | 补充验证 | 是否阻断当前生产采用 |
 | --- | --- | --- | --- | --- | --- |
 | D38-01 保留还是替换 | 保留 A；正式采用 B；批准 C 的进一步内建原型；暂缓 | A 性能较稳但递归/资源边界；B 集成完整、深链/长键内存优；C 尚未实现迭代规范化核心 | 替换带来依赖与性能取舍；保留/自研继续维护复杂度 | 所有者明确目标、风险偏好；生产形状基准 | 是，方向本身必须先批准 |
-| D38-02 引入 `rfc8785` 依赖 | 批准固定 0.1.4；拒绝；暂缓 | Apache-2.0、无运行时依赖、受测一致；但 Issue #64 捐赠提案仍 open，0.1.4 无 PyPI provenance | Beta、外部递归、维护责任待 TSC 治理、缺少 PyPI 构建溯源、升级/安全监控责任、离线供应 | 许可证归档；确认 TSC 结果与维护责任；建立锁哈希及 GitHub Release Sigstore bundle 的独立验证或明确信任根；目标平台 wheel/离线安装；依赖责任人 | 对 B 是；A/C 不要求 |
+| D38-02 引入 `rfc8785` 依赖 | 批准固定 0.1.4；拒绝；暂缓 | Apache-2.0、无运行时依赖、受测一致；但 Issue #64 捐赠提案仍 open；0.1.4 为 Trusted Publishing: Yes 但 Without provenance | Beta、外部递归、维护责任待 TSC 治理、缺少 PyPI 构建溯源、升级/安全监控责任、离线供应 | 许可证归档；确认 TSC 结果与维护责任；建立锁哈希及 GitHub Release Sigstore bundle 的独立验证或明确信任根；目标平台 wheel/离线安装；依赖责任人 | 对 B 是；A/C 不要求 |
 | D38-03 采用 PAI-37 C | 接受布局方向；继续优化；选择其他校验器 | 活动路径循环正确；深链/长键显著省内存；宽对象常量栈 | 当前异常码/布局是 PoC；复杂度和长路径错误成本 | 生产接口评审；并发和跨平台；模糊/性质回归 | 对采用 B 的实现是；其他方向可另选 |
 | D38-04 正式深度上限 | 定值；暂不定值但先冻结计量口径；不设显式限制 | 实测 cap 矩阵正确；外部库本机约 993 层边界；真实样本 0 | 太小拒绝未来合法结构；太大失去外部递归余量；数值随环境 | 未来 Plan Content 最大合法深度；目标运行时余量矩阵 | 是，尤其 B 的稳定失败边界 |
 | D38-05 节点/字节预算 | 节点数、输入字节、输出字节分别启用或不启用；明确计量层 | 宽度/长字符串可绕开深度限制；`files[]` 无数量/长度上限 | 无真实分布会误限合法馆藏；预算不足可耗尽内存 | 真实或所有者认可的代表负载；威胁模型与资源目标 | 是，至少在正式容量承诺前 |
 | D38-06 错误接口与异常映射 | 接受 PAI-33/38 PoC 类型；改用其他结构；兼容包装 | 三类失败和 cause 已实测；depth 字段为 PoC 增补 | 错误码一旦生产化难改；调用方兼容和诊断信息泄漏 | API 评审；稳定错误码；路径长度/脱敏政策 | 是，不能把 PoC 类名直接当正式合约 |
 | D38-07 跨平台/Python 验证 | 批准矩阵并验证；限定单一已测环境 | 仅 Windows/CPython 3.15.2；库发布线声明与主分支计划不同 | 递归阈值、排序/编码、性能和安装差异 | Windows 目标版本、其他 Python；并发修改与压力测试 | 对一般生产兼容声明是；限定部署范围可缩小矩阵 |
-| D38-08 升级与回归策略 | 永不自动升级；仅人工评审固定版本；未来迁移新版本 | 0.1.4 后无新 PyPI 发布；主分支已有未发布变化；Issue #64 治理未定；0.1.4 无 PyPI provenance | API/维护责任稳定性未知；未来字节、支持矩阵或发布主体变化；GitHub bundle 需单独验证 | 锁/哈希、SBOM、确认 TSC 与仓库转移结果、公告监控、验证 Sigstore bundle/OIDC 身份、RFC 向量全量回归、回滚方案 | 采用任何外部依赖前必须确定 |
+| D38-08 升级与回归策略 | 永不自动升级；仅人工评审固定版本；未来迁移新版本 | 0.1.4 后无新 PyPI 发布；主分支已有未发布变化；Issue #64 治理未定；0.1.4 为 Trusted Publishing: Yes 但 Without provenance | API/维护责任稳定性未知；未来字节、支持矩阵或发布主体变化；GitHub bundle 需单独验证 | 锁/哈希、SBOM、确认 TSC 与仓库转移结果、公告监控、验证 Sigstore bundle/OIDC 身份、RFC 向量全量回归、回滚方案 | 采用任何外部依赖前必须确定 |
 
 ## 6. 下一步最小工作与可否并行
 
@@ -215,5 +217,8 @@ Provenance 缺失是一项**来源验证缺口，不是恶意软件证据**。Gi
 - rfc8785.py 官方仓库：<https://github.com/trailofbits/rfc8785.py>
 - rfc8785.py API：<https://trailofbits.github.io/rfc8785.py/rfc8785.html>
 - PyPI rfc8785 0.1.4：<https://pypi.org/project/rfc8785/0.1.4/>
+- PyPI Trusted Publishing：<https://docs.pypi.org/trusted-publishers/>
+- PyPI digital attestations：<https://docs.pypi.org/attestations/>
+- PEP 740：<https://peps.python.org/pep-0740/>
 
 本文没有批准生产技术采用、正式依赖、深度或预算值、错误接口或任何治理变化。
