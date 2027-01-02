@@ -2,7 +2,7 @@
 
 > **STATUS: OWNER REVIEW MATERIAL — NOT APPROVED**
 >
-> 审查依据：docs/20、docs/23、docs/24、docs/25、docs/26、docs/27；本地与 GitHub `main` = `dfb7c43bf82eeb5d1a949273e297676c440d1423`。本文件只准备所有者决策，不创建/修改 Schema、代码或测试，不关闭 OD，不改变 PF-01 至 PF-10 的已冻结抽象定义。
+> 审查依据：docs/20、docs/23、docs/24、docs/25、docs/26、docs/27。其中 docs/27 的历史依据提交为 `dfb7c43bf82eeb5d1a949273e297676c440d1423`；该 SHA 只标识 docs/27 的审查基线，不代表本文件或当前 `main` HEAD。本文件只准备所有者决策，不创建/修改 Schema、代码或测试，不关闭 OD，不改变 PF-01 至 PF-10 的已冻结抽象定义。
 
 ## 1. 评审目标与阅读约定
 
@@ -19,11 +19,11 @@ docs/26 已冻结 PF-01 至 PF-10 的抽象规则；docs/27 给出候选结构�
 | ID | 事项 | 推荐方案（未批准） | 替代方案/取舍 | 依据与选择理由 | 对旧记录/未来版本影响 | OD 阻断 |
 | --- | --- | --- | --- | --- | --- | --- |
 | RE-01 | 五种 record_type 字面值 | 接受 docs/27 候选：`acquisition_plan_draft`、`acquisition_plan_submitted`、`acquisition_approval_request`、`acquisition_approval_decision`、`acquisition_revocation_event`；显式稳定、snake_case | 加域前缀/短名/版本后缀；短名易碰撞，版本后缀混入类型 | PF-01/03；与旧十类区分，避免字段启发式；名称不表示批准 | 新记录才使用；最终确认后绑定 const，不改变旧十类 | 不受 OD 阻断；修改已冻结字面值将破坏兼容 |
-| RE-02 | 实例 schema_version 策略 | 采用现有风格候选 exact `1.0.0-draft`；生命周期/发布策略待正式批准；每次约束变化发布新版本，不静默复用 | 日期版本、整数、无 -draft；可读性/工具兼容不同 | PF-01/04；已有十类使用 `0.x-draft` 风格，候选能对应现有工具 | 新记录无旧迁移；发布后改变需新版本；不改变 plan_version | 非 OD；最终正式命名/发布策略需设计决定 |
+| RE-02 | 实例 schema_version 策略 | 采用现有风格候选 exact `1.0.0-draft`；生命周期/发布策略待正式批准。仅当 **Schema 自身**的记录结构、字段类型、字段含义或 Schema 约束发生变化时，使用新的 `schema_version`，不复用旧版本；单个 AcquisitionPlan 实例的业务内容或计划约束变化不因此自动升级 schema_version | 日期版本、整数、无 -draft；可读性/工具兼容不同 | PF-01/03/04；已有十类使用 `0.x-draft` 风格，候选能对应现有工具；`plan_version` 继续标识同一 AcquisitionPlan 的不同 Revision | 新记录无旧迁移；Schema 自身字段/约束变化需新版本；业务内容变化由 `plan_version`/新 Revision 表达，不改变 plan_version 的职责 | 非 OD；最终正式命名/发布策略需设计决定 |
 | RE-03 | 公开 Schema $id 命名 | 采用现有 URN 风格候选：`urn:pai:schema:draft:acquisition-plan-draft:1.0.0` 等；实例 `-draft` 与资源数字版本显式映射 | HTTPS URL、不同命名；可寻址性不同 | PF-02、docs/20 版本风格；与现有十份一致；不能把数字资源号视为审批号 | 旧十类不变；发布后变更影响注册/引用 | 非 OD；最终 $id 命名策略未批准 |
 | RE-04 | 显式注册映射 | 冻结显式键对表 `(record_type, schema_version) → $id/Schema`；未知/缺失/冲突键 Fail-Closed；不裁剪后缀/文件名猜测 | 单一 URI、启发式字段识别；更少字段但不可靠 | PF-02/03；新类型注入不得被旧启发式误判 | 未知版本不再回退；未来版本须注册新条目 | 非 OD；注册器实现/生命周期未定 |
 | RE-05 | `recorded_at` / `recorded_by` | 推荐根共同属性；`recorded_at` string date-time，`recorded_by` 专用系统记录者 actor（非人工声明）；系统生成 UTC 建议、是否实例 ID 待定 | 不记录系统元数据、复用人类 actor、使用通用字符串；审计能力较弱/身份混淆 | PF-01/08；满足审计来源与人工 decided_by 分离；一个 RFC3339 结构可复用 | 新记录要求新增两字段；旧十类不改；未来更严格 actor 结构需新版本 | 非直接 OD；结构可先评审。可信时钟属于独立时间源/运行时可信性问题；`recorded_by` 的真实性属于系统身份与审计机制问题，尚未映射到 OD-08/18/21，也不等同于人工 `decided_by` 认证；Schema 不能证明其可信 |
-| RE-06 | Envelope 复用方式 | 各根 Schema 具有共同属性：record_type/schema_version 在根内 const，recorded_at/by 仅内部 `$defs` 引用；避免嵌套 envelope object 或 `allOf`+封闭对象冲突 | 外部公共 $defs、代码生成合并；见 §5 | 当前 `_schema_check` 只接受一个 SchemaPath；本地/内联对旧十类兼容 | 新类型固定；后续公共定义变化需版本化；外部 resolver 是后续架构变更 | 非 OD；具体复用实现见 §5 待评审 |
+| RE-06 | Envelope 复用方式 | 各根 Schema 具有共同属性：record_type/schema_version 在根内 const，recorded_at/by 仅内部 `$defs` 引用；避免嵌套 envelope object 或 `allOf`+封闭对象冲突 | 外部公共 $defs、代码生成合并；见 §5 | 当前 `_schema_check` 只接受一个 SchemaPath；本地/内联对旧十类兼容 | 新类型固定；未来 Schema 定义的结构/约束变化需新的 schema_version；外部 resolver 是后续架构变更 | 非 OD；具体复用实现见 §5 待评审 |
 
 **Envelope 结论：** 推荐接受 RE-01 至 RE-06 的设计候选后可写公共定义草案；但只有所有者明确接受某候选才成正式设计基线。未批准前，所有表和示例仍是 PROPOSAL；不得创建正式 Schema 文件。
 
@@ -78,7 +78,7 @@ docs/26 已冻结 PF-01 至 PF-10 的抽象规则；docs/27 给出候选结构�
 可独立作出的设计决定：
 
 1. RE-01 五类 record_type 候选字面值；
-2. RE-02/RE-03/RE-04 版本与 $id/注册映射候选；
+2. RE-02/RE-03/RE-04 Schema 格式版本与 $id/注册映射候选；`schema_version` 仅随 Schema 结构/约束变化，业务 Revision 仍由 `plan_version` 表达；
 3. RE-05/RE-06 envelope 字段/复用方式；
 4. RD-01/02/03/06/09 的基础字段结构候选；
 5. §5 的首轮本地 `$defs` 复用方式。
