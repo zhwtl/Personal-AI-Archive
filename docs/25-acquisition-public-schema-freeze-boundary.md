@@ -69,15 +69,17 @@
 | 范围 | 受影响记录/字段 | 阻塞 OD | 当前不能冻结的原因 |
 | --- | --- | --- | --- |
 | Plan Content | Draft/Submitted `plan_body` target/source/artifacts/destination/operation/cost/path | OD-01、02、03、12、13、14、16、17、19、20、21、22 | 单/多基数、候选 union、工件/费用/路径/凭证结构未定；C-01/02/C-06/C-09 只选原则。OD-09 不属于这些内容字段的算法依赖，另列于 Snapshot Digest 行 |
-| Snapshot Digest profile | Submitted `snapshot_canonicalization/snapshot_digest`；Request/Decision binding | OD-09 | RFC 8785+SHA-256+域分离原则已选，但 profile 版本、域字节、排除白名单/类型限制仍未定 |
+| Snapshot Digest profile | Submitted `snapshot_canonicalization/snapshot_digest`；Request/Decision binding；Execution/Permit 消费 Approval 时的授权验证链（传递） | OD-09 | RFC 8785+SHA-256+域分离原则已选，但 profile 版本、域字节、排除白名单/类型限制仍未定 |
 | Approval Scope/Limits/Cost | Request `presented_scope/normalized_scope/requested_limits`；Decision `approved_scope/granted_limits/not_after` | OD-04、05、10、13、14、17、21 | 规范坐标、费用/额度/执行单位、免费/未知分支、期限/恢复窗口/累计规则未定；unknown 不能作硬限额 |
 | Authentication evidence element/channel | Decision/Revocation `authentication_evidence_refs[]`、actor/auth evidence | OD-11、18、21；关联 OD-14 | B 存在性已接受，但 string/object、证据类型、渠道、稳定 ID、主体目录、权限、真实性和防重放未定 |
 | Revocation effect/partial scope/coordination | Revocation `coordination_position`、范围/effect 字段；后续 Permit/Gate | OD-06、08；元素认证依赖 OD-11、18、21 | C-07 方向已选，但部分撤销/阶段处置、取消/对账、协调域/token 编码/时序实现仍 OPEN；文档必须继续不自动取消所有 Permit |
-| Execution/Permit/Claim/Gate/Usage | Execution 槽、额度账本、Start Permit、Dispatch Claim、Invocation Gate、Attempt、用量记录 | OD-04、05、06、07、08、10、11、13、14、17、18、19、20、21、22 | C-08 已选安全对象/原子性/线性化/Fail-Closed 约束，但完整字段、token 编码、计量和恢复协议未定。OD-05 直接约束 Permit/Attempt 的批准有效期与恢复窗口；OD-10 直接决定重叠范围共用账本、累计授权及用量归属 |
+| Execution/Permit/Claim/Gate/Usage | Execution 槽、额度账本、Start Permit、Dispatch Claim、Invocation Gate、Attempt、用量记录；消费 Approval Decision 时的授权验证链 | 直接：OD-04、05、06、07、08、10、11、13、14、17、18、19、20、21、22；传递授权：OD-09 | C-08 已选安全对象/原子性/线性化/Fail-Closed 约束，但完整字段、token 编码、计量和恢复协议未定。OD-05 直接约束 Permit/Attempt 的批准有效期与恢复窗口；OD-10 直接决定重叠范围共用账本、累计授权及用量归属。若 Execution/Permit 通过 Approval Decision 消费批准，验证链必须能验证该批准绑定的 Submitted Revision 与 Snapshot Digest，因此传递依赖 OD-09；这不是 Execution 自身重新定义 digest profile，也不决定是否重复存储摘要值、引用编码或验证器实现 |
 | Result/Replica/Recovery/Verification | Result/Evidence、Manifest linkage、Replica registration、恢复报告、费用/内容验证 | OD-07、15、23；D4/D6 边界不变 | OD-23 本轮没有完整选择，只保留安全边界；远端内容验证、恢复证据、UI/字段模型未定 |
 | Local source/path/temporary directory | 本地源快照、规范绝对路径、解析身份、大小/SHA-256、目录/临时创建清理、TOCTOU | OD-20、22；关联 OD-19 | C-09 已选安全要求，但句柄/复制机制、Junction/Reparse/TOCTOU 防护、临时目录/清理实现与未来覆盖复合申请未定；已选要求不能降级 |
 
 **完整 Submitted 的双重前置：** Submitted envelope 可以先设计，但其完整 Schema 只有在 Plan Content 字段模型（OD-01/02/03/12/13/14/16/17/19/20/21/22 等对应项）和 Snapshot Digest profile（OD-09）都确定后才能正式冻结。OD-09 不进入 Plan Content 字段依赖列表；Plan Content 字段确定也不代表 digest profile 已批准。
+
+**OD-09 的传递授权依赖：** OD-09 不加入 Execution/Permit/Claim/Gate/Usage 的直接字段模型依赖列表；但当它们通过 Approval Decision 消费已批准计划时，授权验证链必须能够验证 Decision 绑定的确切 Submitted Revision 和 Snapshot Digest。该依赖属于授权验证语义的传递前置，不是 Execution 另立摘要算法/profile。是否在 Execution 记录中重复保存摘要值、如何编码引用、由哪个组件/验证器实现核验均未决定。
 
 ### 2.4 D 类：运行时责任，不属于 JSON Schema 冻结
 
@@ -105,10 +107,10 @@
 | 精确金额/unknown 不作硬限额 | docs/23 A-07/C-06；docs/24 PF-09 | 可冻结抽象安全边界 | 费用标签/单位/免费/未知转换/释放 OD-13/17 未定 |
 | B-01/02/03 证据引用存在性 | docs/23 B 类；docs/24 PF-10 | 所有者已接受，可进入公共冻结评审 | 元素/渠道/真实认证 OD-11/18/21；非空数组不是认证 |
 | Draft/Submitted plan_body | docs/23 C-01/02 等 | 只能作未决草稿，不可冻结完整字段 | Plan Content 字段依赖 OD-01/02/03/12/13/14/16/17/19/20/21/22；不把 OD-09 列作内容字段共同前置 |
-| Digest/canonicalization | docs/23 C-03 | 摘要容器可草稿，完整 profile 不可冻结 | OD-09 部署 profile/域/排除集未定；与 Plan Content 是完整 Submitted 的两个独立前置 |
+| Digest/canonicalization | docs/23 C-03 | 摘要容器可草稿，完整 profile 不可冻结 | OD-09 部署 profile/域/排除集未定；与 Plan Content 是完整 Submitted 的两个独立前置；Execution/Permit 通过 Approval 消费时受其传递授权依赖 |
 | Request/Decision scope/limits/cost | docs/23 C-04/C-06 | 静态身份/binding/enum 可草稿；业务字段不可冻结 | OD-04/05/10/13/14/17/21 及范围字段模型未定 |
 | Revocation coordination/auth | docs/23 C-07/C-08 | 独立追加/不覆盖/证据引用存在性可草稿 | OD-06/08/18/21；token/部分范围/effect 未定 |
-| Execution/Permit/Claim/Gate/Usage | docs/23 C-08；docs/18 §8.3–8.4 | 安全对象/原子性/线性化要求已选，不产生完整字段 Schema | OD-04/05/06/07/08/10/11/13/14/17/18/19/20/21/22；OD-05 影响许可/尝试的有效期和恢复窗口，OD-10 影响重叠范围账、累计授权及用量归属；其余完整字段/实现未定 |
+| Execution/Permit/Claim/Gate/Usage | docs/23 C-08；docs/18 §8.3–8.4 | 安全对象/原子性/线性化要求已选，不产生完整字段 Schema | 直接字段/运行时依赖 OD-04/05/06/07/08/10/11/13/14/17/18/19/20/21/22；OD-05 影响许可/尝试的有效期和恢复窗口，OD-10 影响重叠范围账、累计授权及用量归属；通过 Approval Decision 消费时另有 OD-09 传递授权依赖，不另定义 digest profile；其余实现未定 |
 | 本地源/路径/临时目录 | docs/23 C-09 | 安全要求已选，可进入未来约束设计 | OD-20/22 的具体快照/路径/TOCTOU/清理实现未定 |
 | Result/Replica/恢复验证 | docs/23 OD-23 行；docs/24 | 只能保留安全边界，不可冻结完整结果 Schema | OD-07/15/23 未完整处理 |
 
@@ -163,7 +165,7 @@
 | 2 | Draft + Submitted 结构外壳 | 可先写身份/state/timestamps/禁止摘要；保存未决 plan_body 边界 | 完整 plan_body、OD-09 profile、Submitted digest 未定前不冻结完整记录 |
 | 3 | Request + Decision 结构外壳 | 可写 binding/enum/approved-rejected 条件/证据存在性容器草案 | scope/limits/cost/证据元素/有效期/再申请未定前不冻结完整记录 |
 | 4 | Revocation 结构外壳 | 可写独立/不覆盖/证据引用存在性/理由/记录元数据草案 | OD-06/08/11/18/21 的协调位置/部分范围/effect/元素未定前不冻结完整记录 |
-| 5 | Execution/Permit/Claim/Gate/Usage | 只把 C-08/C-07 安全要求和对象清单纳入实现设计 | 字段模型及 OD-04/05/06/07/08/10 等直接依赖未定；协调器/数据库/事务/恢复协议未实现，不能冻结完整执行 Schema |
+| 5 | Execution/Permit/Claim/Gate/Usage | 只把 C-08/C-07 安全要求和对象清单纳入实现设计 | 字段模型及 OD-04/05/06/07/08/10 等直接依赖未定；通过 Approval 消费还传递依赖 OD-09 的 Submitted/Digest 验证链；协调器/数据库/事务/恢复协议未实现，不能冻结完整执行 Schema |
 | 6 | Result/Replica/恢复验证证据 | 保留传输/内容/副本/恢复不同事实边界 | OD-07/15/23 未完整处理；不能冻结完整结果/验证 Schema |
 
 **顺序原则：** 公共定义先于记录；结构层先于业务层；字段/算法/范围模型明确后才冻结；运行时保证必须在验证器/协调器实现阶段单独验收。草案通过永远不等于正式冻结。
