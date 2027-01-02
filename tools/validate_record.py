@@ -9,6 +9,7 @@ does not invent registries, persistent state, or physical evidence.
 
 from __future__ import annotations
 
+from collections.abc import Mapping as MappingABC
 from dataclasses import dataclass
 import json
 from pathlib import Path
@@ -191,16 +192,182 @@ def _schema_check(record: dict[str, Any], schema_name: str) -> tuple[bool, tuple
     return bool(payload.get("schema_valid", False)), issues
 
 
-def _context_value(context: Mapping[str, Any] | None, key: str, expected: type) -> tuple[Any, ValidationIssue | None]:
+def _context_value(context: Mapping[str, Any] | None, key: str, expected: type | tuple[type, ...]) -> tuple[Any, ValidationIssue | None]:
     if context is None or key not in context:
         return None, ValidationIssue("context", "context_missing", f"context.{key}", f"context.{key} is required for cross-record validation")
     value = context[key]
     if not isinstance(value, expected):
         return None, ValidationIssue(
             "context", "context_type_invalid", f"context.{key}",
-            f"context.{key} must be {expected.__name__}, found {type(value).__name__}",
+            f"context.{key} must be {getattr(expected, '__name__', expected)}, found {type(value).__name__}",
         )
     return value, None
+
+
+def _schema_issue_summary(issues: tuple[ValidationIssue, ...]) -> str:
+    messages = [issue.message for issue in issues[:3] if issue.message]
+    suffix = f"; ... (+{len(issues) - 3} more)" if len(issues) > 3 else ""
+    return "; ".join(messages) + suffix if messages else "Schema rejected context record"
+
+
+def _check_mapping_records(
+    name: str,
+    value: MappingABC,
+    schema_name: str,
+    id_field: str,
+    issues: list[ValidationIssue],
+) -> None:
+    for key, record in value.items():
+        location = f"context.{name}[{key!r}]"
+        if not isinstance(key, str) or not key:
+            issues.append(ValidationIssue("context", "context_type_invalid", location, "mapping key must be a non-empty string"))
+            continue
+        if not isinstance(record, MappingABC):
+            issues.append(ValidationIssue(
+                "context", "context_type_invalid", location,
+                f"context record must be an object, found {type(record).__name__}",
+            ))
+            continue
+        record_id = record.get(id_field)
+        if record_id != key:
+            issues.append(ValidationIssue(
+                "context", "context_record_invalid", location,
+                f"mapping key {key!r} does not match record {id_field} {record_id!r}",
+            ))
+            continue
+        valid, schema_issues = _schema_check(record, schema_name)
+        if not valid:
+            issues.append(ValidationIssue(
+                "context", "context_record_invalid", location,
+                f"context record failed {schema_name}: {_schema_issue_summary(schema_issues)}",
+            ))
+
+
+def _check_list_records(
+    name: str,
+    value: list[Any],
+    schema_name: str,
+    issues: list[ValidationIssue],
+) -> None:
+    for index, record in enumerate(value):
+        location = f"context.{name}[{index}]"
+        if not isinstance(record, MappingABC):
+            issues.append(ValidationIssue(
+                "context", "context_type_invalid", location,
+                f"context record must be an object, found {type(record).__name__}",
+            ))
+            continue
+        valid, schema_issues = _schema_check(record, schema_name)
+        if not valid:
+            issues.append(ValidationIssue(
+                "context", "context_record_invalid", location,
+                f"context record failed {schema_name}: {_schema_issue_summary(schema_issues)}",
+            ))
+
+
+def _check_policy_mapping(value: MappingABC, issues: list[ValidationIssue]) -> None:
+    for key, policy in value.items():
+        location = f"context.policies[{key!r}]"
+        if not isinstance(key, str) or not key:
+            issues.append(ValidationIssue("context", "context_type_invalid", location, "policy registry key must be a non-empty string"))
+            continue
+        if not isinstance(policy, dict):
+            issues.append(ValidationIssue(
+                "context", "context_type_invalid", location,
+                f"comparison policy must be an object, found {type(policy).__name__}",
+            ))
+            continue
+        if policy.get("policy_id") != key:
+            issues.append(ValidationIssue(
+                "context", "context_record_invalid", location,
+                f"policy registry key {key!r} does not match embedded policy_id {policy.get('policy_id')!r}",
+            ))
+            continue
+        policy_errors = rules._validate_condition_policy(policy)
+        if policy_errors:
+            issues.append(ValidationIssue(
+                "context", "context_record_invalid", location,
+                "comparison policy failed structural validation: " + "; ".join(policy_errors),
+            ))
+
+
+def _preflight_context(
+    record_type: str,
+    record: Mapping[str, Any],
+    context: Mapping[str, Any] | None,
+) -> list[ValidationIssue]:
+    """Validate only structures read by business rules; never run business checks."""
+
+    if context is not None and not isinstance(context, MappingABC):
+        return [ValidationIssue(
+            "context", "context_type_invalid", "context",
+            f"context must be a mapping, found {type(context).__name__}",
+        )]
+
+    required: dict[str, type | tuple[type, ...]] = {}
+    if record_type == "evaluation":
+        required = {"resources": MappingABC}
+    elif record_type == "evaluation_comparison":
+        required = {"evaluations": MappingABC, "policies": MappingABC}
+    elif record_type == "resource_relation" and record.get("relation_class") == "substitution":
+        required = {"evaluations": MappingABC}
+    elif record_type == "replica":
+        required = {
+            "resources": MappingABC, "manifests": MappingABC,
+            "replica_events": list, "evidence_records": list,
+        }
+    elif record_type == "replica_event":
+        required = {"replica": MappingABC, "replica_events": list, "evidence_records": list}
+    elif record_type == "lifecycle_event":
+        required = {
+            "lifecycle_events": list, "lifecycle_policy": dict,
+            "replicas": list, "replica_events": list, "evidence_records": list,
+        }
+
+    issues: list[ValidationIssue] = []
+    values: dict[str, Any] = {}
+    for key, expected in required.items():
+        value, error = _context_value(context, key, expected)
+        if error:
+            issues.append(error)
+        else:
+            values[key] = value
+    if issues:
+        return issues
+
+    for key in ("resources", "evaluations", "manifests"):
+        if key in values:
+            schema_name, id_field = {
+                "resources": ("resource.schema.json", "resource_id"),
+                "evaluations": ("evaluation.schema.json", "evaluation_id"),
+                "manifests": ("manifest.schema.json", "manifest_id"),
+            }[key]
+            _check_mapping_records(key, values[key], schema_name, id_field, issues)
+    if "policies" in values:
+        _check_policy_mapping(values["policies"], issues)
+    for key, schema_name in (
+        ("replica_events", "replica-event.schema.json"),
+        ("evidence_records", "operational-evidence.schema.json"),
+        ("lifecycle_events", "lifecycle-event.schema.json"),
+        ("replicas", "replica.schema.json"),
+    ):
+        if key in values:
+            _check_list_records(key, values[key], schema_name, issues)
+    if "replica" in values:
+        valid, schema_issues = _schema_check(values["replica"], "replica.schema.json")
+        if not valid:
+            issues.append(ValidationIssue(
+                "context", "context_record_invalid", "context.replica",
+                f"context record failed replica.schema.json: {_schema_issue_summary(schema_issues)}",
+            ))
+    if "lifecycle_policy" in values:
+        normalized, policy_errors = rules._validate_lifecycle_policy(values["lifecycle_policy"])
+        if normalized is None or policy_errors:
+            issues.append(ValidationIssue(
+                "context", "context_record_invalid", "context.lifecycle_policy",
+                "lifecycle policy failed structural validation: " + "; ".join(policy_errors),
+            ))
+    return issues
 
 
 def _business_issues(
@@ -232,20 +399,20 @@ def _business_issues(
         if record.get("relation_class") == "provenance":
             unverified.append("Provenance evidence references have no independent business validator")
         else:
-            evaluations, error = _context_value(context, "evaluations", dict)
+            evaluations, error = _context_value(context, "evaluations", MappingABC)
             if error:
                 issues.append(error)
             else:
                 run("validate_substitution", rules.validate_substitution(record, evaluations))
     elif record_type == "evaluation":
-        resources, error = _context_value(context, "resources", dict)
+        resources, error = _context_value(context, "resources", MappingABC)
         if error:
             issues.append(error)
         else:
             run("validate_evaluation_subject", rules.validate_evaluation_subject(record, resources))
     elif record_type == "evaluation_comparison":
-        evaluations, eval_error = _context_value(context, "evaluations", dict)
-        policies, policy_error = _context_value(context, "policies", dict)
+        evaluations, eval_error = _context_value(context, "evaluations", MappingABC)
+        policies, policy_error = _context_value(context, "policies", MappingABC)
         if eval_error:
             issues.append(eval_error)
         if policy_error:
@@ -253,8 +420,8 @@ def _business_issues(
         if not eval_error and not policy_error:
             run("validate_comparison", rules.validate_comparison(record, evaluations, policies=policies))
     elif record_type == "replica":
-        resources, resources_error = _context_value(context, "resources", dict)
-        manifests, manifests_error = _context_value(context, "manifests", dict)
+        resources, resources_error = _context_value(context, "resources", MappingABC)
+        manifests, manifests_error = _context_value(context, "manifests", MappingABC)
         histories, histories_error = _context_value(context, "replica_events", list)
         evidence, evidence_error = _context_value(context, "evidence_records", list)
         for error in (resources_error, manifests_error, histories_error, evidence_error):
@@ -332,6 +499,12 @@ def validate_record(
             detected, record_id, False, False,
             "error" if infrastructure else "failed", "not_run",
             schema_issues, (), (),
+        )
+    context_issues = _preflight_context(detected, record, context)
+    if context_issues:
+        return ValidationResult(
+            detected, record_id, False, False,
+            "passed", "failed", tuple(context_issues), (), (),
         )
     business_status, business_issues, checks, unverified = _business_issues(detected, record, context)
     valid = not business_issues

@@ -189,7 +189,12 @@ class UnifiedEntryTests(unittest.TestCase):
         self.assertFalse(bad.valid)
         self.assertEqual(bad.schema_status, "passed")  # external policy registry is a business-context rule
         self.assertEqual(bad.business_status, "failed")
-        self.assertTrue(any("invalid_comparison_policy" in issue.message for issue in bad.issues))
+        self.assertEqual(bad.checks, ())
+        self.assertTrue(any(
+            issue.stage == "context" and issue.code == "context_record_invalid"
+            and issue.location == f"context.policies[{policy['policy_id']!r}]"
+            for issue in bad.issues
+        ))
 
     def test_schema_failure_prevents_business_call(self):
         comparison = r3._comparison([])
@@ -262,8 +267,8 @@ class UnifiedEntryTests(unittest.TestCase):
         replica["state_event_id"] = events[0]["event_id"]
         replica.pop("state_changed_at", None)
         context = {
-            "resources": {r2.R_BASE: {"resource_id": r2.R_BASE}},
-            "manifests": {fx.M1: {"resource_id": r2.R_BASE}},
+            "resources": {r2.R_BASE: fx.base_resource("model", "model_profile")},
+            "manifests": {fx.M1: fx.manifest_document(["a.txt"])},
             "replica_events": events,
             "evidence_records": proofs,
         }

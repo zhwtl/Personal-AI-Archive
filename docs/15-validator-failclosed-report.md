@@ -1,5 +1,7 @@
 # 阶段 2.1.1：验证器 Fail-Closed 修复报告
 
+> 后续补充：独立审计发现统一入口的 context 成员未经预检，详见 [上下文边界补充报告](16-validator-context-boundary-report.md)。本报告保留首次实现时的记录；当前计数以补充报告为准。
+
 - 日期：2027-01-02
 - 基线：GitHub main / 本地父提交 `8fdbf6eba6ce0e6c0dee8cd8fc9f7459884a6fbb`（GOV-D1-D12-v1.0）
 - 范围：仅修复畸形 Comparison Policy 异常、增加 Schema→业务规则参考入口、统一 `sampling` 语义并补测试。

@@ -48,7 +48,7 @@ flowchart LR
 
 机器的规范记录采用 UTF-8 JSON，便于 JSON Schema 校验且不依赖 YAML 隐式类型；长说明、研究笔记和决策理由用 Markdown。排行榜、总索引和状态页是生成物，不手改。早期无需服务器或数据库；若以后引入 SQLite/全文检索，它只能作为可重建缓存。
 
-阶段 2.1.1 新增参考统一入口 `tools/validate_record.py::validate_record`：先识别记录类型并用 Draft 2020-12 Schema 检查，Schema 通过后才调用对应业务规则；结果包含 schema/business 状态、阶段、位置、检查项与未验证依赖。需跨对象上下文的 Replica、Evaluation、Comparison、Lifecycle 等记录必须由调用方提供现有内存上下文，缺失时判为无效而不是伪造注册表。它是纯内存参考入口，不提供持久登记、事务或物理事实证明。
+阶段 2.1.1 新增参考统一入口 `tools/validate_record.py::validate_record`：先识别记录类型并用 Draft 2020-12 Schema 检查；Schema 通过后先预检 context 容器及被使用记录的结构，只有上下文也有效才调用对应业务规则。结果包含 schema/business 状态、阶段、位置、检查项与未验证依赖。需跨对象上下文的 Replica、Evaluation、Comparison、Lifecycle 等记录必须由调用方提供现有内存上下文，缺失时返回 `context_missing`，类型或记录结构畸形时返回 `context_type_invalid/context_record_invalid`，不伪造注册表，也不把异常抛给调用方。它是纯内存参考入口，不提供持久登记、事务或物理事实证明。
 
 ## 4. 信任、安全与扩展边界
 
@@ -57,5 +57,7 @@ flowchart LR
 - Safetensors 是权重格式首选；GGUF 等需按用途记录。Pickle 类权重、`trust_remote_code`、自定义算子与可执行脚本分别标风险；获取阶段不运行仓库脚本。
 - 本地评测与框架复现放在隔离环境，明确运行时、硬件、量化与提交；当前硬件不影响收藏准入。
 - 适配器只提交发现、候选下载计划、校验报告或处置建议；进入预删除、结束正式收藏与移除实际副本属于治理/操作命令，与网络适配器隔离。
+
+验证结果消费规则：`valid=true` 表示实际执行的检查没有发现错误，不代表所有适用检查已完成；`complete=true` 才表示当前入口要求的验证范围已完成。需要完整验证的下游必须检查 `valid and complete`；流程要求必须执行业务规则时还应检查 `business_status == "passed"`。Operational Evidence 的结构/账本规则通过不等于真实物理操作已获证明。
 
 该设计允许以后增加 Hugging Face、官方发布源、模型社区、论文索引、对象云、NAS、离线盘或人工云盘清单等适配器，而不改变资源、清单、副本、事件四类核心身份。
