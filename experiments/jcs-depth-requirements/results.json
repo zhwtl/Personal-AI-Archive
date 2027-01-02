@@ -1,0 +1,1890 @@
+{
+  "status": "RESOURCE AND DEPTH REQUIREMENTS STUDY \u2014 NO LIMIT APPROVED",
+  "baseline_commit": "232705a9348e1a0d524cd73e58c20f8463cf1d8d",
+  "metadata": {
+    "python": "3.15.2",
+    "operating_system": "Windows",
+    "machine": "AMD64",
+    "rfc8785_version": "0.1.4",
+    "recursion_limit_start": 1000,
+    "recursion_limit_end": 1000,
+    "timing_repeats": 5,
+    "memory_method": "tracemalloc Python traced peak allocations for one call; input prebuilt; excludes interpreter/native baseline",
+    "timing_method": "median perf_counter_ns over repeated calls after one warm-up; GC collected before each call"
+  },
+  "depth_definition": "scalar root=0; list, tuple, and dict each add one container level",
+  "node_definition": "each root/child occurrence visited; dictionary keys validated but not counted as separate value nodes; shared objects revisited per occurrence",
+  "repository_inventory": {
+    "all_json_files_including_experiments": 26,
+    "non_experiment_json_files": [
+      "schemas/draft/evaluation-comparison.schema.json",
+      "schemas/draft/evaluation.schema.json",
+      "schemas/draft/lifecycle-event.schema.json",
+      "schemas/draft/manifest.schema.json",
+      "schemas/draft/operational-evidence.schema.json",
+      "schemas/draft/replica-event.schema.json",
+      "schemas/draft/replica.schema.json",
+      "schemas/draft/resource-relation.schema.json",
+      "schemas/draft/resource.schema.json",
+      "schemas/draft/storage-location.schema.json"
+    ],
+    "non_experiment_json_count": 10,
+    "schema_json_count": 10,
+    "manifest_instance_json_files": [],
+    "real_business_manifest_samples": 0,
+    "note": "The repository has no enabled archive/data directory; non-experiment JSON files are schemas only."
+  },
+  "current_manifest_schema_analysis": {
+    "schema": "schemas/draft/manifest.schema.json",
+    "declared_instance_max_container_depth": 3,
+    "deepest_instance_paths": [
+      "$.properties.files.items"
+    ],
+    "contains_ref_keyword": false,
+    "recursive_schema_reference": false,
+    "files_array_has_max_items": false,
+    "file_path_has_max_length": false,
+    "bundle_label_has_max_length": false,
+    "note": "This is a structural bound of the finite draft Schema, not an observed business sample bound."
+  },
+  "ordinary_test_fixture_summary": {
+    "count": 22,
+    "max_container_depth": 3,
+    "min_container_depth": 3,
+    "depth_distribution": {
+      "3": 22
+    },
+    "max_nodes_visited": 38,
+    "min_nodes_visited": 26,
+    "max_container_width": 9,
+    "container_usage": {
+      "dict_present_samples": 22,
+      "list_present_samples": 22,
+      "tuple_present_samples": 0,
+      "dict_total_occurrences": 125,
+      "list_total_occurrences": 22,
+      "tuple_total_occurrences": 0
+    },
+    "all_acyclic_and_guard_accepted": true,
+    "expected_valid_manifest_count": 6,
+    "expected_invalid_manifest_count": 16
+  },
+  "ordinary_test_fixtures": [
+    {
+      "id": "schema_cases/valid_sealed_multifile_manifest",
+      "classification": "ordinary_synthetic_test_fixture",
+      "expected_valid_manifest": true,
+      "metrics": {
+        "nodes_visited": 38,
+        "scalar_nodes": 31,
+        "container_occurrences": 7,
+        "unique_container_objects": 7,
+        "dict_containers": 6,
+        "list_containers": 1,
+        "tuple_containers": 0,
+        "dict_keys_validated": 34,
+        "max_container_depth": 3,
+        "max_container_width": 9,
+        "max_traversal_stack_length": 13
+      },
+      "accepted": true
+    },
+    {
+      "id": "schema_cases/valid_zero_byte_and_unicode_nfc_path",
+      "classification": "ordinary_synthetic_test_fixture",
+      "expected_valid_manifest": true,
+      "metrics": {
+        "nodes_visited": 26,
+        "scalar_nodes": 21,
+        "container_occurrences": 5,
+        "unique_container_objects": 5,
+        "dict_containers": 4,
+        "list_containers": 1,
+        "tuple_containers": 0,
+        "dict_keys_validated": 24,
+        "max_container_depth": 3,
+        "max_container_width": 9,
+        "max_traversal_stack_length": 13
+      },
+      "accepted": true
+    },
+    {
+      "id": "schema_cases/invalid_digest_scope_includes_self",
+      "classification": "ordinary_synthetic_test_fixture",
+      "expected_valid_manifest": false,
+      "metrics": {
+        "nodes_visited": 38,
+        "scalar_nodes": 31,
+        "container_occurrences": 7,
+        "unique_container_objects": 7,
+        "dict_containers": 6,
+        "list_containers": 1,
+        "tuple_containers": 0,
+        "dict_keys_validated": 34,
+        "max_container_depth": 3,
+        "max_container_width": 9,
+        "max_traversal_stack_length": 13
+      },
+      "accepted": true
+    },
+    {
+      "id": "schema_cases/invalid_canonicalization_algorithm",
+      "classification": "ordinary_synthetic_test_fixture",
+      "expected_valid_manifest": false,
+      "metrics": {
+        "nodes_visited": 38,
+        "scalar_nodes": 31,
+        "container_occurrences": 7,
+        "unique_container_objects": 7,
+        "dict_containers": 6,
+        "list_containers": 1,
+        "tuple_containers": 0,
+        "dict_keys_validated": 34,
+        "max_container_depth": 3,
+        "max_container_width": 9,
+        "max_traversal_stack_length": 13
+      },
+      "accepted": true
+    },
+    {
+      "id": "schema_cases/invalid_digest_algorithm",
+      "classification": "ordinary_synthetic_test_fixture",
+      "expected_valid_manifest": false,
+      "metrics": {
+        "nodes_visited": 38,
+        "scalar_nodes": 31,
+        "container_occurrences": 7,
+        "unique_container_objects": 7,
+        "dict_containers": 6,
+        "list_containers": 1,
+        "tuple_containers": 0,
+        "dict_keys_validated": 34,
+        "max_container_depth": 3,
+        "max_container_width": 9,
+        "max_traversal_stack_length": 13
+      },
+      "accepted": true
+    },
+    {
+      "id": "schema_cases/invalid_absolute_path",
+      "classification": "ordinary_synthetic_test_fixture",
+      "expected_valid_manifest": false,
+      "metrics": {
+        "nodes_visited": 38,
+        "scalar_nodes": 31,
+        "container_occurrences": 7,
+        "unique_container_objects": 7,
+        "dict_containers": 6,
+        "list_containers": 1,
+        "tuple_containers": 0,
+        "dict_keys_validated": 34,
+        "max_container_depth": 3,
+        "max_container_width": 9,
+        "max_traversal_stack_length": 13
+      },
+      "accepted": true
+    },
+    {
+      "id": "schema_cases/invalid_parent_segment",
+      "classification": "ordinary_synthetic_test_fixture",
+      "expected_valid_manifest": false,
+      "metrics": {
+        "nodes_visited": 38,
+        "scalar_nodes": 31,
+        "container_occurrences": 7,
+        "unique_container_objects": 7,
+        "dict_containers": 6,
+        "list_containers": 1,
+        "tuple_containers": 0,
+        "dict_keys_validated": 34,
+        "max_container_depth": 3,
+        "max_container_width": 9,
+        "max_traversal_stack_length": 13
+      },
+      "accepted": true
+    },
+    {
+      "id": "schema_cases/invalid_backslash_path",
+      "classification": "ordinary_synthetic_test_fixture",
+      "expected_valid_manifest": false,
+      "metrics": {
+        "nodes_visited": 38,
+        "scalar_nodes": 31,
+        "container_occurrences": 7,
+        "unique_container_objects": 7,
+        "dict_containers": 6,
+        "list_containers": 1,
+        "tuple_containers": 0,
+        "dict_keys_validated": 34,
+        "max_container_depth": 3,
+        "max_container_width": 9,
+        "max_traversal_stack_length": 13
+      },
+      "accepted": true
+    },
+    {
+      "id": "schema_cases/invalid_symlink_entry",
+      "classification": "ordinary_synthetic_test_fixture",
+      "expected_valid_manifest": false,
+      "metrics": {
+        "nodes_visited": 38,
+        "scalar_nodes": 31,
+        "container_occurrences": 7,
+        "unique_container_objects": 7,
+        "dict_containers": 6,
+        "list_containers": 1,
+        "tuple_containers": 0,
+        "dict_keys_validated": 34,
+        "max_container_depth": 3,
+        "max_container_width": 9,
+        "max_traversal_stack_length": 13
+      },
+      "accepted": true
+    },
+    {
+      "id": "schema_cases/invalid_uppercase_digest",
+      "classification": "ordinary_synthetic_test_fixture",
+      "expected_valid_manifest": false,
+      "metrics": {
+        "nodes_visited": 38,
+        "scalar_nodes": 31,
+        "container_occurrences": 7,
+        "unique_container_objects": 7,
+        "dict_containers": 6,
+        "list_containers": 1,
+        "tuple_containers": 0,
+        "dict_keys_validated": 34,
+        "max_container_depth": 3,
+        "max_container_width": 9,
+        "max_traversal_stack_length": 13
+      },
+      "accepted": true
+    },
+    {
+      "id": "schema_cases/invalid_negative_size",
+      "classification": "ordinary_synthetic_test_fixture",
+      "expected_valid_manifest": false,
+      "metrics": {
+        "nodes_visited": 38,
+        "scalar_nodes": 31,
+        "container_occurrences": 7,
+        "unique_container_objects": 7,
+        "dict_containers": 6,
+        "list_containers": 1,
+        "tuple_containers": 0,
+        "dict_keys_validated": 34,
+        "max_container_depth": 3,
+        "max_container_width": 9,
+        "max_traversal_stack_length": 13
+      },
+      "accepted": true
+    },
+    {
+      "id": "schema_cases/invalid_generated_at_format",
+      "classification": "ordinary_synthetic_test_fixture",
+      "expected_valid_manifest": false,
+      "metrics": {
+        "nodes_visited": 38,
+        "scalar_nodes": 31,
+        "container_occurrences": 7,
+        "unique_container_objects": 7,
+        "dict_containers": 6,
+        "list_containers": 1,
+        "tuple_containers": 0,
+        "dict_keys_validated": 34,
+        "max_container_depth": 3,
+        "max_container_width": 9,
+        "max_traversal_stack_length": 13
+      },
+      "accepted": true
+    },
+    {
+      "id": "schema_cases/invalid_windows_character_question_mark",
+      "classification": "ordinary_synthetic_test_fixture",
+      "expected_valid_manifest": false,
+      "metrics": {
+        "nodes_visited": 38,
+        "scalar_nodes": 31,
+        "container_occurrences": 7,
+        "unique_container_objects": 7,
+        "dict_containers": 6,
+        "list_containers": 1,
+        "tuple_containers": 0,
+        "dict_keys_validated": 34,
+        "max_container_depth": 3,
+        "max_container_width": 9,
+        "max_traversal_stack_length": 13
+      },
+      "accepted": true
+    },
+    {
+      "id": "schema_cases/invalid_windows_character_asterisk",
+      "classification": "ordinary_synthetic_test_fixture",
+      "expected_valid_manifest": false,
+      "metrics": {
+        "nodes_visited": 38,
+        "scalar_nodes": 31,
+        "container_occurrences": 7,
+        "unique_container_objects": 7,
+        "dict_containers": 6,
+        "list_containers": 1,
+        "tuple_containers": 0,
+        "dict_keys_validated": 34,
+        "max_container_depth": 3,
+        "max_container_width": 9,
+        "max_traversal_stack_length": 13
+      },
+      "accepted": true
+    },
+    {
+      "id": "schema_cases/invalid_windows_character_double_quote",
+      "classification": "ordinary_synthetic_test_fixture",
+      "expected_valid_manifest": false,
+      "metrics": {
+        "nodes_visited": 38,
+        "scalar_nodes": 31,
+        "container_occurrences": 7,
+        "unique_container_objects": 7,
+        "dict_containers": 6,
+        "list_containers": 1,
+        "tuple_containers": 0,
+        "dict_keys_validated": 34,
+        "max_container_depth": 3,
+        "max_container_width": 9,
+        "max_traversal_stack_length": 13
+      },
+      "accepted": true
+    },
+    {
+      "id": "schema_cases/invalid_windows_character_less_than",
+      "classification": "ordinary_synthetic_test_fixture",
+      "expected_valid_manifest": false,
+      "metrics": {
+        "nodes_visited": 38,
+        "scalar_nodes": 31,
+        "container_occurrences": 7,
+        "unique_container_objects": 7,
+        "dict_containers": 6,
+        "list_containers": 1,
+        "tuple_containers": 0,
+        "dict_keys_validated": 34,
+        "max_container_depth": 3,
+        "max_container_width": 9,
+        "max_traversal_stack_length": 13
+      },
+      "accepted": true
+    },
+    {
+      "id": "schema_cases/invalid_windows_character_greater_than",
+      "classification": "ordinary_synthetic_test_fixture",
+      "expected_valid_manifest": false,
+      "metrics": {
+        "nodes_visited": 38,
+        "scalar_nodes": 31,
+        "container_occurrences": 7,
+        "unique_container_objects": 7,
+        "dict_containers": 6,
+        "list_containers": 1,
+        "tuple_containers": 0,
+        "dict_keys_validated": 34,
+        "max_container_depth": 3,
+        "max_container_width": 9,
+        "max_traversal_stack_length": 13
+      },
+      "accepted": true
+    },
+    {
+      "id": "schema_cases/invalid_windows_character_pipe",
+      "classification": "ordinary_synthetic_test_fixture",
+      "expected_valid_manifest": false,
+      "metrics": {
+        "nodes_visited": 38,
+        "scalar_nodes": 31,
+        "container_occurrences": 7,
+        "unique_container_objects": 7,
+        "dict_containers": 6,
+        "list_containers": 1,
+        "tuple_containers": 0,
+        "dict_keys_validated": 34,
+        "max_container_depth": 3,
+        "max_container_width": 9,
+        "max_traversal_stack_length": 13
+      },
+      "accepted": true
+    },
+    {
+      "id": "archive_rules/digest-roundtrip",
+      "classification": "ordinary_synthetic_test_fixture",
+      "expected_valid_manifest": true,
+      "metrics": {
+        "nodes_visited": 32,
+        "scalar_nodes": 26,
+        "container_occurrences": 6,
+        "unique_container_objects": 6,
+        "dict_containers": 5,
+        "list_containers": 1,
+        "tuple_containers": 0,
+        "dict_keys_validated": 29,
+        "max_container_depth": 3,
+        "max_container_width": 9,
+        "max_traversal_stack_length": 13
+      },
+      "accepted": true
+    },
+    {
+      "id": "archive_rules/actual-file-payload",
+      "classification": "ordinary_synthetic_test_fixture",
+      "expected_valid_manifest": true,
+      "metrics": {
+        "nodes_visited": 32,
+        "scalar_nodes": 26,
+        "container_occurrences": 6,
+        "unique_container_objects": 6,
+        "dict_containers": 5,
+        "list_containers": 1,
+        "tuple_containers": 0,
+        "dict_keys_validated": 29,
+        "max_container_depth": 3,
+        "max_container_width": 9,
+        "max_traversal_stack_length": 13
+      },
+      "accepted": true
+    },
+    {
+      "id": "archive_rules/case-distinct-paths",
+      "classification": "ordinary_synthetic_test_fixture",
+      "expected_valid_manifest": true,
+      "metrics": {
+        "nodes_visited": 32,
+        "scalar_nodes": 26,
+        "container_occurrences": 6,
+        "unique_container_objects": 6,
+        "dict_containers": 5,
+        "list_containers": 1,
+        "tuple_containers": 0,
+        "dict_keys_validated": 29,
+        "max_container_depth": 3,
+        "max_container_width": 9,
+        "max_traversal_stack_length": 13
+      },
+      "accepted": true
+    },
+    {
+      "id": "validation-entry/single-manifest",
+      "classification": "ordinary_synthetic_test_fixture",
+      "expected_valid_manifest": true,
+      "metrics": {
+        "nodes_visited": 26,
+        "scalar_nodes": 21,
+        "container_occurrences": 5,
+        "unique_container_objects": 5,
+        "dict_containers": 4,
+        "list_containers": 1,
+        "tuple_containers": 0,
+        "dict_keys_validated": 24,
+        "max_container_depth": 3,
+        "max_container_width": 9,
+        "max_traversal_stack_length": 13
+      },
+      "accepted": true
+    }
+  ],
+  "design_illustration_summary": {
+    "count": 5,
+    "max_container_depth": 4,
+    "min_container_depth": 2,
+    "depth_distribution": {
+      "2": 1,
+      "3": 2,
+      "4": 2
+    },
+    "max_nodes_visited": 37,
+    "min_nodes_visited": 20,
+    "max_container_width": 14,
+    "container_usage": {
+      "dict_present_samples": 5,
+      "list_present_samples": 5,
+      "tuple_present_samples": 0,
+      "dict_total_occurrences": 37,
+      "list_total_occurrences": 8,
+      "tuple_total_occurrences": 0
+    },
+    "all_acyclic_and_guard_accepted": true
+  },
+  "design_illustrations": [
+    {
+      "id": "docs20/json-example-1",
+      "classification": "design_placeholder_not_a_record",
+      "record_type": "acquisition_plan_draft",
+      "metrics": {
+        "nodes_visited": 23,
+        "scalar_nodes": 16,
+        "container_occurrences": 7,
+        "unique_container_objects": 7,
+        "dict_containers": 5,
+        "list_containers": 2,
+        "tuple_containers": 0,
+        "dict_keys_validated": 20,
+        "max_container_depth": 4,
+        "max_container_width": 9,
+        "max_traversal_stack_length": 10
+      },
+      "accepted": true
+    },
+    {
+      "id": "docs20/json-example-2",
+      "classification": "design_placeholder_not_a_record",
+      "record_type": "acquisition_plan_submitted",
+      "metrics": {
+        "nodes_visited": 34,
+        "scalar_nodes": 24,
+        "container_occurrences": 10,
+        "unique_container_objects": 10,
+        "dict_containers": 8,
+        "list_containers": 2,
+        "tuple_containers": 0,
+        "dict_keys_validated": 31,
+        "max_container_depth": 4,
+        "max_container_width": 12,
+        "max_traversal_stack_length": 13
+      },
+      "accepted": true
+    },
+    {
+      "id": "docs20/json-example-3",
+      "classification": "design_placeholder_not_a_record",
+      "record_type": "acquisition_approval_request",
+      "metrics": {
+        "nodes_visited": 37,
+        "scalar_nodes": 24,
+        "container_occurrences": 13,
+        "unique_container_objects": 13,
+        "dict_containers": 11,
+        "list_containers": 2,
+        "tuple_containers": 0,
+        "dict_keys_validated": 34,
+        "max_container_depth": 3,
+        "max_container_width": 13,
+        "max_traversal_stack_length": 14
+      },
+      "accepted": true
+    },
+    {
+      "id": "docs20/json-example-4",
+      "classification": "design_placeholder_not_a_record",
+      "record_type": "acquisition_approval_decision",
+      "metrics": {
+        "nodes_visited": 33,
+        "scalar_nodes": 23,
+        "container_occurrences": 10,
+        "unique_container_objects": 10,
+        "dict_containers": 9,
+        "list_containers": 1,
+        "tuple_containers": 0,
+        "dict_keys_validated": 31,
+        "max_container_depth": 3,
+        "max_container_width": 14,
+        "max_traversal_stack_length": 15
+      },
+      "accepted": true
+    },
+    {
+      "id": "docs20/json-example-5",
+      "classification": "design_placeholder_not_a_record",
+      "record_type": "acquisition_revocation_event",
+      "metrics": {
+        "nodes_visited": 20,
+        "scalar_nodes": 15,
+        "container_occurrences": 5,
+        "unique_container_objects": 5,
+        "dict_containers": 4,
+        "list_containers": 1,
+        "tuple_containers": 0,
+        "dict_keys_validated": 18,
+        "max_container_depth": 2,
+        "max_container_width": 11,
+        "max_traversal_stack_length": 12
+      },
+      "accepted": true
+    }
+  ],
+  "resource_summary": {
+    "scenario_count": 19,
+    "accepted_scenarios": 12,
+    "rejected_scenarios": 7,
+    "all_expected_behaviors_met": true,
+    "all_instrumentation_matched": true,
+    "accepted_results_match_external_except_depth512_legacy_unavailable": true,
+    "rejected_external_calls_zero": true,
+    "max_accepted_validator_peak_traced_bytes": 10645016,
+    "max_accepted_stack_length": 50001
+  },
+  "resource_scenarios": [
+    {
+      "id": "depth/list-64",
+      "classification": "artificial_resource_stress",
+      "cap": 512,
+      "expected": "accepted",
+      "metrics": {
+        "nodes_visited": 65,
+        "scalar_nodes": 1,
+        "container_occurrences": 64,
+        "unique_container_objects": 64,
+        "dict_containers": 0,
+        "list_containers": 64,
+        "tuple_containers": 0,
+        "dict_keys_validated": 0,
+        "max_container_depth": 64,
+        "max_container_width": 1,
+        "max_traversal_stack_length": 65
+      },
+      "instrumentation_matches_candidate_validator": true,
+      "validator_error": null,
+      "validator_time_ms_median_of_5": 0.0596,
+      "validator_peak_traced_bytes": 10821,
+      "external_time_ms_median_of_5": 0.0305,
+      "external_peak_traced_bytes": 16639,
+      "full_validator_plus_external_time_ms_median_of_5": 0.0985,
+      "full_validator_plus_external_peak_traced_bytes": 22543,
+      "external_call_occurred": true,
+      "external_calls_during_single_probe": 1,
+      "candidate_outcome": {
+        "accepted": true,
+        "canonical_utf8_sha256": "f0244ae1938270f711155b0a26a4307cde7050495140dd858a88a1cfc378cf40"
+      },
+      "external_baseline_sha256": "f0244ae1938270f711155b0a26a4307cde7050495140dd858a88a1cfc378cf40",
+      "candidate_matches_external_baseline": true,
+      "legacy_result": {
+        "accepted": true,
+        "matches": true
+      },
+      "expected_behavior_met": true
+    },
+    {
+      "id": "depth/list-128",
+      "classification": "artificial_resource_stress",
+      "cap": 512,
+      "expected": "accepted",
+      "metrics": {
+        "nodes_visited": 129,
+        "scalar_nodes": 1,
+        "container_occurrences": 128,
+        "unique_container_objects": 128,
+        "dict_containers": 0,
+        "list_containers": 128,
+        "tuple_containers": 0,
+        "dict_keys_validated": 0,
+        "max_container_depth": 128,
+        "max_container_width": 1,
+        "max_traversal_stack_length": 129
+      },
+      "instrumentation_matches_candidate_validator": true,
+      "validator_error": null,
+      "validator_time_ms_median_of_5": 0.1095,
+      "validator_peak_traced_bytes": 25093,
+      "external_time_ms_median_of_5": 0.0487,
+      "external_peak_traced_bytes": 33099,
+      "full_validator_plus_external_time_ms_median_of_5": 0.1504,
+      "full_validator_plus_external_peak_traced_bytes": 44099,
+      "external_call_occurred": true,
+      "external_calls_during_single_probe": 1,
+      "candidate_outcome": {
+        "accepted": true,
+        "canonical_utf8_sha256": "a87f12d34d179c4dd058f06d205b96585bd84797eab5360fe32bc414d56028ba"
+      },
+      "external_baseline_sha256": "a87f12d34d179c4dd058f06d205b96585bd84797eab5360fe32bc414d56028ba",
+      "candidate_matches_external_baseline": true,
+      "legacy_result": {
+        "accepted": true,
+        "matches": true
+      },
+      "expected_behavior_met": true
+    },
+    {
+      "id": "depth/list-256",
+      "classification": "artificial_resource_stress",
+      "cap": 512,
+      "expected": "accepted",
+      "metrics": {
+        "nodes_visited": 257,
+        "scalar_nodes": 1,
+        "container_occurrences": 256,
+        "unique_container_objects": 256,
+        "dict_containers": 0,
+        "list_containers": 256,
+        "tuple_containers": 0,
+        "dict_keys_validated": 0,
+        "max_container_depth": 256,
+        "max_container_width": 1,
+        "max_traversal_stack_length": 257
+      },
+      "instrumentation_matches_candidate_validator": true,
+      "validator_error": null,
+      "validator_time_ms_median_of_5": 0.1889,
+      "validator_peak_traced_bytes": 41157,
+      "external_time_ms_median_of_5": 0.1039,
+      "external_peak_traced_bytes": 65988,
+      "full_validator_plus_external_time_ms_median_of_5": 0.2936,
+      "full_validator_plus_external_peak_traced_bytes": 87196,
+      "external_call_occurred": true,
+      "external_calls_during_single_probe": 1,
+      "candidate_outcome": {
+        "accepted": true,
+        "canonical_utf8_sha256": "9cd13e3d387f21922247827f547ec757907ddbd9abedaf6c5efa817381626d0b"
+      },
+      "external_baseline_sha256": "9cd13e3d387f21922247827f547ec757907ddbd9abedaf6c5efa817381626d0b",
+      "candidate_matches_external_baseline": true,
+      "legacy_result": {
+        "accepted": true,
+        "matches": true
+      },
+      "expected_behavior_met": true
+    },
+    {
+      "id": "depth/list-512",
+      "classification": "artificial_resource_stress",
+      "cap": 512,
+      "expected": "accepted",
+      "metrics": {
+        "nodes_visited": 513,
+        "scalar_nodes": 1,
+        "container_occurrences": 512,
+        "unique_container_objects": 512,
+        "dict_containers": 0,
+        "list_containers": 512,
+        "tuple_containers": 0,
+        "dict_keys_validated": 0,
+        "max_container_depth": 512,
+        "max_container_width": 1,
+        "max_traversal_stack_length": 513
+      },
+      "instrumentation_matches_candidate_validator": true,
+      "validator_error": null,
+      "validator_time_ms_median_of_5": 0.3828,
+      "validator_peak_traced_bytes": 97957,
+      "external_time_ms_median_of_5": 0.2311,
+      "external_peak_traced_bytes": 131781,
+      "full_validator_plus_external_time_ms_median_of_5": 0.6132,
+      "full_validator_plus_external_peak_traced_bytes": 173445,
+      "external_call_occurred": true,
+      "external_calls_during_single_probe": 1,
+      "candidate_outcome": {
+        "accepted": true,
+        "canonical_utf8_sha256": "8ffc0a1c6c684d5a33431fd2d1cd8295423335157134c42b1ee0be9ab57b36eb"
+      },
+      "external_baseline_sha256": "8ffc0a1c6c684d5a33431fd2d1cd8295423335157134c42b1ee0be9ab57b36eb",
+      "candidate_matches_external_baseline": true,
+      "legacy_result": {
+        "accepted": false,
+        "error_type": "RecursionError"
+      },
+      "expected_behavior_met": true
+    },
+    {
+      "id": "width/dict-10",
+      "classification": "artificial_resource_stress",
+      "cap": 512,
+      "expected": "accepted",
+      "metrics": {
+        "nodes_visited": 11,
+        "scalar_nodes": 10,
+        "container_occurrences": 1,
+        "unique_container_objects": 1,
+        "dict_containers": 1,
+        "list_containers": 0,
+        "tuple_containers": 0,
+        "dict_keys_validated": 10,
+        "max_container_depth": 1,
+        "max_container_width": 10,
+        "max_traversal_stack_length": 11
+      },
+      "instrumentation_matches_candidate_validator": true,
+      "validator_error": null,
+      "validator_time_ms_median_of_5": 0.0243,
+      "validator_peak_traced_bytes": 2880,
+      "external_time_ms_median_of_5": 0.0393,
+      "external_peak_traced_bytes": 2074,
+      "full_validator_plus_external_time_ms_median_of_5": 0.0565,
+      "full_validator_plus_external_peak_traced_bytes": 3410,
+      "external_call_occurred": true,
+      "external_calls_during_single_probe": 1,
+      "candidate_outcome": {
+        "accepted": true,
+        "canonical_utf8_sha256": "21b5159249b11e865837ed509fdceb4224753beefcdafa506ebc34919af41fd5"
+      },
+      "external_baseline_sha256": "21b5159249b11e865837ed509fdceb4224753beefcdafa506ebc34919af41fd5",
+      "candidate_matches_external_baseline": true,
+      "legacy_result": {
+        "accepted": true,
+        "matches": true
+      },
+      "expected_behavior_met": true
+    },
+    {
+      "id": "width/dict-1000",
+      "classification": "artificial_resource_stress",
+      "cap": 512,
+      "expected": "accepted",
+      "metrics": {
+        "nodes_visited": 1001,
+        "scalar_nodes": 1000,
+        "container_occurrences": 1,
+        "unique_container_objects": 1,
+        "dict_containers": 1,
+        "list_containers": 0,
+        "tuple_containers": 0,
+        "dict_keys_validated": 1000,
+        "max_container_depth": 1,
+        "max_container_width": 1000,
+        "max_traversal_stack_length": 1001
+      },
+      "instrumentation_matches_candidate_validator": true,
+      "validator_error": null,
+      "validator_time_ms_median_of_5": 0.7283,
+      "validator_peak_traced_bytes": 213496,
+      "external_time_ms_median_of_5": 1.7433,
+      "external_peak_traced_bytes": 151581,
+      "full_validator_plus_external_time_ms_median_of_5": 2.5155,
+      "full_validator_plus_external_peak_traced_bytes": 232149,
+      "external_call_occurred": true,
+      "external_calls_during_single_probe": 1,
+      "candidate_outcome": {
+        "accepted": true,
+        "canonical_utf8_sha256": "ca5345738e785a4caa864e7eb5fd787d8ae289c651bd0d79519666178c4ee2bb"
+      },
+      "external_baseline_sha256": "ca5345738e785a4caa864e7eb5fd787d8ae289c651bd0d79519666178c4ee2bb",
+      "candidate_matches_external_baseline": true,
+      "legacy_result": {
+        "accepted": true,
+        "matches": true
+      },
+      "expected_behavior_met": true
+    },
+    {
+      "id": "width/dict-10000",
+      "classification": "artificial_resource_stress",
+      "cap": 512,
+      "expected": "accepted",
+      "metrics": {
+        "nodes_visited": 10001,
+        "scalar_nodes": 10000,
+        "container_occurrences": 1,
+        "unique_container_objects": 1,
+        "dict_containers": 1,
+        "list_containers": 0,
+        "tuple_containers": 0,
+        "dict_keys_validated": 10000,
+        "max_container_depth": 1,
+        "max_container_width": 10000,
+        "max_traversal_stack_length": 10001
+      },
+      "instrumentation_matches_candidate_validator": true,
+      "validator_error": null,
+      "validator_time_ms_median_of_5": 7.0194,
+      "validator_peak_traced_bytes": 2125816,
+      "external_time_ms_median_of_5": 17.2356,
+      "external_peak_traced_bytes": 1458165,
+      "full_validator_plus_external_time_ms_median_of_5": 24.5445,
+      "full_validator_plus_external_peak_traced_bytes": 2126088,
+      "external_call_occurred": true,
+      "external_calls_during_single_probe": 1,
+      "candidate_outcome": {
+        "accepted": true,
+        "canonical_utf8_sha256": "5d1a7aaec9ead10a2ebe6edff3a56c93334347a9ff9a2a1860866b8fffb4ae5e"
+      },
+      "external_baseline_sha256": "5d1a7aaec9ead10a2ebe6edff3a56c93334347a9ff9a2a1860866b8fffb4ae5e",
+      "candidate_matches_external_baseline": true,
+      "legacy_result": {
+        "accepted": true,
+        "matches": true
+      },
+      "expected_behavior_met": true
+    },
+    {
+      "id": "width/dict-50000",
+      "classification": "artificial_resource_stress",
+      "cap": 512,
+      "expected": "accepted",
+      "metrics": {
+        "nodes_visited": 50001,
+        "scalar_nodes": 50000,
+        "container_occurrences": 1,
+        "unique_container_objects": 1,
+        "dict_containers": 1,
+        "list_containers": 0,
+        "tuple_containers": 0,
+        "dict_keys_validated": 50000,
+        "max_container_depth": 1,
+        "max_container_width": 50000,
+        "max_traversal_stack_length": 50001
+      },
+      "instrumentation_matches_candidate_validator": true,
+      "validator_error": null,
+      "validator_time_ms_median_of_5": 36.0143,
+      "validator_peak_traced_bytes": 10645016,
+      "external_time_ms_median_of_5": 91.0259,
+      "external_peak_traced_bytes": 8173029,
+      "full_validator_plus_external_time_ms_median_of_5": 124.4782,
+      "full_validator_plus_external_peak_traced_bytes": 10645256,
+      "external_call_occurred": true,
+      "external_calls_during_single_probe": 1,
+      "candidate_outcome": {
+        "accepted": true,
+        "canonical_utf8_sha256": "29db93a166896975ca5931a02b1142d169a9450e80ba94fdbc722aabceb1a28c"
+      },
+      "external_baseline_sha256": "29db93a166896975ca5931a02b1142d169a9450e80ba94fdbc722aabceb1a28c",
+      "candidate_matches_external_baseline": true,
+      "legacy_result": {
+        "accepted": true,
+        "matches": true
+      },
+      "expected_behavior_met": true
+    },
+    {
+      "id": "width/list-50000",
+      "classification": "artificial_resource_stress",
+      "cap": 512,
+      "expected": "accepted",
+      "metrics": {
+        "nodes_visited": 50001,
+        "scalar_nodes": 50000,
+        "container_occurrences": 1,
+        "unique_container_objects": 1,
+        "dict_containers": 0,
+        "list_containers": 1,
+        "tuple_containers": 0,
+        "dict_keys_validated": 0,
+        "max_container_depth": 1,
+        "max_container_width": 50000,
+        "max_traversal_stack_length": 50001
+      },
+      "instrumentation_matches_candidate_validator": true,
+      "validator_error": null,
+      "validator_time_ms_median_of_5": 10.1639,
+      "validator_peak_traced_bytes": 6883810,
+      "external_time_ms_median_of_5": 11.3706,
+      "external_peak_traced_bytes": 713772,
+      "full_validator_plus_external_time_ms_median_of_5": 21.7419,
+      "full_validator_plus_external_peak_traced_bytes": 6884162,
+      "external_call_occurred": true,
+      "external_calls_during_single_probe": 1,
+      "candidate_outcome": {
+        "accepted": true,
+        "canonical_utf8_sha256": "4e8e61da4d18360754e778f930f6527cd7d146030a729d7975089afd8b47a740"
+      },
+      "external_baseline_sha256": "4e8e61da4d18360754e778f930f6527cd7d146030a729d7975089afd8b47a740",
+      "candidate_matches_external_baseline": true,
+      "legacy_result": {
+        "accepted": true,
+        "matches": true
+      },
+      "expected_behavior_met": true
+    },
+    {
+      "id": "mixed/depth64-width16",
+      "classification": "artificial_resource_stress",
+      "cap": 512,
+      "expected": "accepted",
+      "metrics": {
+        "nodes_visited": 1025,
+        "scalar_nodes": 961,
+        "container_occurrences": 64,
+        "unique_container_objects": 64,
+        "dict_containers": 64,
+        "list_containers": 0,
+        "tuple_containers": 0,
+        "dict_keys_validated": 1024,
+        "max_container_depth": 64,
+        "max_container_width": 16,
+        "max_traversal_stack_length": 1025
+      },
+      "instrumentation_matches_candidate_validator": true,
+      "validator_error": null,
+      "validator_time_ms_median_of_5": 0.9023,
+      "validator_peak_traced_bytes": 394060,
+      "external_time_ms_median_of_5": 1.8562,
+      "external_peak_traced_bytes": 120413,
+      "full_validator_plus_external_time_ms_median_of_5": 2.7642,
+      "full_validator_plus_external_peak_traced_bytes": 394284,
+      "external_call_occurred": true,
+      "external_calls_during_single_probe": 1,
+      "candidate_outcome": {
+        "accepted": true,
+        "canonical_utf8_sha256": "1f9a1a0d990f7599c967d229d7b39118a58fc36f6cd9fae6118326d73151499e"
+      },
+      "external_baseline_sha256": "1f9a1a0d990f7599c967d229d7b39118a58fc36f6cd9fae6118326d73151499e",
+      "candidate_matches_external_baseline": true,
+      "legacy_result": {
+        "accepted": true,
+        "matches": true
+      },
+      "expected_behavior_met": true
+    },
+    {
+      "id": "large/full-binary-depth12",
+      "classification": "artificial_resource_stress",
+      "cap": 512,
+      "expected": "accepted",
+      "metrics": {
+        "nodes_visited": 8191,
+        "scalar_nodes": 4096,
+        "container_occurrences": 4095,
+        "unique_container_objects": 4095,
+        "dict_containers": 0,
+        "list_containers": 4095,
+        "tuple_containers": 0,
+        "dict_keys_validated": 0,
+        "max_container_depth": 12,
+        "max_container_width": 2,
+        "max_traversal_stack_length": 25
+      },
+      "instrumentation_matches_candidate_validator": true,
+      "validator_error": null,
+      "validator_time_ms_median_of_5": 3.3368,
+      "validator_peak_traced_bytes": 5219,
+      "external_time_ms_median_of_5": 2.1372,
+      "external_peak_traced_bytes": 25300,
+      "full_validator_plus_external_time_ms_median_of_5": 5.501,
+      "full_validator_plus_external_peak_traced_bytes": 41032,
+      "external_call_occurred": true,
+      "external_calls_during_single_probe": 1,
+      "candidate_outcome": {
+        "accepted": true,
+        "canonical_utf8_sha256": "b999cf969a14f419b35db771281516f8abf3bd5c1f098b1828d60d4af77cfd81"
+      },
+      "external_baseline_sha256": "b999cf969a14f419b35db771281516f8abf3bd5c1f098b1828d60d4af77cfd81",
+      "candidate_matches_external_baseline": true,
+      "legacy_result": {
+        "accepted": true,
+        "matches": true
+      },
+      "expected_behavior_met": true
+    },
+    {
+      "id": "shared/repeated-dict-1000",
+      "classification": "artificial_resource_stress",
+      "cap": 512,
+      "expected": "accepted",
+      "metrics": {
+        "nodes_visited": 9001,
+        "scalar_nodes": 8000,
+        "container_occurrences": 1001,
+        "unique_container_objects": 2,
+        "dict_containers": 1000,
+        "list_containers": 1,
+        "tuple_containers": 0,
+        "dict_keys_validated": 8000,
+        "max_container_depth": 2,
+        "max_container_width": 1000,
+        "max_traversal_stack_length": 1009
+      },
+      "instrumentation_matches_candidate_validator": true,
+      "validator_error": null,
+      "validator_time_ms_median_of_5": 7.0514,
+      "validator_peak_traced_bytes": 139058,
+      "external_time_ms_median_of_5": 14.9056,
+      "external_peak_traced_bytes": 125265,
+      "full_validator_plus_external_time_ms_median_of_5": 21.9845,
+      "full_validator_plus_external_peak_traced_bytes": 287664,
+      "external_call_occurred": true,
+      "external_calls_during_single_probe": 1,
+      "candidate_outcome": {
+        "accepted": true,
+        "canonical_utf8_sha256": "ffe51684dfee706d496d403b9a84a38e5cd588c0f834125b2a30d06db76dc9ae"
+      },
+      "external_baseline_sha256": "ffe51684dfee706d496d403b9a84a38e5cd588c0f834125b2a30d06db76dc9ae",
+      "candidate_matches_external_baseline": true,
+      "legacy_result": {
+        "accepted": true,
+        "matches": true
+      },
+      "expected_behavior_met": true
+    },
+    {
+      "id": "reject/cycle-list-self",
+      "classification": "artificial_rejection_stress",
+      "cap": 512,
+      "expected": "cycle",
+      "metrics": {
+        "nodes_visited": 2,
+        "scalar_nodes": 0,
+        "container_occurrences": 2,
+        "unique_container_objects": 1,
+        "dict_containers": 0,
+        "list_containers": 2,
+        "tuple_containers": 0,
+        "dict_keys_validated": 0,
+        "max_container_depth": 1,
+        "max_container_width": 1,
+        "max_traversal_stack_length": 2
+      },
+      "instrumentation_matches_candidate_validator": true,
+      "validator_error": {
+        "type": "BoundaryPolicyError",
+        "message": "JCS_CYCLIC_REFERENCE at $[0]: container reappears on its own active traversal path",
+        "stage": "pai_container_policy",
+        "code": "JCS_CYCLIC_REFERENCE",
+        "path": "$[0]",
+        "max_depth": null,
+        "observed_depth": null
+      },
+      "validator_time_ms_median_of_5": 0.0186,
+      "validator_peak_traced_bytes": 2860,
+      "external_time_ms_median_of_5": null,
+      "external_peak_traced_bytes": null,
+      "full_validator_plus_external_time_ms_median_of_5": 0.0234,
+      "full_validator_plus_external_peak_traced_bytes": 3252,
+      "external_call_occurred": false,
+      "external_calls_during_single_probe": 0,
+      "candidate_outcome": {
+        "accepted": false,
+        "error": {
+          "type": "BoundaryPolicyError",
+          "message": "JCS_CYCLIC_REFERENCE at $[0]: container reappears on its own active traversal path",
+          "stage": "pai_container_policy",
+          "code": "JCS_CYCLIC_REFERENCE",
+          "path": "$[0]",
+          "max_depth": null,
+          "observed_depth": null
+        }
+      },
+      "external_baseline_sha256": null,
+      "candidate_matches_external_baseline": false,
+      "legacy_result": null,
+      "expected_behavior_met": true
+    },
+    {
+      "id": "reject/cycle-list-dict",
+      "classification": "artificial_rejection_stress",
+      "cap": 512,
+      "expected": "cycle",
+      "metrics": {
+        "nodes_visited": 3,
+        "scalar_nodes": 0,
+        "container_occurrences": 3,
+        "unique_container_objects": 2,
+        "dict_containers": 1,
+        "list_containers": 2,
+        "tuple_containers": 0,
+        "dict_keys_validated": 1,
+        "max_container_depth": 2,
+        "max_container_width": 1,
+        "max_traversal_stack_length": 3
+      },
+      "instrumentation_matches_candidate_validator": true,
+      "validator_error": {
+        "type": "BoundaryPolicyError",
+        "message": "JCS_CYCLIC_REFERENCE at $[0][\"items\"]: container reappears on its own active traversal path",
+        "stage": "pai_container_policy",
+        "code": "JCS_CYCLIC_REFERENCE",
+        "path": "$[0][\"items\"]",
+        "max_depth": null,
+        "observed_depth": null
+      },
+      "validator_time_ms_median_of_5": 0.026,
+      "validator_peak_traced_bytes": 3062,
+      "external_time_ms_median_of_5": null,
+      "external_peak_traced_bytes": null,
+      "full_validator_plus_external_time_ms_median_of_5": 0.0246,
+      "full_validator_plus_external_peak_traced_bytes": 3454,
+      "external_call_occurred": false,
+      "external_calls_during_single_probe": 0,
+      "candidate_outcome": {
+        "accepted": false,
+        "error": {
+          "type": "BoundaryPolicyError",
+          "message": "JCS_CYCLIC_REFERENCE at $[0][\"items\"]: container reappears on its own active traversal path",
+          "stage": "pai_container_policy",
+          "code": "JCS_CYCLIC_REFERENCE",
+          "path": "$[0][\"items\"]",
+          "max_depth": null,
+          "observed_depth": null
+        }
+      },
+      "external_baseline_sha256": null,
+      "candidate_matches_external_baseline": false,
+      "legacy_result": null,
+      "expected_behavior_met": true
+    },
+    {
+      "id": "reject/depth65-cap64",
+      "classification": "artificial_rejection_stress",
+      "cap": 64,
+      "expected": "depth",
+      "metrics": {
+        "nodes_visited": 65,
+        "scalar_nodes": 0,
+        "container_occurrences": 65,
+        "unique_container_objects": 64,
+        "dict_containers": 0,
+        "list_containers": 65,
+        "tuple_containers": 0,
+        "dict_keys_validated": 0,
+        "max_container_depth": 65,
+        "max_container_width": 1,
+        "max_traversal_stack_length": 65
+      },
+      "instrumentation_matches_candidate_validator": true,
+      "validator_error": {
+        "type": "BoundaryPolicyError",
+        "message": "JCS_CONTAINER_DEPTH_EXCEEDED at $[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]: container depth 65 exceeds configured limit 64",
+        "stage": "pai_container_policy",
+        "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+        "path": "$[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]",
+        "max_depth": 64,
+        "observed_depth": 65
+      },
+      "validator_time_ms_median_of_5": 0.0577,
+      "validator_peak_traced_bytes": 12951,
+      "external_time_ms_median_of_5": null,
+      "external_peak_traced_bytes": null,
+      "full_validator_plus_external_time_ms_median_of_5": 0.0691,
+      "full_validator_plus_external_peak_traced_bytes": 13343,
+      "external_call_occurred": false,
+      "external_calls_during_single_probe": 0,
+      "candidate_outcome": {
+        "accepted": false,
+        "error": {
+          "type": "BoundaryPolicyError",
+          "message": "JCS_CONTAINER_DEPTH_EXCEEDED at $[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]: container depth 65 exceeds configured limit 64",
+          "stage": "pai_container_policy",
+          "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+          "path": "$[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]",
+          "max_depth": 64,
+          "observed_depth": 65
+        }
+      },
+      "external_baseline_sha256": null,
+      "candidate_matches_external_baseline": false,
+      "legacy_result": null,
+      "expected_behavior_met": true
+    },
+    {
+      "id": "reject/depth129-cap128",
+      "classification": "artificial_rejection_stress",
+      "cap": 128,
+      "expected": "depth",
+      "metrics": {
+        "nodes_visited": 129,
+        "scalar_nodes": 0,
+        "container_occurrences": 129,
+        "unique_container_objects": 128,
+        "dict_containers": 0,
+        "list_containers": 129,
+        "tuple_containers": 0,
+        "dict_keys_validated": 0,
+        "max_container_depth": 129,
+        "max_container_width": 1,
+        "max_traversal_stack_length": 129
+      },
+      "instrumentation_matches_candidate_validator": true,
+      "validator_error": {
+        "type": "BoundaryPolicyError",
+        "message": "JCS_CONTAINER_DEPTH_EXCEEDED at $[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]: container depth 129 exceeds configured limit 128",
+        "stage": "pai_container_policy",
+        "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+        "path": "$[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]",
+        "max_depth": 128,
+        "observed_depth": 129
+      },
+      "validator_time_ms_median_of_5": 0.11,
+      "validator_peak_traced_bytes": 27227,
+      "external_time_ms_median_of_5": null,
+      "external_peak_traced_bytes": null,
+      "full_validator_plus_external_time_ms_median_of_5": 0.101,
+      "full_validator_plus_external_peak_traced_bytes": 27619,
+      "external_call_occurred": false,
+      "external_calls_during_single_probe": 0,
+      "candidate_outcome": {
+        "accepted": false,
+        "error": {
+          "type": "BoundaryPolicyError",
+          "message": "JCS_CONTAINER_DEPTH_EXCEEDED at $[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]: container depth 129 exceeds configured limit 128",
+          "stage": "pai_container_policy",
+          "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+          "path": "$[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]",
+          "max_depth": 128,
+          "observed_depth": 129
+        }
+      },
+      "external_baseline_sha256": null,
+      "candidate_matches_external_baseline": false,
+      "legacy_result": null,
+      "expected_behavior_met": true
+    },
+    {
+      "id": "reject/depth257-cap256",
+      "classification": "artificial_rejection_stress",
+      "cap": 256,
+      "expected": "depth",
+      "metrics": {
+        "nodes_visited": 257,
+        "scalar_nodes": 0,
+        "container_occurrences": 257,
+        "unique_container_objects": 256,
+        "dict_containers": 0,
+        "list_containers": 257,
+        "tuple_containers": 0,
+        "dict_keys_validated": 0,
+        "max_container_depth": 257,
+        "max_container_width": 1,
+        "max_traversal_stack_length": 257
+      },
+      "instrumentation_matches_candidate_validator": true,
+      "validator_error": {
+        "type": "BoundaryPolicyError",
+        "message": "JCS_CONTAINER_DEPTH_EXCEEDED at $[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]: container depth 257 exceeds configured limit 256",
+        "stage": "pai_container_policy",
+        "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+        "path": "$[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]",
+        "max_depth": 256,
+        "observed_depth": 257
+      },
+      "validator_time_ms_median_of_5": 0.2045,
+      "validator_peak_traced_bytes": 43291,
+      "external_time_ms_median_of_5": null,
+      "external_peak_traced_bytes": null,
+      "full_validator_plus_external_time_ms_median_of_5": 0.1957,
+      "full_validator_plus_external_peak_traced_bytes": 43683,
+      "external_call_occurred": false,
+      "external_calls_during_single_probe": 0,
+      "candidate_outcome": {
+        "accepted": false,
+        "error": {
+          "type": "BoundaryPolicyError",
+          "message": "JCS_CONTAINER_DEPTH_EXCEEDED at $[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]: container depth 257 exceeds configured limit 256",
+          "stage": "pai_container_policy",
+          "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+          "path": "$[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]",
+          "max_depth": 256,
+          "observed_depth": 257
+        }
+      },
+      "external_baseline_sha256": null,
+      "candidate_matches_external_baseline": false,
+      "legacy_result": null,
+      "expected_behavior_met": true
+    },
+    {
+      "id": "reject/depth513-cap512",
+      "classification": "artificial_rejection_stress",
+      "cap": 512,
+      "expected": "depth",
+      "metrics": {
+        "nodes_visited": 513,
+        "scalar_nodes": 0,
+        "container_occurrences": 513,
+        "unique_container_objects": 512,
+        "dict_containers": 0,
+        "list_containers": 513,
+        "tuple_containers": 0,
+        "dict_keys_validated": 0,
+        "max_container_depth": 513,
+        "max_container_width": 1,
+        "max_traversal_stack_length": 513
+      },
+      "instrumentation_matches_candidate_validator": true,
+      "validator_error": {
+        "type": "BoundaryPolicyError",
+        "message": "JCS_CONTAINER_DEPTH_EXCEEDED at $[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]: container depth 513 exceeds configured limit 512",
+        "stage": "pai_container_policy",
+        "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+        "path": "$[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]",
+        "max_depth": 512,
+        "observed_depth": 513
+      },
+      "validator_time_ms_median_of_5": 0.3695,
+      "validator_peak_traced_bytes": 100091,
+      "external_time_ms_median_of_5": null,
+      "external_peak_traced_bytes": null,
+      "full_validator_plus_external_time_ms_median_of_5": 0.3726,
+      "full_validator_plus_external_peak_traced_bytes": 100483,
+      "external_call_occurred": false,
+      "external_calls_during_single_probe": 0,
+      "candidate_outcome": {
+        "accepted": false,
+        "error": {
+          "type": "BoundaryPolicyError",
+          "message": "JCS_CONTAINER_DEPTH_EXCEEDED at $[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]: container depth 513 exceeds configured limit 512",
+          "stage": "pai_container_policy",
+          "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+          "path": "$[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]",
+          "max_depth": 512,
+          "observed_depth": 513
+        }
+      },
+      "external_baseline_sha256": null,
+      "candidate_matches_external_baseline": false,
+      "legacy_result": null,
+      "expected_behavior_met": true
+    },
+    {
+      "id": "reject/depth1500-cap512",
+      "classification": "artificial_rejection_stress",
+      "cap": 512,
+      "expected": "depth",
+      "metrics": {
+        "nodes_visited": 513,
+        "scalar_nodes": 0,
+        "container_occurrences": 513,
+        "unique_container_objects": 512,
+        "dict_containers": 0,
+        "list_containers": 513,
+        "tuple_containers": 0,
+        "dict_keys_validated": 0,
+        "max_container_depth": 513,
+        "max_container_width": 1,
+        "max_traversal_stack_length": 513
+      },
+      "instrumentation_matches_candidate_validator": true,
+      "validator_error": {
+        "type": "BoundaryPolicyError",
+        "message": "JCS_CONTAINER_DEPTH_EXCEEDED at $[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]: container depth 513 exceeds configured limit 512",
+        "stage": "pai_container_policy",
+        "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+        "path": "$[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]",
+        "max_depth": 512,
+        "observed_depth": 513
+      },
+      "validator_time_ms_median_of_5": 0.3749,
+      "validator_peak_traced_bytes": 100091,
+      "external_time_ms_median_of_5": null,
+      "external_peak_traced_bytes": null,
+      "full_validator_plus_external_time_ms_median_of_5": 0.3699,
+      "full_validator_plus_external_peak_traced_bytes": 100483,
+      "external_call_occurred": false,
+      "external_calls_during_single_probe": 0,
+      "candidate_outcome": {
+        "accepted": false,
+        "error": {
+          "type": "BoundaryPolicyError",
+          "message": "JCS_CONTAINER_DEPTH_EXCEEDED at $[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]: container depth 513 exceeds configured limit 512",
+          "stage": "pai_container_policy",
+          "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+          "path": "$[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]",
+          "max_depth": 512,
+          "observed_depth": 513
+        }
+      },
+      "external_baseline_sha256": null,
+      "candidate_matches_external_baseline": false,
+      "legacy_result": null,
+      "expected_behavior_met": true
+    }
+  ],
+  "candidate_depth_matrix": [
+    {
+      "cap": 64,
+      "depth": 0,
+      "result": {
+        "accepted": true
+      },
+      "external_calls": 1
+    },
+    {
+      "cap": 64,
+      "depth": 1,
+      "result": {
+        "accepted": true
+      },
+      "external_calls": 1
+    },
+    {
+      "cap": 64,
+      "depth": 64,
+      "result": {
+        "accepted": true
+      },
+      "external_calls": 1
+    },
+    {
+      "cap": 64,
+      "depth": 65,
+      "result": {
+        "accepted": false,
+        "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+        "type": "BoundaryPolicyError"
+      },
+      "external_calls": 0
+    },
+    {
+      "cap": 64,
+      "depth": 128,
+      "result": {
+        "accepted": false,
+        "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+        "type": "BoundaryPolicyError"
+      },
+      "external_calls": 0
+    },
+    {
+      "cap": 64,
+      "depth": 129,
+      "result": {
+        "accepted": false,
+        "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+        "type": "BoundaryPolicyError"
+      },
+      "external_calls": 0
+    },
+    {
+      "cap": 64,
+      "depth": 256,
+      "result": {
+        "accepted": false,
+        "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+        "type": "BoundaryPolicyError"
+      },
+      "external_calls": 0
+    },
+    {
+      "cap": 64,
+      "depth": 257,
+      "result": {
+        "accepted": false,
+        "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+        "type": "BoundaryPolicyError"
+      },
+      "external_calls": 0
+    },
+    {
+      "cap": 64,
+      "depth": 512,
+      "result": {
+        "accepted": false,
+        "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+        "type": "BoundaryPolicyError"
+      },
+      "external_calls": 0
+    },
+    {
+      "cap": 64,
+      "depth": 513,
+      "result": {
+        "accepted": false,
+        "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+        "type": "BoundaryPolicyError"
+      },
+      "external_calls": 0
+    },
+    {
+      "cap": 64,
+      "depth": 1500,
+      "result": {
+        "accepted": false,
+        "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+        "type": "BoundaryPolicyError"
+      },
+      "external_calls": 0
+    },
+    {
+      "cap": 128,
+      "depth": 0,
+      "result": {
+        "accepted": true
+      },
+      "external_calls": 1
+    },
+    {
+      "cap": 128,
+      "depth": 1,
+      "result": {
+        "accepted": true
+      },
+      "external_calls": 1
+    },
+    {
+      "cap": 128,
+      "depth": 64,
+      "result": {
+        "accepted": true
+      },
+      "external_calls": 1
+    },
+    {
+      "cap": 128,
+      "depth": 65,
+      "result": {
+        "accepted": true
+      },
+      "external_calls": 1
+    },
+    {
+      "cap": 128,
+      "depth": 128,
+      "result": {
+        "accepted": true
+      },
+      "external_calls": 1
+    },
+    {
+      "cap": 128,
+      "depth": 129,
+      "result": {
+        "accepted": false,
+        "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+        "type": "BoundaryPolicyError"
+      },
+      "external_calls": 0
+    },
+    {
+      "cap": 128,
+      "depth": 256,
+      "result": {
+        "accepted": false,
+        "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+        "type": "BoundaryPolicyError"
+      },
+      "external_calls": 0
+    },
+    {
+      "cap": 128,
+      "depth": 257,
+      "result": {
+        "accepted": false,
+        "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+        "type": "BoundaryPolicyError"
+      },
+      "external_calls": 0
+    },
+    {
+      "cap": 128,
+      "depth": 512,
+      "result": {
+        "accepted": false,
+        "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+        "type": "BoundaryPolicyError"
+      },
+      "external_calls": 0
+    },
+    {
+      "cap": 128,
+      "depth": 513,
+      "result": {
+        "accepted": false,
+        "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+        "type": "BoundaryPolicyError"
+      },
+      "external_calls": 0
+    },
+    {
+      "cap": 128,
+      "depth": 1500,
+      "result": {
+        "accepted": false,
+        "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+        "type": "BoundaryPolicyError"
+      },
+      "external_calls": 0
+    },
+    {
+      "cap": 256,
+      "depth": 0,
+      "result": {
+        "accepted": true
+      },
+      "external_calls": 1
+    },
+    {
+      "cap": 256,
+      "depth": 1,
+      "result": {
+        "accepted": true
+      },
+      "external_calls": 1
+    },
+    {
+      "cap": 256,
+      "depth": 64,
+      "result": {
+        "accepted": true
+      },
+      "external_calls": 1
+    },
+    {
+      "cap": 256,
+      "depth": 65,
+      "result": {
+        "accepted": true
+      },
+      "external_calls": 1
+    },
+    {
+      "cap": 256,
+      "depth": 128,
+      "result": {
+        "accepted": true
+      },
+      "external_calls": 1
+    },
+    {
+      "cap": 256,
+      "depth": 129,
+      "result": {
+        "accepted": true
+      },
+      "external_calls": 1
+    },
+    {
+      "cap": 256,
+      "depth": 256,
+      "result": {
+        "accepted": true
+      },
+      "external_calls": 1
+    },
+    {
+      "cap": 256,
+      "depth": 257,
+      "result": {
+        "accepted": false,
+        "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+        "type": "BoundaryPolicyError"
+      },
+      "external_calls": 0
+    },
+    {
+      "cap": 256,
+      "depth": 512,
+      "result": {
+        "accepted": false,
+        "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+        "type": "BoundaryPolicyError"
+      },
+      "external_calls": 0
+    },
+    {
+      "cap": 256,
+      "depth": 513,
+      "result": {
+        "accepted": false,
+        "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+        "type": "BoundaryPolicyError"
+      },
+      "external_calls": 0
+    },
+    {
+      "cap": 256,
+      "depth": 1500,
+      "result": {
+        "accepted": false,
+        "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+        "type": "BoundaryPolicyError"
+      },
+      "external_calls": 0
+    },
+    {
+      "cap": 512,
+      "depth": 0,
+      "result": {
+        "accepted": true
+      },
+      "external_calls": 1
+    },
+    {
+      "cap": 512,
+      "depth": 1,
+      "result": {
+        "accepted": true
+      },
+      "external_calls": 1
+    },
+    {
+      "cap": 512,
+      "depth": 64,
+      "result": {
+        "accepted": true
+      },
+      "external_calls": 1
+    },
+    {
+      "cap": 512,
+      "depth": 65,
+      "result": {
+        "accepted": true
+      },
+      "external_calls": 1
+    },
+    {
+      "cap": 512,
+      "depth": 128,
+      "result": {
+        "accepted": true
+      },
+      "external_calls": 1
+    },
+    {
+      "cap": 512,
+      "depth": 129,
+      "result": {
+        "accepted": true
+      },
+      "external_calls": 1
+    },
+    {
+      "cap": 512,
+      "depth": 256,
+      "result": {
+        "accepted": true
+      },
+      "external_calls": 1
+    },
+    {
+      "cap": 512,
+      "depth": 257,
+      "result": {
+        "accepted": true
+      },
+      "external_calls": 1
+    },
+    {
+      "cap": 512,
+      "depth": 512,
+      "result": {
+        "accepted": true
+      },
+      "external_calls": 1
+    },
+    {
+      "cap": 512,
+      "depth": 513,
+      "result": {
+        "accepted": false,
+        "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+        "type": "BoundaryPolicyError"
+      },
+      "external_calls": 0
+    },
+    {
+      "cap": 512,
+      "depth": 1500,
+      "result": {
+        "accepted": false,
+        "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+        "type": "BoundaryPolicyError"
+      },
+      "external_calls": 0
+    }
+  ],
+  "candidate_caps_are_illustrative_not_approved": [
+    64,
+    128,
+    256,
+    512
+  ],
+  "checks": {
+    "real_business_sample_count_is_explicitly_zero": true,
+    "ordinary_fixture_count_is_22": true,
+    "design_illustration_count_is_5": true,
+    "all_resource_behaviors_match": true,
+    "all_resource_instrumentation_matches": true,
+    "resource_cap_matrix_size_is_44": true,
+    "recursion_limit_unchanged": true
+  },
+  "all_checks_passed": true,
+  "production_decision": {
+    "formal_max_depth_selected": false,
+    "formal_node_limit_selected": false,
+    "production_implementation_approved": false
+  }
+}
