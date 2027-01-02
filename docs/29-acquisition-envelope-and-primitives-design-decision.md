@@ -39,7 +39,7 @@
 | RD-03 | 采用 RFC3339 `date-time` 字符串候选 | 精度、UTC/offset 策略、时钟可信性和最终时间策略不在本次冻结范围；Schema 只验格式，时间真实性/事件顺序/可信时钟由 B/C/运行时负责 |
 | RD-04 | 接受 Digest 容器的基础设计方向；最终选择见 §4 | 完整定义仍受 OD-09 阻断；具体算法集合、编码/长度、canonical profile、域分离、输入/排除字段和测试向量未定；不得把容器通过当 digest 正确 |
 | RD-05 | 接受精确金额、禁止二进制浮点、`unknown` 不得充当有效硬限额的原则，遵循 PF-09 | 不冻结统一 money DSL；整数最小单位/规范十进制、币种、单位、计量、免费/未知转换和释放规则仍待设计/OD；费用账本/精确计算/对账由 B/C/运行时 |
-| RD-06 | 接受 actor declaration 候选结构 `{type, identity, role?}`；声明与系统 recorded_by 分离 | 主体类型、身份、权限、认证渠道/签名语义继续等待 OD-11/18/21/14；Schema 只验声明结构，不证明真实主体 |
+| RD-06 | 接受 actor declaration 候选结构 `{type, identity, role?}`；声明与系统 recorded_by 分离 | 主体类型、身份、权限、认证渠道/签名语义继续等待 OD-14/18/21；Schema 只验声明结构，不证明真实主体 |
 | RD-07 | 接受 `authentication_evidence_refs` 为非空且唯一的数组容器；遵循 PF-10/approved/rejected Decision、Revocation 至少一项引用 | 元素最终 string/object、证据类型、渠道 ID、稳定 ID、签名回执结构、主体真实性/权限/防重放未定；非空数组不等于认证；元素语义/真实性由 B/C/外部机制 |
 | RD-08 | 接受 `coordination_position` 作为仅用于需要权威位置的 Revocation/后续协调记录的局部候选；不得设为公共必填 | 编码、协调域、单调性、恢复协议由 OD-08 协商；撤销 effect/阶段处置由 OD-06；C-08 持久原子线性化/Fail-Closed要求不降级，Schema 不证明顺序 |
 | RD-09 | 接受专用系统 recorded actor 候选结构（候选字段 `type: service?`、`identity: string`、`instance_id?: string`）；`recorded_by` 是系统记录者，不得解释为人工批准者或人工身份声明 | 枚举/最终字段细节、系统组件身份、实例 ID、审计防伪继续待系统身份/审计设计与运行时责任；OD-18 是人工审批渠道、OD-21 是外部 Secret/账户身份，不自动覆盖 recorded_by；Schema 不证明其可信 |
