@@ -131,7 +131,7 @@ Harness 用现行 `seal_manifest()` 处理一个合成的合法 Manifest，再�
 | 有限 float `1.0`、`-0.0`、`1.5`、`1e30`、`2e-3`、`1e-27` | 全部 `ArchiveRuleError` | 全部接受并产生 RFC/JCS 数字字符串，共 6 项 | **必须保留 PAI 前置类型校验** |
 | NaN、正/负无穷 | float 一律拒绝 | `FloatDomainError`，共 3 项拒绝 | 都拒绝，原因层次不同 |
 | 孤立高代理作为值、孤立低代理作为键 | 原始 `UnicodeEncodeError` | 值得到 `CanonicalizationError`；键泄漏原始 `UnicodeEncodeError` | 都拒绝；异常契约不稳定 |
-| 非字符串键、`set`、`Decimal` | `ArchiveRuleError` 不支持类型 | `CanonicalizationError`，共 4 项拒绝 | 都拒绝；非 JSON 类型不属于 PAI 允许范围 |
+| 非字符串键、`set`、`Decimal` | `ArchiveRuleError` 不支持类型 | `CanonicalizationError`，共 3 项拒绝 | 都拒绝；非 JSON 类型不属于 PAI 允许范围 |
 
 因此，复用不能只把 `jcs_canonicalize()` 的实现体换成 `rfc8785.dumps()`。入口仍须先递归验证 PAI 允许的类型和整数范围，再调用外部库；输出或异常还要映射为 PAI 的稳定结果模型。
 
