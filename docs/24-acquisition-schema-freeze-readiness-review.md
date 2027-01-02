@@ -82,14 +82,14 @@
 | Snapshot Digest profile | Submitted digest、Request/Decision binding | OD-09 已选 RFC 8785+SHA-256+域分离原则，但 profile 版本、域字节、排除白名单仍 OPEN |
 | Approval Scope/Limits | Request、Decision approved 分支、范围账 | OD-04/05/10/13/14/17/21 的规范坐标、费用/额度表示、有效期/恢复窗口仍 OPEN |
 | Authentication evidence element/auth channel | Decision approved/rejected、Revocation | B 存在性已接受，但 OD-11/18/21 的元素模型、渠道、主体目录、权限、真实性、防重放未定 |
-| Revocation coordination/effect completeness | Revocation、后续 Permit/Claim/Gate | C-07/C-08 选择方向；OD-06/08 的 partial/directed removal、取消/对账、token/权威顺序实现仍 OPEN |
-| 公共基础类型最终值规范 | 所有新记录 | UUIDv7/pattern、时间精度/时区策略、金额精确表示、协调位置编码等需要设计评审；可先冻结抽象不变量，不能把候选当最终值 |
+| Revocation effect + authoritative coordination fields | Revocation `coordination_position`、后续 Permit/Claim/Gate 的权威顺序字段 | C-07/C-08 选择方向；OD-06 的部分/阶段效果及 OD-08 的协调域/token/顺序实现仍 OPEN。阻断这些需要权威位置的记录，不泛化为阻断 Submitted/Request/Decision 静态结构 |
+| 公共基础类型最终值规范 | 新记录共用类型；其中 `coordination_position` 仅用于明确要求权威位置的记录/字段 | UUIDv7/pattern、时间精度/时区策略、金额精确表示等需设计评审；协调位置编码仍待 OD-08，但不是所有记录的共同必填 |
 
 ### 4.2 可在 Schema 中预留但不能宣称语义已冻结
 
 - `authentication_evidence_refs` 的非空数组容器存在性已由 B-01/02/03 接受，但元素模型必须独立 `$defs` 边界；不要把 string 固定成最终。
 - `plan_body` 可以预留业务命名空间/引用占位供设计草稿，但正式 Draft/Submitted Schema 不能将任意 object 作为已冻结内容；不得让 placeholder 通过成为可授权计划。
-- `coordination_position` 可保留对象形状，但 token 编码/单调/域语义未冻结；不能宣称持久线性化已实现。
+- `coordination_position` 仅在需要权威顺序的 Revocation/后续协调记录中预留对象形状；token 编码/单调/域语义未冻结，不能宣称持久线性化已实现。Submitted 的 snapshot digest 明确排除协调顺序与未来协调元数据，Request/Decision 静态结构也不应仅因 OD-08 未关闭而整体等待。
 - `granted_limits` 可保留 tagged/精确数值边界，但在 OD-13/17 决定前不得固化单位、免费/未知分支或宣称费用政策完成。
 - Revocation 可保留 approval 引用/理由/证据/证据引用/记录元数据，但 partial/范围/effect/position 的最终字段需要后续版本。
 
@@ -98,6 +98,8 @@
 - Digest 重算、计划摘要/版本绑定、范围关系重算、账本合计、证据归属与历史一致性交给跨对象验证 B。
 - 唯一最终 Decision、唯一 Claim/Gate、原子额度预留、撤销/Permit 顺序、不可回退/租约不重发交给协调 C。
 - 真实认证、实际客户端调用、内容/远端/恢复验证、费用账单对账交给外部/运行时证据；Schema 不应假装保证。
+
+**不得误解依赖范围：** 把 OD-08 限定到权威位置字段/相关记录，不会降低 docs/23 C-08 已选的持久化、原子性、线性化、撤销/Permit 顺序、已消费 Claim/Gate 不可重发和权威状态不明即停止要求；这些仍是未来协调器的必备运行时约束。
 
 ### 4.4 可以推迟到后续执行阶段
 
@@ -127,6 +129,8 @@
 - Request/Decision 的结构层：ID、binding 对象形状、decision enum、approved/rejected 互斥条件、证据存在性候选；scope/limits/cost/elements 可暂用未决标记，不能以 any object 替代最终语义。
 - Revocation 的独立记录/不覆盖/存在性结构；协调位置和撤销效果字段不冻结。
 
+**OD-08 的依赖范围：** Request/Decision 的静态记录结构、请求绑定和 enum/条件层不需要先选定权威协调位置编码；同 Request 唯一最终决定、原子额度预留等是未来运行时 C 约束，须由协调器满足，但不要求这些静态记录新增 OD-08 token 才能编写。若某个 Request/Decision 字段被设计为记录权威协调位置，则该字段单独依赖 OD-08。Submitted 的摘要按 docs/20 排除协调顺序/未来协调元数据，因此 OD-08 不阻断 Submitted envelope 设计；完整 Submitted 仍被 OD-09 与 Plan Content 阻断。Revocation 的 `coordination_position` 明确依赖 OD-08。
+
 ### 5.3 当前必须等待 OD/字段模型、不能正式冻结的 Schema
 
 - 完整 Draft/Submitted（Plan Content、OD-09 Snapshot Digest）。
@@ -138,7 +142,7 @@
 ## 6. 后续阶段建议及依赖关系
 
 1. **先完成正式冻结边界清单。** 将本文 §5.1、docs/23 A/B 决定和 docs/21 的 A/B/C 历史分类合并为“可冻结公共定义”记录；不修改 docs/18–23，新增决定记录须单独评审。
-2. **先关闭 P0 字段/摘要依赖。** 至少确定 OD-09 的完整 profile、Plan Content 的 JSON 字段模型、OD-08 的协调位置语义；否则不能在正式 Schema 中冻结 Submitted/Request/Revocation。
+2. **按字段区分 P0 依赖，不作全局绑定。** 完整 Submitted 仍等待 OD-09 profile 与 Plan Content 字段模型；完整 Request/Decision 的业务字段仍等待 scope/limits/cost/认证相关 OD，但它们的静态结构层不把 OD-08 当作共同前置。OD-08 只阻断 Revocation `coordination_position`、后续 Permit/Claim/Gate 等需要权威顺序的字段及其完整记录冻结。
 3. **按两组记录推进 Schema 设计：** Draft 与 Submitted 先冻结 envelope，再随 OD-09/Plan Content 关闭冻结完整 body/digest；Request 与 Decision 先冻结结构/条件，再随审批/费用/认证 OD 冻结业务边界。
 4. **Revocation 最后冻结。** C-07/C-08 只确定安全方向，OD-06/08/18/21 的最终范围/协调/证据元素未定；不能先冻结自动取消或仅未来 Permit 的字段。
 5. **随后再进入 Execution/Permit/Claim/Gate/Usage 及协调器实现。** 先实现公共 Schema/验证器和上下文预检，再实现协调原子接口/故障注入，最后才设计真实执行器；任何阶段都不能用 Schema 通过替代运行时能力。
