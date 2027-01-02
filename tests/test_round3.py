@@ -261,24 +261,24 @@ class ComparisonMetadataTests(unittest.TestCase):
         self.assertTrue(any(extra["evaluation_id"] in e and "metric" in e for e in errors))
 
 
-def _structured_policy(rule):
+def _structured_policy(rule, field="sampling"):
     result = copy.deepcopy(r2.policy())
     result["policy_id"] = "pai.fixture.round3-structured-v1"
-    result["rules"]["sampling"] = rule
+    result["rules"][field] = rule
     return result
 
 
-def _structured_pair(value_b, value_c, *, omit_b=False, omit_c=False):
+def _structured_pair(value_b, value_c, *, omit_b=False, omit_c=False, field="sampling"):
     b = r2.raw(r2.eval_id(1701), r2.R_BASE, 50, observation_id="r3-sb")
     c = r2.raw(r2.eval_id(1702), r2.R_CAND, 60, observation_id="r3-sc", model_revision="rev-c")
-    if not omit_b: b["conditions"]["sampling"] = copy.deepcopy(value_b)
-    if not omit_c: c["conditions"]["sampling"] = copy.deepcopy(value_c)
+    if not omit_b: b["conditions"][field] = copy.deepcopy(value_b)
+    if not omit_c: c["conditions"][field] = copy.deepcopy(value_c)
     return b, c
 
 
 class StructuredConditionTests(unittest.TestCase):
-    def derive(self, b, c, rule):
-        return rules.derive_comparison_result(b, c, baseline_resource_id=r2.R_BASE, candidate_resource_id=r2.R_CAND, policy=_structured_policy(rule))
+    def derive(self, b, c, rule, field="sampling"):
+        return rules.derive_comparison_result(b, c, baseline_resource_id=r2.R_BASE, candidate_resource_id=r2.R_CAND, policy=_structured_policy(rule, field))
 
     def test_equal_nested_objects_compare_deterministically(self):
         rule = {"mode": "must_match", "required": True, "allowed_types": ["object"]}
@@ -294,13 +294,13 @@ class StructuredConditionTests(unittest.TestCase):
     def test_equal_lists_compare_in_order(self):
         rule = {"mode": "must_match", "required": True, "allowed_types": ["array"]}
         value = [1, {"x": ["a", False, None]}, [2, 3]]
-        b, c = _structured_pair(value, copy.deepcopy(value))
-        self.assertEqual(self.derive(b, c, rule)["outcome"], "improved")
+        b, c = _structured_pair(value, copy.deepcopy(value), field="sampler_schedule")
+        self.assertEqual(self.derive(b, c, rule, field="sampler_schedule")["outcome"], "improved")
 
     def test_different_list_order_is_not_equal(self):
         rule = {"mode": "must_match", "required": True, "allowed_types": ["array"]}
-        b, c = _structured_pair([1, 2], [2, 1])
-        result = self.derive(b, c, rule)
+        b, c = _structured_pair([1, 2], [2, 1], field="sampler_schedule")
+        result = self.derive(b, c, rule, field="sampler_schedule")
         self.assertEqual(result["outcome"], "unknown"); self.assertIn("condition_mismatch", result["reason_codes"])
 
     def test_nested_mixed_structures_are_supported_without_crash(self):
@@ -313,12 +313,12 @@ class StructuredConditionTests(unittest.TestCase):
         rule = {"mode": "must_match", "required": False, "allowed_types": ["string", "null"]}
         for bv, cv, ob, oc in [(None, None, False, False), ("", "", False, False), (None, None, True, True)]:
             with self.subTest(bv=bv, cv=cv, omit_b=ob, omit_c=oc):
-                b, c = _structured_pair(bv, cv, omit_b=ob, omit_c=oc)
-                self.assertEqual(self.derive(b, c, rule)["outcome"], "improved")
+                b, c = _structured_pair(bv, cv, omit_b=ob, omit_c=oc, field="optional_condition")
+                self.assertEqual(self.derive(b, c, rule, field="optional_condition")["outcome"], "improved")
         required = {"mode": "must_match", "required": True, "allowed_types": ["string", "null"]}
         for bv, cv in [(None, "x"), ("", "x"), ("x", None)]:
-            b, c = _structured_pair(bv, cv)
-            result = self.derive(b, c, required)
+            b, c = _structured_pair(bv, cv, field="optional_condition")
+            result = self.derive(b, c, required, field="optional_condition")
             self.assertEqual(result["outcome"], "unknown"); self.assertIn("missing_condition", result["reason_codes"])
 
     def test_field_not_allowing_structured_value_is_explicitly_rejected(self):

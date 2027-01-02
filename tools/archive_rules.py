@@ -1093,6 +1093,7 @@ DEFAULT_COMPARISON_POLICY: dict[str, Any] = {
     },
 }
 DEFAULT_COMPARISON_POLICIES = {DEFAULT_COMPARISON_POLICY["policy_id"]: DEFAULT_COMPARISON_POLICY}
+_POLICY_UNSET = object()
 AGGREGATION_METHODS = {"all_consistent", "mean", "median"}
 DECLARED_EFFECTS = {"unknown", "candidate_favored", "baseline_favored", "expected_negligible"}
 JSON_CONDITION_TYPES = {"object", "array", "string", "integer", "number", "boolean", "null"}
@@ -1225,40 +1226,69 @@ def _canonical_condition_value(value: Any) -> tuple[str | None, str | None]:
 def _validate_condition_policy(policy: Any) -> list[str]:
     errors: list[str] = []
     if not isinstance(policy, dict):
-        return ["comparison policy must be an object"]
+        return [f"comparison policy must be an object, found {type(policy).__name__}"]
+    allowed_policy_fields = {"policy_id", "dimension", "metric_name", "subject_variables", "rules"}
+    unexpected_policy_fields = [key for key in policy if key not in allowed_policy_fields]
+    if unexpected_policy_fields:
+        errors.append(f"comparison policy has unexpected fields: {unexpected_policy_fields!r}")
     for key in ("policy_id", "subject_variables", "rules"):
         if key not in policy:
             errors.append(f"comparison policy missing {key}")
+    policy_id = policy.get("policy_id")
+    if "policy_id" in policy and (not isinstance(policy_id, str) or not policy_id.strip()):
+        errors.append("policy.policy_id must be a non-empty string")
+    for field in ("dimension", "metric_name"):
+        if field in policy and (not isinstance(policy[field], str) or not policy[field].strip()):
+            errors.append(f"policy.{field} must be a non-empty string when present")
+
     subjects = policy.get("subject_variables")
-    if not isinstance(subjects, list) or not all(isinstance(item, str) and item for item in subjects):
-        errors.append("policy.subject_variables must be a list of field names")
-        subjects = []
-    if not {"model_revision", "quantization"}.issubset(subjects):
-        errors.append("policy.subject_variables must include model_revision and quantization")
+    normalized_subjects: list[str] = []
+    if not isinstance(subjects, list) or not subjects:
+        errors.append("policy.subject_variables must be a non-empty list of field names")
+    else:
+        for index, item in enumerate(subjects):
+            if not isinstance(item, str) or not item.strip():
+                errors.append(f"policy.subject_variables[{index}] must be a non-empty string")
+            else:
+                normalized_subjects.append(item)
+        if len(normalized_subjects) != len(set(normalized_subjects)):
+            errors.append("policy.subject_variables must not contain duplicates")
+        if not {"model_revision", "quantization"}.issubset(set(normalized_subjects)):
+            errors.append("policy.subject_variables must include model_revision and quantization")
+
     rules = policy.get("rules")
     if not isinstance(rules, dict) or not rules:
         errors.append("policy.rules must be a non-empty object")
-        rules = {}
-    if set(subjects) & set(rules):
-        errors.append("policy subject variables cannot also be nuisance rules")
-    for field, rule in rules.items():
-        if not isinstance(field, str) or not isinstance(rule, dict):
-            errors.append("policy rule must map a field name to an object")
-            continue
-        if rule.get("mode") not in {"must_match", "declared_difference_allowed"}:
-            errors.append(f"policy rule {field} has invalid mode")
-        if not isinstance(rule.get("required", True), bool):
-            errors.append(f"policy rule {field} required must be boolean")
-        allowed_types = rule.get("allowed_types", list(DEFAULT_RULE_ALLOWED_TYPES))
-        if (
-            not isinstance(allowed_types, list)
-            or not allowed_types
-            or any(not isinstance(item, str) or item not in JSON_CONDITION_TYPES for item in allowed_types)
-            or len(allowed_types) != len(set(allowed_types))
-        ):
-            errors.append(
-                f"policy rule {field} allowed_types must be a non-empty unique list drawn from {sorted(JSON_CONDITION_TYPES)}"
-            )
+    else:
+        string_rule_fields = [field for field in rules if isinstance(field, str)]
+        if len(string_rule_fields) != len(rules):
+            errors.append("policy.rules field names must all be strings")
+        if set(normalized_subjects) & set(string_rule_fields):
+            errors.append("policy subject variables cannot also be nuisance rules")
+        allowed_rule_fields = {"mode", "required", "allowed_types"}
+        for field, rule in rules.items():
+            label = field if isinstance(field, str) else repr(field)
+            if not isinstance(field, str) or not field.strip() or not isinstance(rule, dict):
+                errors.append(f"policy rule {label} must map a field name to an object")
+                continue
+            unexpected_rule_fields = [key for key in rule if key not in allowed_rule_fields]
+            if unexpected_rule_fields:
+                errors.append(f"policy rule {field} has unexpected fields: {unexpected_rule_fields!r}")
+            mode = rule.get("mode")
+            if not isinstance(mode, str) or mode not in {"must_match", "declared_difference_allowed"}:
+                errors.append(f"policy rule {field} has invalid mode")
+            if not isinstance(rule.get("required", True), bool):
+                errors.append(f"policy rule {field} required must be boolean")
+            allowed_types = rule.get("allowed_types", list(DEFAULT_RULE_ALLOWED_TYPES))
+            if (
+                not isinstance(allowed_types, list)
+                or not allowed_types
+                or any(not isinstance(item, str) or item not in JSON_CONDITION_TYPES for item in allowed_types)
+                or len(allowed_types) != len(set(allowed_types))
+            ):
+                errors.append(
+                    f"policy rule {field} allowed_types must be a non-empty unique list drawn from {sorted(JSON_CONDITION_TYPES)}"
+                )
     return errors
 
 
@@ -1405,7 +1435,7 @@ def derive_comparison_result(
     *,
     baseline_resource_id: str,
     candidate_resource_id: str,
-    policy: dict[str, Any] | None = None,
+    policy: Any = _POLICY_UNSET,
     declared_differences: list[dict[str, Any]] | None = None,
     aggregation_method: str = "all_consistent",
 ) -> dict[str, Any]:
@@ -1415,8 +1445,8 @@ def derive_comparison_result(
     rational arithmetic is used for integers and canonical decimal strings.
     """
 
-    active_policy = policy or DEFAULT_COMPARISON_POLICY
-    declarations = declared_differences or []
+    active_policy = DEFAULT_COMPARISON_POLICY if policy is _POLICY_UNSET else policy
+    declarations = declared_differences if declared_differences is not None else []
     baselines, duplicate_b = _deduplicate_evidence(_as_evidence_list(baseline))
     candidates, duplicate_c = _deduplicate_evidence(_as_evidence_list(candidate))
     excluded = duplicate_b + duplicate_c
@@ -1426,20 +1456,6 @@ def derive_comparison_result(
     if excluded:
         notices.add("duplicate_observations_deduplicated")
         details.append(f"{excluded} duplicate observation(s) excluded from counts")
-    if not baselines:
-        reasons.add("missing_baseline_evidence")
-    if not candidates:
-        reasons.add("missing_candidate_evidence")
-    if baseline_resource_id == candidate_resource_id:
-        reasons.add("invalid_subject")
-    policy_errors = _validate_condition_policy(active_policy)
-    if policy_errors:
-        reasons.add("invalid_comparison_policy")
-        details.extend(policy_errors)
-    if aggregation_method not in AGGREGATION_METHODS:
-        reasons.add("invalid_aggregation_method")
-        details.append(f"unsupported aggregation method: {aggregation_method!r}")
-
     strength = "strict"
 
     def result(outcome: str) -> dict[str, Any]:
@@ -1454,6 +1470,22 @@ def derive_comparison_result(
             "candidate_sample_count": len(candidates),
             "duplicate_observations_excluded": excluded,
         }
+
+    policy_errors = _validate_condition_policy(active_policy)
+    if policy_errors:
+        reasons.add("invalid_comparison_policy")
+        details.extend(policy_errors)
+        return result("unknown")
+
+    if not baselines:
+        reasons.add("missing_baseline_evidence")
+    if not candidates:
+        reasons.add("missing_candidate_evidence")
+    if baseline_resource_id == candidate_resource_id:
+        reasons.add("invalid_subject")
+    if aggregation_method not in AGGREGATION_METHODS:
+        reasons.add("invalid_aggregation_method")
+        details.append(f"unsupported aggregation method: {aggregation_method!r}")
 
     if not baselines or not candidates:
         return result("unknown")
@@ -1561,7 +1593,7 @@ def derive_comparison_outcome(
     *,
     baseline_resource_id: str,
     candidate_resource_id: str,
-    policy: dict[str, Any] | None = None,
+    policy: Any = _POLICY_UNSET,
     declared_differences: list[dict[str, Any]] | None = None,
     aggregation_method: str = "all_consistent",
 ) -> str:
@@ -1639,12 +1671,18 @@ def validate_comparison(
                     )
 
     registry = dict(DEFAULT_COMPARISON_POLICIES)
-    if policies:
+    if policies is not None:
+        if not isinstance(policies, Mapping):
+            errors.append("comparison policies registry must be a mapping")
+            return errors
         registry.update(policies)
     policy_id = comparison.get("condition_policy_id")
     selected_policy = registry.get(policy_id)
     if selected_policy is None:
         errors.append(f"missing comparison policy: {policy_id!r}")
+        return errors
+    if not isinstance(selected_policy, dict):
+        errors.append(f"comparison policy {policy_id!r} must be an object, found {type(selected_policy).__name__}")
         return errors
     if selected_policy.get("policy_id") != policy_id:
         errors.append(f"comparison policy registry key {policy_id!r} does not match embedded policy_id {selected_policy.get('policy_id')!r}")

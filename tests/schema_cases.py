@@ -293,6 +293,7 @@ def evaluation_cases() -> list[dict]:
     cases = [case(s, "valid_raw_numeric_evidence", True, evaluation())]
     qual = evaluation(); qual["value_type"] = "text"; qual["value"] = "insufficient evidence"; qual["source_class"] = "community_feedback"; cases.append(case(s, "valid_raw_qualitative_evidence", True, qual))
     dec = evaluation(); dec["value_type"] = "decimal"; dec["value"] = "9007199254740993.000000000000000001"; cases.append(case(s, "valid_exact_decimal_string", True, dec))
+    sampled = evaluation(); sampled["conditions"]["sampling"] = {"temperature": 0.2, "top_p": 0.9, "seed": 42, "stop": ["<END>"]}; cases.append(case(s, "valid_sampling_parameter_object", True, sampled))
     q = evaluation(R2, 48); q["conditions"]["quantization"] = "synthetic Q4"; cases.append(case(s, "valid_quantized_subject_own_id", True, q))
 
     def bad(name: str, fn) -> None:
@@ -308,6 +309,8 @@ def evaluation_cases() -> list[dict]:
     bad("invalid_null_value", lambda x: x.__setitem__("value", None))
     bad("invalid_missing_recorded_at", lambda x: x.pop("recorded_at"))
     bad("invalid_dimension", lambda x: x.__setitem__("dimension", "general_vibes"))
+    bad("invalid_sampling_array_not_parameter_object", lambda x: x["conditions"].__setitem__("sampling", [{"temperature": 0.2}]))
+    bad("invalid_sampling_scalar_not_parameter_object", lambda x: x["conditions"].__setitem__("sampling", "temperature=0.2"))
     return cases
 
 

@@ -1,4 +1,4 @@
-# Schema 草稿（第三轮修订）
+# Schema 草稿与记录验证入口
 
 `draft/` 保存待审核的 JSON Schema Draft 2020-12，共 10 份。第三轮只升级 Operational Evidence、Lifecycle Event 和 Evaluation Comparison 到 `0.4.0-draft`；其余合约保持原版本。
 
@@ -29,7 +29,8 @@ JSON Schema 只检查字段、枚举、类型、基本条件与引用形式。�
 - 第三轮：存在 `end_retention` 时必须显式传 `replicas` 与 `replica_events`；空馆藏要传空列表，不能用默认 `None` 省略。所有 Replica/事件须属于当前 Resource，完整校验历史与关闭时点投影。
 - 第三轮：Comparison 的 `dimension` 与 `metric_name` 必须逐条等于所有引用 Evaluation；指标定义/单位/方向/尺度须彼此一致。条件策略规则可声明 `allowed_types`；对象/数组按确定 JSON 语义比较，非法条件值给原因码而非抛 `TypeError`。
 - 第三轮：生命周期政策必须显式提供。`buffer_days` 为 1..3650 的严格整数，`authorization_valid_days` 为 1..366 的严格整数，bool、0、负数、越界都拒绝；`approvers` 为非空、无重复的 `list`/`set`，成员是合法完整身份字符串。不提供默认授权人。
+- 阶段 2.1.1：`evaluation.conditions.sampling` 明确为采样参数对象；顶层有序调度等使用其他具名字段，业务策略以 `allowed_types` 声明。新增 `tools/validate_record.py` 统一入口：Schema 失败不执行业务规则；业务上下文缺失不伪造注册表并返回无效/未验证说明。没有升级任何 Schema 版本。
 
 ## 复现测试
 
-在工作区根目录运行 `python tests/run_all.py`。2027-01-01 第三轮最终实际结果：Draft 2020-12 元 Schema **10/10**，有效/无效样本 **152/152**，独立业务规则 unittest **104/104**，合计 **266/266**，失败 0、错误 0、跳过 0。第三轮新增 44 项反例修复前为 failures=48、errors=8；详见 [第三轮报告](../docs/13-round3-revision-report.md)。
+在工作区根目录运行 `python tests/run_all.py`。阶段 2.1.1 最终实际结果：Draft 2020-12 元 Schema **10/10**，有效/无效样本 **155/155**，业务规则及集成 unittest **124/124**，合计 **289/289**，失败 0、错误 0、跳过 0。修复前原有 104 项业务测试通过、Schema 样本 152；新增 20 项验证入口测试并补 3 个 sampling 样本。详见 [验证器 Fail-Closed 报告](../docs/15-validator-failclosed-report.md)。

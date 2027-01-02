@@ -48,6 +48,8 @@ flowchart LR
 
 机器的规范记录采用 UTF-8 JSON，便于 JSON Schema 校验且不依赖 YAML 隐式类型；长说明、研究笔记和决策理由用 Markdown。排行榜、总索引和状态页是生成物，不手改。早期无需服务器或数据库；若以后引入 SQLite/全文检索，它只能作为可重建缓存。
 
+阶段 2.1.1 新增参考统一入口 `tools/validate_record.py::validate_record`：先识别记录类型并用 Draft 2020-12 Schema 检查，Schema 通过后才调用对应业务规则；结果包含 schema/business 状态、阶段、位置、检查项与未验证依赖。需跨对象上下文的 Replica、Evaluation、Comparison、Lifecycle 等记录必须由调用方提供现有内存上下文，缺失时判为无效而不是伪造注册表。它是纯内存参考入口，不提供持久登记、事务或物理事实证明。
+
 ## 4. 信任、安全与扩展边界
 
 - 凭据、Cookie、付费 API Key 仅放在操作系统密钥库或专门秘密管理器中，档案只保存不含秘密的引用。网址中的临时签名参数不入档。

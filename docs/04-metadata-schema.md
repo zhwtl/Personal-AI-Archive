@@ -104,6 +104,8 @@ Schema 拒绝常见坏路径；NFC、重复、排序、保留名和 NTFS 别名�
 
 `evaluation.schema.json` 保留原始观察、指标、单位、方向、条件、不确定性与来源。`observation_id` 在同一 `source.publisher` 下标识一次上游运行/观察，转载保留同一 ID，真实重跑用不同 ID。`value_type` 为 `integer`（任意精度 JSON 整数）、`decimal`（规范十进制字符串）或 `text`（仅定性）；JSON 二进制浮点值不进入数值排名。`subject_resource_id` 是实际测试的确切资源，量化测试不能写给基座。
 
+`conditions.sampling` 的语义是采样参数对象（如温度、top-p、seed、停止条件等），Schema 维持 `object`，不放宽为任意类型；嵌套在对象内的列表仍可表达有序参数。若实验需要记录顶层有序调度/轨迹，应使用 `conditions` 的其他具名扩展字段（例如 `sampler_schedule`，由 `additionalProperties: true` 承载）并在条件策略中声明 `allowed_types: ["array"]`。业务规则验证器与 Schema 对 `sampling` 的类型结论保持一致：对象可通过，数组/标量由 Schema 拒绝。
+
 `evaluation-comparison.schema.json` 保存基线/候选 Resource、`condition_policy_id`、`comparison_strength`、声明差异、聚合方法、样本数、结论、原因码和证据引用。`strict` 表示策略要求的实验条件匹配，受试变量 `model_revision`、`quantization` 可以不同；允许的硬件/运行时差异必须写入 `declared_differences`。第三轮起差异声明可保存完整 JSON 值，规则可用 `allowed_types` 明确允许 `object`/`array` 等类型；对象键顺序不改变相等性、数组顺序有意义，NaN/非字符串键/非 JSON 类型被明确拒绝。条件不符、冲突、缺失、撤回、非法值或不允许的类型为 `unknown` 并记录原因，绝不等于 `unchanged`。
 
 Comparison 不能改写原始证据语义：`dimension` 和 `metric_name` 必须逐条等于全部参与 Evaluation；指标 `name/definition/unit/higher_is_better/scale` 也必须彼此一致。任何一条基线、候选或额外证据不一致都返回明确错误，不允许继续接受结论。规则见[研究与排行榜](07-research-ranking.md)。
@@ -112,6 +114,7 @@ Comparison 不能改写原始证据语义：`dimension` 和 `metric_name` 必须
 
 - JSON Schema 2020-12：字段、枚举、ID、profile、量化来源、条件性最低证据数、Windows 禁止字符形态、状态事件/操作证据/复开证据格式、结构化差异声明与原因码。
 - `tools/archive_rules.py`：RFC 8785、实际文件 SHA-256、精确有理数、条件类型与确定性 JSON 比较、原始 Evaluation 元数据一致性、Replica 转换/历史、复开证据归属/时间/操作绑定、强制关闭参数、严格生命周期政策、证据类型/新鲜度、部分替代。
+- `tools/validate_record.py`：统一调度 Draft 2020-12 Schema 与现有业务函数；畸形 Comparison Policy 在输入边界返回 `unknown/invalid_comparison_policy`，不再进入依赖内部结构的计算。它不替代业务函数，也不把 Schema 通过当成物理事实。
 - 后续操作工具负责读取真实介质并生成证据；JSON 或 Python 规则通过都不能替代对实际字节的完整读取。
 
-命令、数量与结果见 [第三轮修订与测试报告](13-round3-revision-report.md)。
+阶段 2.1.1 的修复范围、调用流程与实测结果见 [验证器 Fail-Closed 报告](15-validator-failclosed-report.md)。
