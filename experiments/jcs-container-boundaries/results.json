@@ -1,0 +1,1688 @@
+{
+  "status": "BOUNDARY STUDY \u2014 NO PRODUCTION LIMIT OR IMPLEMENTATION APPROVED",
+  "baseline_commit": "985ad20fa11eee30aecf9ef3d4a7baa91b697f06",
+  "metadata": {
+    "python": "3.15.2",
+    "operating_system": "Windows",
+    "machine": "AMD64",
+    "rfc8785_version": "0.1.4",
+    "recursion_limit_start": 1000,
+    "recursion_limit_end": 1000,
+    "global_recursion_limit_changed": false
+  },
+  "depth_definition": "scalar root depth=0; each list, tuple, or dict container adds one level",
+  "required_depth_matrix_list": [
+    {
+      "depth": 100,
+      "shape": "list",
+      "results": {
+        "legacy_jcs_canonicalize": {
+          "accepted": true,
+          "canonical_utf8_sha256": "3eea4e91319f844c11facd98dd4cc33c63720ac8ce96abe276868ba1f092589d",
+          "canonical_utf8_bytes": 201
+        },
+        "pai33_adapter": {
+          "accepted": true,
+          "canonical_utf8_sha256": "3eea4e91319f844c11facd98dd4cc33c63720ac8ce96abe276868ba1f092589d",
+          "canonical_utf8_bytes": 201
+        },
+        "rfc8785_direct": {
+          "accepted": true,
+          "canonical_utf8_sha256": "3eea4e91319f844c11facd98dd4cc33c63720ac8ce96abe276868ba1f092589d",
+          "canonical_utf8_bytes": 201
+        }
+      },
+      "successful_implementations_agree": true
+    },
+    {
+      "depth": 250,
+      "shape": "list",
+      "results": {
+        "legacy_jcs_canonicalize": {
+          "accepted": true,
+          "canonical_utf8_sha256": "c44e10e2fe194bb558ba084953f48b05b54831f0766c7ea8f6377058dce02f73",
+          "canonical_utf8_bytes": 501
+        },
+        "pai33_adapter": {
+          "accepted": true,
+          "canonical_utf8_sha256": "c44e10e2fe194bb558ba084953f48b05b54831f0766c7ea8f6377058dce02f73",
+          "canonical_utf8_bytes": 501
+        },
+        "rfc8785_direct": {
+          "accepted": true,
+          "canonical_utf8_sha256": "c44e10e2fe194bb558ba084953f48b05b54831f0766c7ea8f6377058dce02f73",
+          "canonical_utf8_bytes": 501
+        }
+      },
+      "successful_implementations_agree": true
+    },
+    {
+      "depth": 500,
+      "shape": "list",
+      "results": {
+        "legacy_jcs_canonicalize": {
+          "accepted": false,
+          "error": {
+            "type": "RecursionError",
+            "message": "maximum recursion depth exceeded",
+            "cause_type": null,
+            "recursion_error_seen": true
+          }
+        },
+        "pai33_adapter": {
+          "accepted": true,
+          "canonical_utf8_sha256": "bcceb0294795c71a83dc2b1174d451c0c90d028dd4611fb6042e9d50ac343298",
+          "canonical_utf8_bytes": 1001
+        },
+        "rfc8785_direct": {
+          "accepted": true,
+          "canonical_utf8_sha256": "bcceb0294795c71a83dc2b1174d451c0c90d028dd4611fb6042e9d50ac343298",
+          "canonical_utf8_bytes": 1001
+        }
+      },
+      "successful_implementations_agree": true
+    },
+    {
+      "depth": 750,
+      "shape": "list",
+      "results": {
+        "legacy_jcs_canonicalize": {
+          "accepted": false,
+          "error": {
+            "type": "RecursionError",
+            "message": "maximum recursion depth exceeded",
+            "cause_type": null,
+            "recursion_error_seen": true
+          }
+        },
+        "pai33_adapter": {
+          "accepted": true,
+          "canonical_utf8_sha256": "18c5d3b5bf0dc0284a2001a45276584d43c8712d2b0089c1135b839990f77964",
+          "canonical_utf8_bytes": 1501
+        },
+        "rfc8785_direct": {
+          "accepted": true,
+          "canonical_utf8_sha256": "18c5d3b5bf0dc0284a2001a45276584d43c8712d2b0089c1135b839990f77964",
+          "canonical_utf8_bytes": 1501
+        }
+      },
+      "successful_implementations_agree": true
+    },
+    {
+      "depth": 900,
+      "shape": "list",
+      "results": {
+        "legacy_jcs_canonicalize": {
+          "accepted": false,
+          "error": {
+            "type": "RecursionError",
+            "message": "maximum recursion depth exceeded",
+            "cause_type": null,
+            "recursion_error_seen": true
+          }
+        },
+        "pai33_adapter": {
+          "accepted": true,
+          "canonical_utf8_sha256": "9909389265ebf66b274f8225f93821ebe6f187566adb6e40b3a13e649a448243",
+          "canonical_utf8_bytes": 1801
+        },
+        "rfc8785_direct": {
+          "accepted": true,
+          "canonical_utf8_sha256": "9909389265ebf66b274f8225f93821ebe6f187566adb6e40b3a13e649a448243",
+          "canonical_utf8_bytes": 1801
+        }
+      },
+      "successful_implementations_agree": true
+    },
+    {
+      "depth": 1000,
+      "shape": "list",
+      "results": {
+        "legacy_jcs_canonicalize": {
+          "accepted": false,
+          "error": {
+            "type": "RecursionError",
+            "message": "maximum recursion depth exceeded",
+            "cause_type": null,
+            "recursion_error_seen": true
+          }
+        },
+        "pai33_adapter": {
+          "accepted": false,
+          "error": {
+            "type": "RecursionError",
+            "message": "maximum recursion depth exceeded",
+            "cause_type": null,
+            "recursion_error_seen": true
+          }
+        },
+        "rfc8785_direct": {
+          "accepted": false,
+          "error": {
+            "type": "RecursionError",
+            "message": "maximum recursion depth exceeded",
+            "cause_type": null,
+            "recursion_error_seen": true
+          }
+        }
+      },
+      "successful_implementations_agree": true
+    },
+    {
+      "depth": 1500,
+      "shape": "list",
+      "results": {
+        "legacy_jcs_canonicalize": {
+          "accepted": false,
+          "error": {
+            "type": "RecursionError",
+            "message": "maximum recursion depth exceeded",
+            "cause_type": null,
+            "recursion_error_seen": true
+          }
+        },
+        "pai33_adapter": {
+          "accepted": false,
+          "error": {
+            "type": "RecursionError",
+            "message": "maximum recursion depth exceeded",
+            "cause_type": null,
+            "recursion_error_seen": true
+          }
+        },
+        "rfc8785_direct": {
+          "accepted": false,
+          "error": {
+            "type": "RecursionError",
+            "message": "maximum recursion depth exceeded",
+            "cause_type": null,
+            "recursion_error_seen": true
+          }
+        }
+      },
+      "successful_implementations_agree": true
+    }
+  ],
+  "actual_boundary_sweeps": {
+    "legacy_jcs_canonicalize": {
+      "list": {
+        "method": "sequential actual calls; stop after first failure plus five confirmation depths",
+        "max_success_depth": 497,
+        "first_failure_depth": 498,
+        "transitions": [
+          {
+            "depth": 0,
+            "outcome": "accepted"
+          },
+          {
+            "depth": 498,
+            "outcome": "RecursionError"
+          }
+        ]
+      },
+      "dict": {
+        "method": "sequential actual calls; stop after first failure plus five confirmation depths",
+        "max_success_depth": 497,
+        "first_failure_depth": 498,
+        "transitions": [
+          {
+            "depth": 0,
+            "outcome": "accepted"
+          },
+          {
+            "depth": 498,
+            "outcome": "RecursionError"
+          }
+        ]
+      },
+      "alternating-list-dict": {
+        "method": "sequential actual calls; stop after first failure plus five confirmation depths",
+        "max_success_depth": 497,
+        "first_failure_depth": 498,
+        "transitions": [
+          {
+            "depth": 0,
+            "outcome": "accepted"
+          },
+          {
+            "depth": 498,
+            "outcome": "RecursionError"
+          }
+        ]
+      }
+    },
+    "pai33_adapter": {
+      "list": {
+        "method": "sequential actual calls; stop after first failure plus five confirmation depths",
+        "max_success_depth": 992,
+        "first_failure_depth": 993,
+        "transitions": [
+          {
+            "depth": 0,
+            "outcome": "accepted"
+          },
+          {
+            "depth": 993,
+            "outcome": "ExternalNormalizerError:original=RecursionError:code=JCS_EXTERNAL_UNEXPECTED_FAILURE"
+          },
+          {
+            "depth": 994,
+            "outcome": "RecursionError"
+          }
+        ]
+      },
+      "dict": {
+        "method": "sequential actual calls; stop after first failure plus five confirmation depths",
+        "max_success_depth": 991,
+        "first_failure_depth": 992,
+        "transitions": [
+          {
+            "depth": 0,
+            "outcome": "accepted"
+          },
+          {
+            "depth": 992,
+            "outcome": "RecursionError"
+          }
+        ]
+      },
+      "alternating-list-dict": {
+        "method": "sequential actual calls; stop after first failure plus five confirmation depths",
+        "max_success_depth": 992,
+        "first_failure_depth": 993,
+        "transitions": [
+          {
+            "depth": 0,
+            "outcome": "accepted"
+          },
+          {
+            "depth": 993,
+            "outcome": "RecursionError"
+          }
+        ]
+      }
+    },
+    "rfc8785_direct": {
+      "list": {
+        "method": "sequential actual calls; stop after first failure plus five confirmation depths",
+        "max_success_depth": 993,
+        "first_failure_depth": 994,
+        "transitions": [
+          {
+            "depth": 0,
+            "outcome": "accepted"
+          },
+          {
+            "depth": 994,
+            "outcome": "RecursionError"
+          }
+        ]
+      },
+      "dict": {
+        "method": "sequential actual calls; stop after first failure plus five confirmation depths",
+        "max_success_depth": 993,
+        "first_failure_depth": 994,
+        "transitions": [
+          {
+            "depth": 0,
+            "outcome": "accepted"
+          },
+          {
+            "depth": 994,
+            "outcome": "RecursionError"
+          }
+        ]
+      },
+      "alternating-list-dict": {
+        "method": "sequential actual calls; stop after first failure plus five confirmation depths",
+        "max_success_depth": 993,
+        "first_failure_depth": 994,
+        "transitions": [
+          {
+            "depth": 0,
+            "outcome": "accepted"
+          },
+          {
+            "depth": 994,
+            "outcome": "RecursionError"
+          }
+        ]
+      }
+    },
+    "candidate_a_iterative_no_limit": {
+      "list": {
+        "method": "sequential actual calls; stop after first failure plus five confirmation depths",
+        "max_success_depth": 991,
+        "first_failure_depth": 992,
+        "transitions": [
+          {
+            "depth": 0,
+            "outcome": "accepted"
+          },
+          {
+            "depth": 992,
+            "outcome": "RecursionError"
+          }
+        ]
+      },
+      "dict": {
+        "method": "sequential actual calls; stop after first failure plus five confirmation depths",
+        "max_success_depth": 991,
+        "first_failure_depth": 992,
+        "transitions": [
+          {
+            "depth": 0,
+            "outcome": "accepted"
+          },
+          {
+            "depth": 992,
+            "outcome": "RecursionError"
+          }
+        ]
+      }
+    }
+  },
+  "cycle_and_shared_dag": {
+    "cycles": [
+      {
+        "id": "cycle/list-direct-self",
+        "shape": "list",
+        "baseline": {
+          "legacy_jcs_canonicalize": {
+            "accepted": false,
+            "error": {
+              "type": "RecursionError",
+              "message": "maximum recursion depth exceeded",
+              "cause_type": null,
+              "recursion_error_seen": true
+            }
+          },
+          "pai33_adapter": {
+            "accepted": false,
+            "error": {
+              "type": "RecursionError",
+              "message": "maximum recursion depth exceeded",
+              "cause_type": null,
+              "recursion_error_seen": true
+            }
+          },
+          "rfc8785_direct": {
+            "accepted": false,
+            "error": {
+              "type": "RecursionError",
+              "message": "maximum recursion depth exceeded",
+              "cause_type": null,
+              "recursion_error_seen": true
+            }
+          }
+        },
+        "candidates": {
+          "candidate_a_iterative_no_limit": {
+            "accepted": false,
+            "error": {
+              "type": "BoundaryPolicyError",
+              "message": "JCS_CYCLIC_REFERENCE at $[0]: container reappears on its own active traversal path",
+              "cause_type": null,
+              "stage": "pai_container_policy",
+              "code": "JCS_CYCLIC_REFERENCE",
+              "path": "$[0]",
+              "max_depth": null,
+              "observed_depth": null,
+              "recursion_error_seen": false
+            },
+            "external_calls": 0,
+            "validator": "iterative",
+            "max_depth": null
+          },
+          "candidate_b_recursive_128": {
+            "accepted": false,
+            "error": {
+              "type": "BoundaryPolicyError",
+              "message": "JCS_CYCLIC_REFERENCE at $[0]: container reappears on its own active traversal path",
+              "cause_type": null,
+              "stage": "pai_container_policy",
+              "code": "JCS_CYCLIC_REFERENCE",
+              "path": "$[0]",
+              "max_depth": null,
+              "observed_depth": null,
+              "recursion_error_seen": false
+            },
+            "external_calls": 0,
+            "validator": "recursive",
+            "max_depth": 128
+          },
+          "candidate_c_iterative_128": {
+            "accepted": false,
+            "error": {
+              "type": "BoundaryPolicyError",
+              "message": "JCS_CYCLIC_REFERENCE at $[0]: container reappears on its own active traversal path",
+              "cause_type": null,
+              "stage": "pai_container_policy",
+              "code": "JCS_CYCLIC_REFERENCE",
+              "path": "$[0]",
+              "max_depth": null,
+              "observed_depth": null,
+              "recursion_error_seen": false
+            },
+            "external_calls": 0,
+            "validator": "iterative",
+            "max_depth": 128
+          }
+        }
+      },
+      {
+        "id": "cycle/dict-direct-self",
+        "shape": "dict",
+        "baseline": {
+          "legacy_jcs_canonicalize": {
+            "accepted": false,
+            "error": {
+              "type": "RecursionError",
+              "message": "maximum recursion depth exceeded",
+              "cause_type": null,
+              "recursion_error_seen": true
+            }
+          },
+          "pai33_adapter": {
+            "accepted": false,
+            "error": {
+              "type": "RecursionError",
+              "message": "maximum recursion depth exceeded",
+              "cause_type": null,
+              "recursion_error_seen": true
+            }
+          },
+          "rfc8785_direct": {
+            "accepted": false,
+            "error": {
+              "type": "RecursionError",
+              "message": "maximum recursion depth exceeded",
+              "cause_type": null,
+              "recursion_error_seen": true
+            }
+          }
+        },
+        "candidates": {
+          "candidate_a_iterative_no_limit": {
+            "accepted": false,
+            "error": {
+              "type": "BoundaryPolicyError",
+              "message": "JCS_CYCLIC_REFERENCE at $[\"self\"]: container reappears on its own active traversal path",
+              "cause_type": null,
+              "stage": "pai_container_policy",
+              "code": "JCS_CYCLIC_REFERENCE",
+              "path": "$[\"self\"]",
+              "max_depth": null,
+              "observed_depth": null,
+              "recursion_error_seen": false
+            },
+            "external_calls": 0,
+            "validator": "iterative",
+            "max_depth": null
+          },
+          "candidate_b_recursive_128": {
+            "accepted": false,
+            "error": {
+              "type": "BoundaryPolicyError",
+              "message": "JCS_CYCLIC_REFERENCE at $[\"self\"]: container reappears on its own active traversal path",
+              "cause_type": null,
+              "stage": "pai_container_policy",
+              "code": "JCS_CYCLIC_REFERENCE",
+              "path": "$[\"self\"]",
+              "max_depth": null,
+              "observed_depth": null,
+              "recursion_error_seen": false
+            },
+            "external_calls": 0,
+            "validator": "recursive",
+            "max_depth": 128
+          },
+          "candidate_c_iterative_128": {
+            "accepted": false,
+            "error": {
+              "type": "BoundaryPolicyError",
+              "message": "JCS_CYCLIC_REFERENCE at $[\"self\"]: container reappears on its own active traversal path",
+              "cause_type": null,
+              "stage": "pai_container_policy",
+              "code": "JCS_CYCLIC_REFERENCE",
+              "path": "$[\"self\"]",
+              "max_depth": null,
+              "observed_depth": null,
+              "recursion_error_seen": false
+            },
+            "external_calls": 0,
+            "validator": "iterative",
+            "max_depth": 128
+          }
+        }
+      },
+      {
+        "id": "cycle/list-dict-mutual",
+        "shape": "list<->dict",
+        "baseline": {
+          "legacy_jcs_canonicalize": {
+            "accepted": false,
+            "error": {
+              "type": "RecursionError",
+              "message": "maximum recursion depth exceeded",
+              "cause_type": null,
+              "recursion_error_seen": true
+            }
+          },
+          "pai33_adapter": {
+            "accepted": false,
+            "error": {
+              "type": "RecursionError",
+              "message": "maximum recursion depth exceeded",
+              "cause_type": null,
+              "recursion_error_seen": true
+            }
+          },
+          "rfc8785_direct": {
+            "accepted": false,
+            "error": {
+              "type": "RecursionError",
+              "message": "maximum recursion depth exceeded",
+              "cause_type": null,
+              "recursion_error_seen": true
+            }
+          }
+        },
+        "candidates": {
+          "candidate_a_iterative_no_limit": {
+            "accepted": false,
+            "error": {
+              "type": "BoundaryPolicyError",
+              "message": "JCS_CYCLIC_REFERENCE at $[0][\"items\"]: container reappears on its own active traversal path",
+              "cause_type": null,
+              "stage": "pai_container_policy",
+              "code": "JCS_CYCLIC_REFERENCE",
+              "path": "$[0][\"items\"]",
+              "max_depth": null,
+              "observed_depth": null,
+              "recursion_error_seen": false
+            },
+            "external_calls": 0,
+            "validator": "iterative",
+            "max_depth": null
+          },
+          "candidate_b_recursive_128": {
+            "accepted": false,
+            "error": {
+              "type": "BoundaryPolicyError",
+              "message": "JCS_CYCLIC_REFERENCE at $[0][\"items\"]: container reappears on its own active traversal path",
+              "cause_type": null,
+              "stage": "pai_container_policy",
+              "code": "JCS_CYCLIC_REFERENCE",
+              "path": "$[0][\"items\"]",
+              "max_depth": null,
+              "observed_depth": null,
+              "recursion_error_seen": false
+            },
+            "external_calls": 0,
+            "validator": "recursive",
+            "max_depth": 128
+          },
+          "candidate_c_iterative_128": {
+            "accepted": false,
+            "error": {
+              "type": "BoundaryPolicyError",
+              "message": "JCS_CYCLIC_REFERENCE at $[0][\"items\"]: container reappears on its own active traversal path",
+              "cause_type": null,
+              "stage": "pai_container_policy",
+              "code": "JCS_CYCLIC_REFERENCE",
+              "path": "$[0][\"items\"]",
+              "max_depth": null,
+              "observed_depth": null,
+              "recursion_error_seen": false
+            },
+            "external_calls": 0,
+            "validator": "iterative",
+            "max_depth": 128
+          }
+        }
+      },
+      {
+        "id": "cycle/tuple-indirect",
+        "shape": "tuple->list->tuple",
+        "baseline": {
+          "legacy_jcs_canonicalize": {
+            "accepted": false,
+            "error": {
+              "type": "RecursionError",
+              "message": "maximum recursion depth exceeded",
+              "cause_type": null,
+              "recursion_error_seen": true
+            }
+          },
+          "pai33_adapter": {
+            "accepted": false,
+            "error": {
+              "type": "RecursionError",
+              "message": "maximum recursion depth exceeded",
+              "cause_type": null,
+              "recursion_error_seen": true
+            }
+          },
+          "rfc8785_direct": {
+            "accepted": false,
+            "error": {
+              "type": "RecursionError",
+              "message": "maximum recursion depth exceeded",
+              "cause_type": null,
+              "recursion_error_seen": true
+            }
+          }
+        },
+        "candidates": {
+          "candidate_a_iterative_no_limit": {
+            "accepted": false,
+            "error": {
+              "type": "BoundaryPolicyError",
+              "message": "JCS_CYCLIC_REFERENCE at $[0][0]: container reappears on its own active traversal path",
+              "cause_type": null,
+              "stage": "pai_container_policy",
+              "code": "JCS_CYCLIC_REFERENCE",
+              "path": "$[0][0]",
+              "max_depth": null,
+              "observed_depth": null,
+              "recursion_error_seen": false
+            },
+            "external_calls": 0,
+            "validator": "iterative",
+            "max_depth": null
+          },
+          "candidate_b_recursive_128": {
+            "accepted": false,
+            "error": {
+              "type": "BoundaryPolicyError",
+              "message": "JCS_CYCLIC_REFERENCE at $[0][0]: container reappears on its own active traversal path",
+              "cause_type": null,
+              "stage": "pai_container_policy",
+              "code": "JCS_CYCLIC_REFERENCE",
+              "path": "$[0][0]",
+              "max_depth": null,
+              "observed_depth": null,
+              "recursion_error_seen": false
+            },
+            "external_calls": 0,
+            "validator": "recursive",
+            "max_depth": 128
+          },
+          "candidate_c_iterative_128": {
+            "accepted": false,
+            "error": {
+              "type": "BoundaryPolicyError",
+              "message": "JCS_CYCLIC_REFERENCE at $[0][0]: container reappears on its own active traversal path",
+              "cause_type": null,
+              "stage": "pai_container_policy",
+              "code": "JCS_CYCLIC_REFERENCE",
+              "path": "$[0][0]",
+              "max_depth": null,
+              "observed_depth": null,
+              "recursion_error_seen": false
+            },
+            "external_calls": 0,
+            "validator": "iterative",
+            "max_depth": 128
+          }
+        }
+      },
+      {
+        "id": "cycle/multi-level",
+        "shape": "dict->dict->list->dict->list",
+        "baseline": {
+          "legacy_jcs_canonicalize": {
+            "accepted": false,
+            "error": {
+              "type": "RecursionError",
+              "message": "maximum recursion depth exceeded",
+              "cause_type": null,
+              "recursion_error_seen": true
+            }
+          },
+          "pai33_adapter": {
+            "accepted": false,
+            "error": {
+              "type": "RecursionError",
+              "message": "maximum recursion depth exceeded",
+              "cause_type": null,
+              "recursion_error_seen": true
+            }
+          },
+          "rfc8785_direct": {
+            "accepted": false,
+            "error": {
+              "type": "RecursionError",
+              "message": "maximum recursion depth exceeded",
+              "cause_type": null,
+              "recursion_error_seen": true
+            }
+          }
+        },
+        "candidates": {
+          "candidate_a_iterative_no_limit": {
+            "accepted": false,
+            "error": {
+              "type": "BoundaryPolicyError",
+              "message": "JCS_CYCLIC_REFERENCE at $[\"a\"][\"b\"][0][\"c\"][0]: container reappears on its own active traversal path",
+              "cause_type": null,
+              "stage": "pai_container_policy",
+              "code": "JCS_CYCLIC_REFERENCE",
+              "path": "$[\"a\"][\"b\"][0][\"c\"][0]",
+              "max_depth": null,
+              "observed_depth": null,
+              "recursion_error_seen": false
+            },
+            "external_calls": 0,
+            "validator": "iterative",
+            "max_depth": null
+          },
+          "candidate_b_recursive_128": {
+            "accepted": false,
+            "error": {
+              "type": "BoundaryPolicyError",
+              "message": "JCS_CYCLIC_REFERENCE at $[\"a\"][\"b\"][0][\"c\"][0]: container reappears on its own active traversal path",
+              "cause_type": null,
+              "stage": "pai_container_policy",
+              "code": "JCS_CYCLIC_REFERENCE",
+              "path": "$[\"a\"][\"b\"][0][\"c\"][0]",
+              "max_depth": null,
+              "observed_depth": null,
+              "recursion_error_seen": false
+            },
+            "external_calls": 0,
+            "validator": "recursive",
+            "max_depth": 128
+          },
+          "candidate_c_iterative_128": {
+            "accepted": false,
+            "error": {
+              "type": "BoundaryPolicyError",
+              "message": "JCS_CYCLIC_REFERENCE at $[\"a\"][\"b\"][0][\"c\"][0]: container reappears on its own active traversal path",
+              "cause_type": null,
+              "stage": "pai_container_policy",
+              "code": "JCS_CYCLIC_REFERENCE",
+              "path": "$[\"a\"][\"b\"][0][\"c\"][0]",
+              "max_depth": null,
+              "observed_depth": null,
+              "recursion_error_seen": false
+            },
+            "external_calls": 0,
+            "validator": "iterative",
+            "max_depth": 128
+          }
+        }
+      }
+    ],
+    "shared_acyclic_dags": [
+      {
+        "id": "dag/repeated-list-child",
+        "baseline": {
+          "legacy_jcs_canonicalize": {
+            "accepted": true,
+            "canonical_utf8_sha256": "d323fcbeaff2224026fb14e86a579af1571c1260935fb3ed00f85328b273e87d",
+            "canonical_utf8_bytes": 33
+          },
+          "pai33_adapter": {
+            "accepted": true,
+            "canonical_utf8_sha256": "d323fcbeaff2224026fb14e86a579af1571c1260935fb3ed00f85328b273e87d",
+            "canonical_utf8_bytes": 33
+          },
+          "rfc8785_direct": {
+            "accepted": true,
+            "canonical_utf8_sha256": "d323fcbeaff2224026fb14e86a579af1571c1260935fb3ed00f85328b273e87d",
+            "canonical_utf8_bytes": 33
+          }
+        },
+        "candidates": {
+          "candidate_a_iterative_no_limit": {
+            "accepted": true,
+            "canonical_utf8_sha256": "d323fcbeaff2224026fb14e86a579af1571c1260935fb3ed00f85328b273e87d",
+            "canonical_utf8_bytes": 33,
+            "external_calls": 1,
+            "validator": "iterative",
+            "max_depth": null
+          },
+          "candidate_b_recursive_128": {
+            "accepted": true,
+            "canonical_utf8_sha256": "d323fcbeaff2224026fb14e86a579af1571c1260935fb3ed00f85328b273e87d",
+            "canonical_utf8_bytes": 33,
+            "external_calls": 1,
+            "validator": "recursive",
+            "max_depth": 128
+          },
+          "candidate_c_iterative_128": {
+            "accepted": true,
+            "canonical_utf8_sha256": "d323fcbeaff2224026fb14e86a579af1571c1260935fb3ed00f85328b273e87d",
+            "canonical_utf8_bytes": 33,
+            "external_calls": 1,
+            "validator": "iterative",
+            "max_depth": 128
+          }
+        },
+        "all_accepted": true,
+        "all_hashes_equal": true
+      },
+      {
+        "id": "dag/shared-across-branches",
+        "baseline": {
+          "legacy_jcs_canonicalize": {
+            "accepted": true,
+            "canonical_utf8_sha256": "5f2de44213dd719c0956c32f336397c43f71c5bf08830f934f2671efcc850f5b",
+            "canonical_utf8_bytes": 49
+          },
+          "pai33_adapter": {
+            "accepted": true,
+            "canonical_utf8_sha256": "5f2de44213dd719c0956c32f336397c43f71c5bf08830f934f2671efcc850f5b",
+            "canonical_utf8_bytes": 49
+          },
+          "rfc8785_direct": {
+            "accepted": true,
+            "canonical_utf8_sha256": "5f2de44213dd719c0956c32f336397c43f71c5bf08830f934f2671efcc850f5b",
+            "canonical_utf8_bytes": 49
+          }
+        },
+        "candidates": {
+          "candidate_a_iterative_no_limit": {
+            "accepted": true,
+            "canonical_utf8_sha256": "5f2de44213dd719c0956c32f336397c43f71c5bf08830f934f2671efcc850f5b",
+            "canonical_utf8_bytes": 49,
+            "external_calls": 1,
+            "validator": "iterative",
+            "max_depth": null
+          },
+          "candidate_b_recursive_128": {
+            "accepted": true,
+            "canonical_utf8_sha256": "5f2de44213dd719c0956c32f336397c43f71c5bf08830f934f2671efcc850f5b",
+            "canonical_utf8_bytes": 49,
+            "external_calls": 1,
+            "validator": "recursive",
+            "max_depth": 128
+          },
+          "candidate_c_iterative_128": {
+            "accepted": true,
+            "canonical_utf8_sha256": "5f2de44213dd719c0956c32f336397c43f71c5bf08830f934f2671efcc850f5b",
+            "canonical_utf8_bytes": 49,
+            "external_calls": 1,
+            "validator": "iterative",
+            "max_depth": 128
+          }
+        },
+        "all_accepted": true,
+        "all_hashes_equal": true
+      }
+    ]
+  },
+  "candidate_cap_matrix": [
+    {
+      "candidate": "B",
+      "validator": "recursive",
+      "cap": 64,
+      "depth": 0,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": true,
+        "canonical_utf8_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "canonical_utf8_bytes": 1,
+        "external_calls": 1,
+        "validator": "recursive",
+        "max_depth": 64
+      }
+    },
+    {
+      "candidate": "C",
+      "validator": "iterative",
+      "cap": 64,
+      "depth": 0,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": true,
+        "canonical_utf8_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "canonical_utf8_bytes": 1,
+        "external_calls": 1,
+        "validator": "iterative",
+        "max_depth": 64
+      }
+    },
+    {
+      "candidate": "B",
+      "validator": "recursive",
+      "cap": 64,
+      "depth": 1,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": true,
+        "canonical_utf8_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "canonical_utf8_bytes": 3,
+        "external_calls": 1,
+        "validator": "recursive",
+        "max_depth": 64
+      }
+    },
+    {
+      "candidate": "C",
+      "validator": "iterative",
+      "cap": 64,
+      "depth": 1,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": true,
+        "canonical_utf8_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "canonical_utf8_bytes": 3,
+        "external_calls": 1,
+        "validator": "iterative",
+        "max_depth": 64
+      }
+    },
+    {
+      "candidate": "B",
+      "validator": "recursive",
+      "cap": 64,
+      "depth": 64,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": true,
+        "canonical_utf8_sha256": "f0244ae1938270f711155b0a26a4307cde7050495140dd858a88a1cfc378cf40",
+        "canonical_utf8_bytes": 129,
+        "external_calls": 1,
+        "validator": "recursive",
+        "max_depth": 64
+      }
+    },
+    {
+      "candidate": "C",
+      "validator": "iterative",
+      "cap": 64,
+      "depth": 64,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": true,
+        "canonical_utf8_sha256": "f0244ae1938270f711155b0a26a4307cde7050495140dd858a88a1cfc378cf40",
+        "canonical_utf8_bytes": 129,
+        "external_calls": 1,
+        "validator": "iterative",
+        "max_depth": 64
+      }
+    },
+    {
+      "candidate": "B",
+      "validator": "recursive",
+      "cap": 64,
+      "depth": 65,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": false,
+        "error": {
+          "type": "BoundaryPolicyError",
+          "message": "JCS_CONTAINER_DEPTH_EXCEEDED at $[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]: container depth 65 exceeds configured limit 64",
+          "cause_type": null,
+          "stage": "pai_container_policy",
+          "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+          "path": "$[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]",
+          "max_depth": 64,
+          "observed_depth": 65,
+          "recursion_error_seen": false
+        },
+        "external_calls": 0,
+        "validator": "recursive",
+        "max_depth": 64
+      }
+    },
+    {
+      "candidate": "C",
+      "validator": "iterative",
+      "cap": 64,
+      "depth": 65,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": false,
+        "error": {
+          "type": "BoundaryPolicyError",
+          "message": "JCS_CONTAINER_DEPTH_EXCEEDED at $[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]: container depth 65 exceeds configured limit 64",
+          "cause_type": null,
+          "stage": "pai_container_policy",
+          "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+          "path": "$[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]",
+          "max_depth": 64,
+          "observed_depth": 65,
+          "recursion_error_seen": false
+        },
+        "external_calls": 0,
+        "validator": "iterative",
+        "max_depth": 64
+      }
+    },
+    {
+      "candidate": "B",
+      "validator": "recursive",
+      "cap": 64,
+      "depth": 1500,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": false,
+        "error": {
+          "type": "BoundaryPolicyError",
+          "message": "JCS_CONTAINER_DEPTH_EXCEEDED at $[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]: container depth 65 exceeds configured limit 64",
+          "cause_type": null,
+          "stage": "pai_container_policy",
+          "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+          "path": "$[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]",
+          "max_depth": 64,
+          "observed_depth": 65,
+          "recursion_error_seen": false
+        },
+        "external_calls": 0,
+        "validator": "recursive",
+        "max_depth": 64
+      }
+    },
+    {
+      "candidate": "C",
+      "validator": "iterative",
+      "cap": 64,
+      "depth": 1500,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": false,
+        "error": {
+          "type": "BoundaryPolicyError",
+          "message": "JCS_CONTAINER_DEPTH_EXCEEDED at $[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]: container depth 65 exceeds configured limit 64",
+          "cause_type": null,
+          "stage": "pai_container_policy",
+          "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+          "path": "$[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]",
+          "max_depth": 64,
+          "observed_depth": 65,
+          "recursion_error_seen": false
+        },
+        "external_calls": 0,
+        "validator": "iterative",
+        "max_depth": 64
+      }
+    },
+    {
+      "candidate": "B",
+      "validator": "recursive",
+      "cap": 128,
+      "depth": 0,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": true,
+        "canonical_utf8_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "canonical_utf8_bytes": 1,
+        "external_calls": 1,
+        "validator": "recursive",
+        "max_depth": 128
+      }
+    },
+    {
+      "candidate": "C",
+      "validator": "iterative",
+      "cap": 128,
+      "depth": 0,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": true,
+        "canonical_utf8_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "canonical_utf8_bytes": 1,
+        "external_calls": 1,
+        "validator": "iterative",
+        "max_depth": 128
+      }
+    },
+    {
+      "candidate": "B",
+      "validator": "recursive",
+      "cap": 128,
+      "depth": 1,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": true,
+        "canonical_utf8_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "canonical_utf8_bytes": 3,
+        "external_calls": 1,
+        "validator": "recursive",
+        "max_depth": 128
+      }
+    },
+    {
+      "candidate": "C",
+      "validator": "iterative",
+      "cap": 128,
+      "depth": 1,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": true,
+        "canonical_utf8_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "canonical_utf8_bytes": 3,
+        "external_calls": 1,
+        "validator": "iterative",
+        "max_depth": 128
+      }
+    },
+    {
+      "candidate": "B",
+      "validator": "recursive",
+      "cap": 128,
+      "depth": 128,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": true,
+        "canonical_utf8_sha256": "a87f12d34d179c4dd058f06d205b96585bd84797eab5360fe32bc414d56028ba",
+        "canonical_utf8_bytes": 257,
+        "external_calls": 1,
+        "validator": "recursive",
+        "max_depth": 128
+      }
+    },
+    {
+      "candidate": "C",
+      "validator": "iterative",
+      "cap": 128,
+      "depth": 128,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": true,
+        "canonical_utf8_sha256": "a87f12d34d179c4dd058f06d205b96585bd84797eab5360fe32bc414d56028ba",
+        "canonical_utf8_bytes": 257,
+        "external_calls": 1,
+        "validator": "iterative",
+        "max_depth": 128
+      }
+    },
+    {
+      "candidate": "B",
+      "validator": "recursive",
+      "cap": 128,
+      "depth": 129,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": false,
+        "error": {
+          "type": "BoundaryPolicyError",
+          "message": "JCS_CONTAINER_DEPTH_EXCEEDED at $[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]: container depth 129 exceeds configured limit 128",
+          "cause_type": null,
+          "stage": "pai_container_policy",
+          "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+          "path": "$[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]",
+          "max_depth": 128,
+          "observed_depth": 129,
+          "recursion_error_seen": false
+        },
+        "external_calls": 0,
+        "validator": "recursive",
+        "max_depth": 128
+      }
+    },
+    {
+      "candidate": "C",
+      "validator": "iterative",
+      "cap": 128,
+      "depth": 129,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": false,
+        "error": {
+          "type": "BoundaryPolicyError",
+          "message": "JCS_CONTAINER_DEPTH_EXCEEDED at $[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]: container depth 129 exceeds configured limit 128",
+          "cause_type": null,
+          "stage": "pai_container_policy",
+          "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+          "path": "$[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]",
+          "max_depth": 128,
+          "observed_depth": 129,
+          "recursion_error_seen": false
+        },
+        "external_calls": 0,
+        "validator": "iterative",
+        "max_depth": 128
+      }
+    },
+    {
+      "candidate": "B",
+      "validator": "recursive",
+      "cap": 128,
+      "depth": 1500,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": false,
+        "error": {
+          "type": "BoundaryPolicyError",
+          "message": "JCS_CONTAINER_DEPTH_EXCEEDED at $[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]: container depth 129 exceeds configured limit 128",
+          "cause_type": null,
+          "stage": "pai_container_policy",
+          "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+          "path": "$[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]",
+          "max_depth": 128,
+          "observed_depth": 129,
+          "recursion_error_seen": false
+        },
+        "external_calls": 0,
+        "validator": "recursive",
+        "max_depth": 128
+      }
+    },
+    {
+      "candidate": "C",
+      "validator": "iterative",
+      "cap": 128,
+      "depth": 1500,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": false,
+        "error": {
+          "type": "BoundaryPolicyError",
+          "message": "JCS_CONTAINER_DEPTH_EXCEEDED at $[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]: container depth 129 exceeds configured limit 128",
+          "cause_type": null,
+          "stage": "pai_container_policy",
+          "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+          "path": "$[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]",
+          "max_depth": 128,
+          "observed_depth": 129,
+          "recursion_error_seen": false
+        },
+        "external_calls": 0,
+        "validator": "iterative",
+        "max_depth": 128
+      }
+    },
+    {
+      "candidate": "B",
+      "validator": "recursive",
+      "cap": 256,
+      "depth": 0,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": true,
+        "canonical_utf8_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "canonical_utf8_bytes": 1,
+        "external_calls": 1,
+        "validator": "recursive",
+        "max_depth": 256
+      }
+    },
+    {
+      "candidate": "C",
+      "validator": "iterative",
+      "cap": 256,
+      "depth": 0,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": true,
+        "canonical_utf8_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "canonical_utf8_bytes": 1,
+        "external_calls": 1,
+        "validator": "iterative",
+        "max_depth": 256
+      }
+    },
+    {
+      "candidate": "B",
+      "validator": "recursive",
+      "cap": 256,
+      "depth": 1,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": true,
+        "canonical_utf8_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "canonical_utf8_bytes": 3,
+        "external_calls": 1,
+        "validator": "recursive",
+        "max_depth": 256
+      }
+    },
+    {
+      "candidate": "C",
+      "validator": "iterative",
+      "cap": 256,
+      "depth": 1,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": true,
+        "canonical_utf8_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "canonical_utf8_bytes": 3,
+        "external_calls": 1,
+        "validator": "iterative",
+        "max_depth": 256
+      }
+    },
+    {
+      "candidate": "B",
+      "validator": "recursive",
+      "cap": 256,
+      "depth": 256,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": true,
+        "canonical_utf8_sha256": "9cd13e3d387f21922247827f547ec757907ddbd9abedaf6c5efa817381626d0b",
+        "canonical_utf8_bytes": 513,
+        "external_calls": 1,
+        "validator": "recursive",
+        "max_depth": 256
+      }
+    },
+    {
+      "candidate": "C",
+      "validator": "iterative",
+      "cap": 256,
+      "depth": 256,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": true,
+        "canonical_utf8_sha256": "9cd13e3d387f21922247827f547ec757907ddbd9abedaf6c5efa817381626d0b",
+        "canonical_utf8_bytes": 513,
+        "external_calls": 1,
+        "validator": "iterative",
+        "max_depth": 256
+      }
+    },
+    {
+      "candidate": "B",
+      "validator": "recursive",
+      "cap": 256,
+      "depth": 257,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": false,
+        "error": {
+          "type": "BoundaryPolicyError",
+          "message": "JCS_CONTAINER_DEPTH_EXCEEDED at $[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]: container depth 257 exceeds configured limit 256",
+          "cause_type": null,
+          "stage": "pai_container_policy",
+          "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+          "path": "$[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]",
+          "max_depth": 256,
+          "observed_depth": 257,
+          "recursion_error_seen": false
+        },
+        "external_calls": 0,
+        "validator": "recursive",
+        "max_depth": 256
+      }
+    },
+    {
+      "candidate": "C",
+      "validator": "iterative",
+      "cap": 256,
+      "depth": 257,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": false,
+        "error": {
+          "type": "BoundaryPolicyError",
+          "message": "JCS_CONTAINER_DEPTH_EXCEEDED at $[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]: container depth 257 exceeds configured limit 256",
+          "cause_type": null,
+          "stage": "pai_container_policy",
+          "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+          "path": "$[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]",
+          "max_depth": 256,
+          "observed_depth": 257,
+          "recursion_error_seen": false
+        },
+        "external_calls": 0,
+        "validator": "iterative",
+        "max_depth": 256
+      }
+    },
+    {
+      "candidate": "B",
+      "validator": "recursive",
+      "cap": 256,
+      "depth": 1500,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": false,
+        "error": {
+          "type": "BoundaryPolicyError",
+          "message": "JCS_CONTAINER_DEPTH_EXCEEDED at $[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]: container depth 257 exceeds configured limit 256",
+          "cause_type": null,
+          "stage": "pai_container_policy",
+          "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+          "path": "$[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]",
+          "max_depth": 256,
+          "observed_depth": 257,
+          "recursion_error_seen": false
+        },
+        "external_calls": 0,
+        "validator": "recursive",
+        "max_depth": 256
+      }
+    },
+    {
+      "candidate": "C",
+      "validator": "iterative",
+      "cap": 256,
+      "depth": 1500,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": false,
+        "error": {
+          "type": "BoundaryPolicyError",
+          "message": "JCS_CONTAINER_DEPTH_EXCEEDED at $[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]: container depth 257 exceeds configured limit 256",
+          "cause_type": null,
+          "stage": "pai_container_policy",
+          "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+          "path": "$[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]",
+          "max_depth": 256,
+          "observed_depth": 257,
+          "recursion_error_seen": false
+        },
+        "external_calls": 0,
+        "validator": "iterative",
+        "max_depth": 256
+      }
+    },
+    {
+      "candidate": "B",
+      "validator": "recursive",
+      "cap": 512,
+      "depth": 0,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": true,
+        "canonical_utf8_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "canonical_utf8_bytes": 1,
+        "external_calls": 1,
+        "validator": "recursive",
+        "max_depth": 512
+      }
+    },
+    {
+      "candidate": "C",
+      "validator": "iterative",
+      "cap": 512,
+      "depth": 0,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": true,
+        "canonical_utf8_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "canonical_utf8_bytes": 1,
+        "external_calls": 1,
+        "validator": "iterative",
+        "max_depth": 512
+      }
+    },
+    {
+      "candidate": "B",
+      "validator": "recursive",
+      "cap": 512,
+      "depth": 1,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": true,
+        "canonical_utf8_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "canonical_utf8_bytes": 3,
+        "external_calls": 1,
+        "validator": "recursive",
+        "max_depth": 512
+      }
+    },
+    {
+      "candidate": "C",
+      "validator": "iterative",
+      "cap": 512,
+      "depth": 1,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": true,
+        "canonical_utf8_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "canonical_utf8_bytes": 3,
+        "external_calls": 1,
+        "validator": "iterative",
+        "max_depth": 512
+      }
+    },
+    {
+      "candidate": "B",
+      "validator": "recursive",
+      "cap": 512,
+      "depth": 512,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": true,
+        "canonical_utf8_sha256": "8ffc0a1c6c684d5a33431fd2d1cd8295423335157134c42b1ee0be9ab57b36eb",
+        "canonical_utf8_bytes": 1025,
+        "external_calls": 1,
+        "validator": "recursive",
+        "max_depth": 512
+      }
+    },
+    {
+      "candidate": "C",
+      "validator": "iterative",
+      "cap": 512,
+      "depth": 512,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": true,
+        "canonical_utf8_sha256": "8ffc0a1c6c684d5a33431fd2d1cd8295423335157134c42b1ee0be9ab57b36eb",
+        "canonical_utf8_bytes": 1025,
+        "external_calls": 1,
+        "validator": "iterative",
+        "max_depth": 512
+      }
+    },
+    {
+      "candidate": "B",
+      "validator": "recursive",
+      "cap": 512,
+      "depth": 513,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": false,
+        "error": {
+          "type": "BoundaryPolicyError",
+          "message": "JCS_CONTAINER_DEPTH_EXCEEDED at $[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]: container depth 513 exceeds configured limit 512",
+          "cause_type": null,
+          "stage": "pai_container_policy",
+          "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+          "path": "$[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]",
+          "max_depth": 512,
+          "observed_depth": 513,
+          "recursion_error_seen": false
+        },
+        "external_calls": 0,
+        "validator": "recursive",
+        "max_depth": 512
+      }
+    },
+    {
+      "candidate": "C",
+      "validator": "iterative",
+      "cap": 512,
+      "depth": 513,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": false,
+        "error": {
+          "type": "BoundaryPolicyError",
+          "message": "JCS_CONTAINER_DEPTH_EXCEEDED at $[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]: container depth 513 exceeds configured limit 512",
+          "cause_type": null,
+          "stage": "pai_container_policy",
+          "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+          "path": "$[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]",
+          "max_depth": 512,
+          "observed_depth": 513,
+          "recursion_error_seen": false
+        },
+        "external_calls": 0,
+        "validator": "iterative",
+        "max_depth": 512
+      }
+    },
+    {
+      "candidate": "B",
+      "validator": "recursive",
+      "cap": 512,
+      "depth": 1500,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": false,
+        "error": {
+          "type": "BoundaryPolicyError",
+          "message": "JCS_CONTAINER_DEPTH_EXCEEDED at $[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]: container depth 513 exceeds configured limit 512",
+          "cause_type": null,
+          "stage": "pai_container_policy",
+          "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+          "path": "$[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]",
+          "max_depth": 512,
+          "observed_depth": 513,
+          "recursion_error_seen": false
+        },
+        "external_calls": 0,
+        "validator": "recursive",
+        "max_depth": 512
+      }
+    },
+    {
+      "candidate": "C",
+      "validator": "iterative",
+      "cap": 512,
+      "depth": 1500,
+      "expected_behavior_met": true,
+      "result": {
+        "accepted": false,
+        "error": {
+          "type": "BoundaryPolicyError",
+          "message": "JCS_CONTAINER_DEPTH_EXCEEDED at $[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]: container depth 513 exceeds configured limit 512",
+          "cause_type": null,
+          "stage": "pai_container_policy",
+          "code": "JCS_CONTAINER_DEPTH_EXCEEDED",
+          "path": "$[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]",
+          "max_depth": 512,
+          "observed_depth": 513,
+          "recursion_error_seen": false
+        },
+        "external_calls": 0,
+        "validator": "iterative",
+        "max_depth": 512
+      }
+    }
+  ],
+  "iterative_validator_only_probe": {
+    "depth": 1500,
+    "accepted_by_validator": true
+  },
+  "candidate_caps_are_illustrative_not_approved": [
+    64,
+    128,
+    256,
+    512
+  ],
+  "checks": {
+    "successful_baselines_agree_on_canonical_bytes": true,
+    "baseline_cycles_end_in_recursion_error": true,
+    "candidate_cycles_structured_before_external_call": true,
+    "shared_dags_accepted_and_equal": true,
+    "tested_candidate_caps_handle_full_chain_as_expected": true,
+    "all_observed_boundaries_are_monotonic": true,
+    "iterative_validator_accepts_1500_without_python_recursion": true,
+    "recursion_limit_unchanged": true
+  },
+  "all_checks_passed": true,
+  "production_decision": {
+    "formal_max_depth_selected": false,
+    "production_implementation_approved": false
+  }
+}
